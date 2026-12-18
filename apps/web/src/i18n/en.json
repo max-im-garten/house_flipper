@@ -113,5 +113,16 @@
     "hip": "Hip roof",
     "shed": "Shed roof",
     "flat": "Flat roof"
+  },
+  "viewMode": {
+    "2d": "2D",
+    "split": "2D | 3D",
+    "3d": "3D"
+  },
+  "view3d": {
+    "all": "Whole house",
+    "upToActive": "Up to current storey",
+    "section": "Section",
+    "fit": "Fit house"
   }
 }

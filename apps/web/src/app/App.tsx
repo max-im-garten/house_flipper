@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { Editor2D } from '../editor2d/Editor2D';
 import { Inspector } from '../inspector/Inspector';
+import { Viewer3D } from '../viewer3d/Viewer3D';
+import { ViewModeToggle } from './ViewModeToggle';
 import { useProjectStore } from '../state/projectStore';
 import { StoreyTabs } from './StoreyTabs';
 import { Toolbar } from './Toolbar';
@@ -10,6 +12,7 @@ import { useRestoreAutosave } from './useRestoreAutosave';
 export function App() {
   const { t } = useTranslation();
   const projectName = useProjectStore((s) => s.history.present.name);
+  const viewMode = useProjectStore((s) => s.viewMode);
   const ready = useRestoreAutosave();
   useGlobalShortcuts();
   return (
@@ -17,11 +20,23 @@ export function App() {
       <header className="flex items-center gap-3 border-b border-slate-300 bg-white px-4 py-2">
         <h1 className="text-lg font-semibold">{t('app.title')}</h1>
         <span className="text-sm text-slate-500">{projectName}</span>
+        <div className="ml-auto">
+          <ViewModeToggle />
+        </div>
       </header>
       <Toolbar />
       <div className="flex min-h-0 flex-1">
         <StoreyTabs />
-        <main className="min-w-0 flex-1">{ready && <Editor2D />}</main>
+        {ready && viewMode !== '3d' && (
+          <main className="min-w-0 flex-1">
+            <Editor2D />
+          </main>
+        )}
+        {ready && viewMode !== '2d' && (
+          <section className="min-w-0 flex-1 border-l border-slate-300">
+            <Viewer3D />
+          </section>
+        )}
         <Inspector />
       </div>
     </div>

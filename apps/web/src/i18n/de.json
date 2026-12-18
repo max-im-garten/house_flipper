@@ -113,5 +113,16 @@
     "hip": "Walmdach",
     "shed": "Pultdach",
     "flat": "Flachdach"
+  },
+  "viewMode": {
+    "2d": "2D",
+    "split": "2D | 3D",
+    "3d": "3D"
+  },
+  "view3d": {
+    "all": "Ganzes Haus",
+    "upToActive": "Bis aktuelles Geschoss",
+    "section": "Schnitt",
+    "fit": "Haus einpassen"
   }
 }

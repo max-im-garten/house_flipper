@@ -26,6 +26,11 @@ import { i18n } from '../i18n/setup';
 
 export type Tool = 'select' | 'wall' | 'window' | 'door';
 
+export type ViewMode = '2d' | '3d' | 'split';
+
+/** Which storeys the 3D view shows: all, up to the active one, or a horizontal section through it. */
+export type View3DScope = 'all' | 'upToActive' | 'section';
+
 export type Selection =
   | { readonly kind: 'wall'; readonly id: WallId }
   | { readonly kind: 'corner'; readonly id: CornerId }
@@ -48,6 +53,10 @@ interface ProjectState {
   readonly wallKind: WallKind;
   readonly selection: Selection;
   readonly drawing: Drawing;
+  readonly viewMode: ViewMode;
+  readonly view3dScope: View3DScope;
+  readonly setViewMode: (mode: ViewMode) => void;
+  readonly setView3DScope: (scope: View3DScope) => void;
   /** Applies a change to the project as one undo step. */
   readonly apply: (fn: (p: Project) => Project) => void;
   /** Applies a change to the active storey as one undo step. */
@@ -84,6 +93,10 @@ export const useProjectStore = create<ProjectState>()((set, get) => ({
   wallKind: 'exterior',
   selection: null,
   drawing: IDLE_DRAWING,
+  viewMode: 'split',
+  view3dScope: 'all',
+  setViewMode: (viewMode) => set({ viewMode }),
+  setView3DScope: (view3dScope) => set({ view3dScope }),
   apply: (fn) => set((s) => ({ history: commit(s.history, fn(s.history.present)) })),
   applyToStorey: (fn) => get().apply((p) => updateStorey(p, get().activeStoreyId, fn)),
   undo: () => set((s) => withValidStorey({ history: undo(s.history), selection: null }, s)),
