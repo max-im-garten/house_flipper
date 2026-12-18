@@ -1,11 +1,10 @@
 import { removeOpening, updateOpening, type Opening, type OpeningKind } from '@hf/model';
 import { useTranslation } from 'react-i18next';
-import { formatLength, parseLength_m } from '../editor2d/lengthInput';
+import { formatLength } from '../editor2d/lengthInput';
 import { useProjectStore } from '../state/projectStore';
-import { CommitInput, Field, inputClass, ReadOnly } from './fields';
+import { CmField, Field, inputClass, ReadOnly } from './fields';
 
 const KINDS: readonly OpeningKind[] = ['window', 'door'];
-const cm = (m: number) => (m * 100).toLocaleString('de-DE', { maximumFractionDigits: 1 });
 
 type DimKey = 'width_m' | 'height_m' | 'sill_m';
 const DIMS: readonly DimKey[] = ['width_m', 'height_m', 'sill_m'];
@@ -34,18 +33,14 @@ export function OpeningInspector({ opening }: { readonly opening: Opening }) {
         </select>
       </Field>
       {DIMS.map((key) => (
-        <Field key={key} label={t(`opening.${key}`)}>
-          <CommitInput
-            key={opening.id + key + opening[key]}
-            value={cm(opening[key])}
-            inputMode="decimal"
-            testId={`opening-${key}`}
-            onCommit={(text) => {
-              const m = key === 'sill_m' && text.trim() === '0' ? 0 : parseLength_m(`${text} cm`);
-              if (m !== undefined) update({ [key]: m });
-            }}
-          />
-        </Field>
+        <CmField
+          key={key}
+          label={t(`opening.${key}`)}
+          value_m={opening[key]}
+          allowZero={key === 'sill_m'}
+          testId={`opening-${key}`}
+          onCommit={(m) => update({ [key]: m })}
+        />
       ))}
       <ReadOnly
         label={t('opening.area')}

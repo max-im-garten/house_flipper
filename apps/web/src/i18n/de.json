@@ -94,5 +94,24 @@
     "area": "Fläche",
     "position": "Mitte ab Wandanfang",
     "delete": "Löschen"
+  },
+  "roof": {
+    "title": "Dach auf diesem Geschoss",
+    "type": "Dachform",
+    "pitch": "Dachneigung (°)",
+    "eavesHeight": "Traufhöhe über Fußboden (cm)",
+    "overhang": "Dachüberstand (cm)",
+    "ridgeDirection": "Firstrichtung",
+    "eavesDirection": "Traufrichtung",
+    "ridgeEastWest": "Ost–West",
+    "ridgeNorthSouth": "Nord–Süd",
+    "help": "Traufhöhe = Höhe der Außenwände bis zum Dachansatz. Bei einem ausgebauten Dachgeschoss mit Kniestock z. B. 100 cm. Bei L-förmigen Grundrissen wird das Dach vorerst über das umschließende Rechteck gelegt."
+  },
+  "roofType": {
+    "none": "Kein Dach (Decke/weiteres Geschoss)",
+    "gable": "Satteldach",
+    "hip": "Walmdach",
+    "shed": "Pultdach",
+    "flat": "Flachdach"
   }
 }

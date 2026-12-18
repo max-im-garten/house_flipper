@@ -66,3 +66,53 @@ export function CommitInput(props: {
     />
   );
 }
+
+const toCm = (m: number) => (m * 100).toLocaleString('de-DE', { maximumFractionDigits: 1 });
+
+/** A length field edited in centimetres; commits metres. Empty or invalid input snaps back. */
+export function CmField(props: {
+  readonly label: string;
+  readonly value_m: number;
+  readonly onCommit: (m: number) => void;
+  readonly allowZero?: boolean;
+  readonly testId?: string;
+}) {
+  return (
+    <Field label={props.label}>
+      <CommitInput
+        key={props.value_m}
+        value={toCm(props.value_m)}
+        inputMode="decimal"
+        {...(props.testId ? { testId: props.testId } : {})}
+        onCommit={(text) => {
+          const n = Number(text.replace(',', '.'));
+          if (!Number.isFinite(n) || n < 0 || (n === 0 && !props.allowZero)) return;
+          props.onCommit(n / 100);
+        }}
+      />
+    </Field>
+  );
+}
+
+/** An angle field in degrees within [min, max]. */
+export function DegreeField(props: {
+  readonly label: string;
+  readonly value_deg: number;
+  readonly min: number;
+  readonly max: number;
+  readonly onCommit: (deg: number) => void;
+}) {
+  return (
+    <Field label={props.label}>
+      <CommitInput
+        key={props.value_deg}
+        value={String(props.value_deg).replace('.', ',')}
+        inputMode="decimal"
+        onCommit={(text) => {
+          const n = Number(text.replace(',', '.'));
+          if (Number.isFinite(n) && n >= props.min && n <= props.max) props.onCommit(n);
+        }}
+      />
+    </Field>
+  );
+}

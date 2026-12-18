@@ -94,5 +94,24 @@
     "area": "Area",
     "position": "Centre from wall start",
     "delete": "Delete"
+  },
+  "roof": {
+    "title": "Roof on this storey",
+    "type": "Roof type",
+    "pitch": "Pitch (°)",
+    "eavesHeight": "Eaves height above floor (cm)",
+    "overhang": "Overhang (cm)",
+    "ridgeDirection": "Ridge direction",
+    "eavesDirection": "Eaves direction",
+    "ridgeEastWest": "East–west",
+    "ridgeNorthSouth": "North–south",
+    "help": "Eaves height = height of the exterior walls up to the roof. For a converted attic with knee walls e.g. 100 cm. L-shaped plans currently get one roof over the enclosing rectangle."
+  },
+  "roofType": {
+    "none": "No roof (ceiling/next storey)",
+    "gable": "Gable roof",
+    "hip": "Hip roof",
+    "shed": "Shed roof",
+    "flat": "Flat roof"
   }
 }
