@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openEditor2D } from './helpers';
 
 /** Draws a 10 × 8 m rectangle by clicking (default zoom: 40 px/m). Returns the start point. */
 async function drawHouse(page: Page) {
@@ -17,7 +18,7 @@ async function drawHouse(page: Page) {
 }
 
 test('places a window and a door on walls and edits the window', async ({ page }) => {
-  await page.goto('/');
+  await openEditor2D(page);
   const s = await drawHouse(page);
   await page.keyboard.press('f');
   await page.mouse.click(s.x + 100, s.y);
@@ -37,7 +38,7 @@ test('places a window and a door on walls and edits the window', async ({ page }
 });
 
 test('rejects a window that does not fit next to another opening', async ({ page }) => {
-  await page.goto('/');
+  await openEditor2D(page);
   const s = await drawHouse(page);
   await page.keyboard.press('f');
   await page.mouse.click(s.x + 100, s.y);

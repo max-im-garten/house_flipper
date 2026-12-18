@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openEditor2D } from './helpers';
 
 /** Screen position of the corner the wall being drawn starts at (from the preview line). */
 async function currentCorner(page: Page) {
@@ -30,7 +31,7 @@ async function drawRectangle(page: Page, width_m: string, depth_m: string) {
 }
 
 test('draws a 10 × 8 m house and detects one room with the correct net area', async ({ page }) => {
-  await page.goto('/');
+  await openEditor2D(page);
   await drawRectangle(page, '10', '8');
   await expect(page.getByTestId('room-count')).toHaveText('1');
   // (10 − 0.365) × (8 − 0.365) = 73.56 m²
@@ -38,7 +39,7 @@ test('draws a 10 × 8 m house and detects one room with the correct net area', a
 });
 
 test('names a room and undoes the change', async ({ page }) => {
-  await page.goto('/');
+  await openEditor2D(page);
   await drawRectangle(page, '5', '4');
   await page.keyboard.press('v');
   const room = page.getByTestId('room');
@@ -51,7 +52,7 @@ test('names a room and undoes the change', async ({ page }) => {
 });
 
 test('restores the plan from autosave after a reload', async ({ page }) => {
-  await page.goto('/');
+  await openEditor2D(page);
   await drawRectangle(page, '6', '5');
   await expect(page.getByTestId('room-count')).toHaveText('1');
   await page.waitForTimeout(1500); // autosave debounce
@@ -60,7 +61,7 @@ test('restores the plan from autosave after a reload', async ({ page }) => {
 });
 
 test('shows the storey below as underlay on an upper floor', async ({ page }) => {
-  await page.goto('/');
+  await openEditor2D(page);
   await drawRectangle(page, '8', '6');
   await expect(page.getByTestId('underlay')).toHaveCount(0);
   await page.getByRole('button', { name: '+ Geschoss' }).click();
@@ -70,7 +71,7 @@ test('shows the storey below as underlay on an upper floor', async ({ page }) =>
 });
 
 test('adds a storey with the exterior walls of the storey below', async ({ page }) => {
-  await page.goto('/');
+  await openEditor2D(page);
   await drawRectangle(page, '10', '8');
   await page.getByRole('button', { name: '+ Geschoss' }).click();
   await page.getByRole('button', { name: 'Mit Außenwänden von unten' }).click();
