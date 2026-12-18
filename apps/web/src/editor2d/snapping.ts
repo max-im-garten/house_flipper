@@ -9,7 +9,8 @@ import {
   type Vec2,
 } from '@hf/model';
 
-export type SnapKind = 'corner' | 'wall' | 'angle' | 'align' | 'grid';
+/** `underlay` = a corner of the storey below (a guide only: it doesn't connect to anything). */
+export type SnapKind = 'corner' | 'wall' | 'underlay' | 'angle' | 'align' | 'grid';
 
 export interface SnapResult {
   readonly point: Vec2;
@@ -27,17 +28,24 @@ export interface SnapOptions {
   /** Corner being dragged: ignored, together with its walls, as a snap target. */
   readonly ignoreCornerId?: CornerId | undefined;
   readonly angleStep_deg?: number;
+  /** Storey below the active one: its corners are snap and alignment targets. */
+  readonly underlay?: Storey | undefined;
 }
 
 const roundTo = (v: number, step: number): number => Math.round(v / step) * step;
 
-function snapToCorner(storey: Storey, p: Vec2, tol: number): SnapResult | undefined {
+function snapToCorner(
+  storey: Storey,
+  p: Vec2,
+  tol: number,
+  kind: 'corner' | 'underlay' = 'corner',
+): SnapResult | undefined {
   let best: { d: number; point: Vec2 } | undefined;
   for (const c of Object.values(storey.corners)) {
     const d = distance(c, p);
     if (d <= tol && (!best || d < best.d)) best = { d, point: { x: c.x, y: c.y } };
   }
-  return best && { point: best.point, kind: 'corner', guides: [] };
+  return best && { point: best.point, kind, guides: [] };
 }
 
 /** Direction from `from` towards p, rounded to the nearest multiple of the angle step. */
@@ -90,11 +98,10 @@ function snapToAngle(from: Vec2, p: Vec2, opts: SnapOptions): SnapResult | undef
 }
 
 /** Aligns x and/or y with existing corners (dashed guide lines). */
-function snapToAlignment(storey: Storey, p: Vec2, tol: number): SnapResult | undefined {
+function snapToAlignment(corners: readonly Vec2[], p: Vec2, tol: number): SnapResult | undefined {
   let x = p.x;
   let y = p.y;
   const guides: (readonly [Vec2, Vec2])[] = [];
-  const corners = Object.values(storey.corners);
   const cx = corners.find((c) => Math.abs(c.x - p.x) <= tol);
   const cy = corners.find((c) => Math.abs(c.y - p.y) <= tol);
   if (cx) x = cx.x;
@@ -122,7 +129,8 @@ function withoutCorner(storey: Storey, id: CornerId): Storey {
 
 /**
  * Finds the best snap target for a pointer position.
- * Priority: existing corner > point on a wall > corner alignment / angle from start point > grid.
+ * Priority: existing corner > point on a wall > corner of the storey below >
+ * alignment with corners (both storeys) / angle from the start point > grid.
  */
 export function snapPoint(fullStorey: Storey, raw: Vec2, opts: SnapOptions): SnapResult {
   const tol = opts.tolerance_m;
@@ -131,7 +139,15 @@ export function snapPoint(fullStorey: Storey, raw: Vec2, opts: SnapOptions): Sna
   if (corner) return corner;
   const wall = snapToWall(storey, raw, opts);
   if (wall) return wall;
-  const aligned = snapToAlignment(storey, raw, tol);
+  if (opts.underlay) {
+    const below = snapToCorner(opts.underlay, raw, tol, 'underlay');
+    if (below) return below;
+  }
+  const alignTargets = [
+    ...Object.values(storey.corners),
+    ...Object.values(opts.underlay?.corners ?? {}),
+  ];
+  const aligned = snapToAlignment(alignTargets, raw, tol);
   const angled = opts.from ? snapToAngle(opts.from, raw, opts) : undefined;
   if (aligned && angled) {
     // Prefer alignment when both axes align or it matches the angle ray; else keep angle.

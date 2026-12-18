@@ -125,3 +125,10 @@ export const selectActiveStorey = (s: ProjectState): Storey | undefined =>
 
 export const selectCanUndo = (s: ProjectState): boolean => canUndo(s.history);
 export const selectCanRedo = (s: ProjectState): boolean => canRedo(s.history);
+
+/** The storey directly below the active one (shown as underlay), if any. */
+export const selectStoreyBelow = (s: ProjectState): Storey | undefined => {
+  const storeys = s.history.present.storeys;
+  const index = storeys.findIndex((st) => st.id === s.activeStoreyId);
+  return index > 0 ? storeys[index - 1] : undefined;
+};

@@ -75,3 +75,25 @@ describe('ending a wall on another wall', () => {
     expect(r.point.y).toBeCloseTo(5);
   });
 });
+
+describe('snapping to the storey below', () => {
+  const below = storeyWithLoop(rect(10, 8));
+  const empty = createStorey('OG', 2.75);
+
+  it('snaps to corners of the storey below as underlay', () => {
+    const r = snapPoint(empty, { x: 10.1, y: 7.95 }, { ...opts, underlay: below });
+    expect(r).toMatchObject({ kind: 'underlay', point: { x: 10, y: 8 } });
+  });
+
+  it('aligns with corners of the storey below', () => {
+    const r = snapPoint(empty, { x: 10.1, y: 4 }, { ...opts, underlay: below });
+    expect(r.kind).toBe('align');
+    expect(r.point.x).toBe(10);
+  });
+
+  it('prefers corners of the active storey', () => {
+    const own = storeyWithLoop(rect(10, 8));
+    const r = snapPoint(own, { x: 10.05, y: 8 }, { ...opts, underlay: below });
+    expect(r.kind).toBe('corner');
+  });
+});

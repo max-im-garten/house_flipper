@@ -31,3 +31,8 @@ Start: `conda activate house_flipper && pnpm dev`, open http://localhost:5173 (C
   - Cause 1: the wall snap used the nearest point on the wall, so the horizontal direction was lost.
   - Cause 2: the wall snap only triggered near the wall's centre line, not over its drawn thickness.
   - **Fixed:** the end point is now where the angle-snapped ray meets the wall, and the whole wall thickness counts as a target (tests in `snapping.test.ts`).
+
+- **Wish:** on an upper storey, show the storey below as a shaded background.
+  - **Done:** the walls of the storey below are drawn in light grey and can't be clicked.
+  - The cursor snaps to the corners below (teal dot) and aligns with them. Snapping to a corner below doesn't end the wall chain.
+  - "Grundriss einpassen" fits to the storey below while the current storey is empty.

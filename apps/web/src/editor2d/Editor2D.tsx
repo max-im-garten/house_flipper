@@ -2,11 +2,12 @@ import type { Vec2 } from '@hf/model';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useShallow } from 'zustand/react/shallow';
-import { selectActiveStorey, useProjectStore } from '../state/projectStore';
+import { selectActiveStorey, selectStoreyBelow, useProjectStore } from '../state/projectStore';
 import { CornerLayer } from './layers/CornerLayer';
 import { DrawingLayer } from './layers/DrawingLayer';
 import { GridLayer } from './layers/GridLayer';
 import { RoomLayer } from './layers/RoomLayer';
+import { UnderlayLayer } from './layers/UnderlayLayer';
 import { WallLayer } from './layers/WallLayer';
 import { useEditorKeys } from './useEditorKeys';
 import { useElementSize } from './useElementSize';
@@ -16,12 +17,12 @@ import { useViewport } from './useViewport';
 
 /** The 2D floor-plan editor for the active storey. */
 export function Editor2D() {
-  const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const cursorRef = useRef<Vec2 | null>(null);
   const { width, height } = useElementSize(containerRef);
   const storey = useProjectStore(selectActiveStorey);
+  const underlay = useProjectStore(selectStoreyBelow);
   const { tool, wallKind, selection, drawing } = useProjectStore(
     useShallow((s) => ({
       tool: s.tool,
@@ -54,6 +55,7 @@ export function Editor2D() {
           width,
           height,
           storey,
+          underlay,
           rooms,
           vp,
           spaceDown,
@@ -64,17 +66,38 @@ export function Editor2D() {
           drawing,
         }}
       />
+      <EditorOverlay
+        hintKey={`hint.${tool}${drawing.from ? 'Drawing' : ''}`}
+        onFit={() =>
+          vp.fitTo(Object.keys(storey.corners).length > 0 || !underlay ? storey : underlay)
+        }
+      />
+    </div>
+  );
+}
+
+/** Context hint (bottom left) and the fit-to-plan button (bottom right). */
+function EditorOverlay({
+  hintKey,
+  onFit,
+}: {
+  readonly hintKey: string;
+  readonly onFit: () => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <>
       <div className="pointer-events-none absolute bottom-2 left-2 rounded bg-white/80 px-2 py-1 text-xs text-slate-600">
-        {t(`hint.${tool}${drawing.from ? 'Drawing' : ''}`)}
+        {t(hintKey)}
       </div>
       <button
         type="button"
-        onClick={() => vp.fitTo(storey)}
+        onClick={onFit}
         className="absolute right-2 bottom-2 rounded border border-slate-300 bg-white px-2 py-1 text-xs hover:bg-slate-50"
       >
         {t('editor.fit')}
       </button>
-    </div>
+    </>
   );
 }
 
@@ -89,7 +112,7 @@ type CanvasProps = Parameters<typeof usePointerTools>[0] & {
 };
 
 function EditorCanvas(props: CanvasProps) {
-  const { svgRef, width, height, rooms, vp, tool, wallKind, selection, drawing } = props;
+  const { svgRef, width, height, underlay, rooms, vp, tool, wallKind, selection, drawing } = props;
   const pointer = usePointerTools(props);
   const storey = pointer.shownStorey;
   return (
@@ -105,6 +128,7 @@ function EditorCanvas(props: CanvasProps) {
       onContextMenu={(e) => e.preventDefault()}
     >
       <GridLayer viewport={vp.viewport} width={width} height={height} />
+      {underlay && <UnderlayLayer storey={underlay} viewport={vp.viewport} />}
       <RoomLayer
         storey={storey}
         rooms={rooms}

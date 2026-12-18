@@ -13,6 +13,8 @@ const snapGrid_m = (scale_px_m: number) =>
 
 interface Args {
   readonly storey: Storey;
+  /** Storey below the active one: its corners are snap targets. */
+  readonly underlay: Storey | undefined;
   readonly rooms: readonly DetectedRoom[];
   readonly vp: ViewportControls;
   readonly spaceDown: React.RefObject<boolean>;
@@ -36,7 +38,7 @@ function selectTarget(target: Element, rooms: readonly DetectedRoom[]): void {
 }
 
 /** Pointer handling for the 2D editor: pan, wall drawing, selection and corner dragging. */
-export function usePointerTools({ storey, rooms, vp, spaceDown, cursorRef }: Args) {
+export function usePointerTools({ storey, underlay, rooms, vp, spaceDown, cursorRef }: Args) {
   const [cursor, setCursor] = useState<SnapResult | null>(null);
   const [drag, setDrag] = useState<{ id: CornerId; point: Vec2 } | null>(null);
   const dragMoved = useRef(false);
@@ -47,6 +49,7 @@ export function usePointerTools({ storey, rooms, vp, spaceDown, cursorRef }: Arg
       grid_m: snapGrid_m(vp.viewport.scale_px_m),
       from: useProjectStore.getState().drawing.from ?? undefined,
       ignoreCornerId,
+      underlay,
     });
 
   const onPointerDown = (e: React.PointerEvent<SVGSVGElement>) => {

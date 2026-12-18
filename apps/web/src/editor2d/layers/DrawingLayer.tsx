@@ -15,6 +15,7 @@ interface Props {
 const SNAP_COLORS: Record<SnapResult['kind'], string> = {
   corner: 'fill-emerald-500',
   wall: 'fill-sky-500',
+  underlay: 'fill-teal-500',
   align: 'fill-fuchsia-500',
   angle: 'fill-amber-500',
   grid: 'fill-slate-400',

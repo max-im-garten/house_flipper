@@ -60,3 +60,13 @@ describe('wall tool', () => {
     expect(wallCount()).toBe(1);
   });
 });
+
+describe('wall tool on an upper storey', () => {
+  beforeEach(() => useProjectStore.getState().loadProject(createProject('Test', 'EG')));
+
+  it('does not end the chain on a corner of the storey below', () => {
+    wallClick(at(0, 0));
+    wallClick(at(10, 0, 'underlay'));
+    expect(useProjectStore.getState().drawing.from).toEqual({ x: 10, y: 0 });
+  });
+});

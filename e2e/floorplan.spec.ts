@@ -58,3 +58,12 @@ test('restores the plan from autosave after a reload', async ({ page }) => {
   await page.reload();
   await expect(page.getByTestId('room-count')).toHaveText('1');
 });
+
+test('shows the storey below as underlay on an upper floor', async ({ page }) => {
+  await page.goto('/');
+  await drawRectangle(page, '8', '6');
+  await expect(page.getByTestId('underlay')).toHaveCount(0);
+  await page.getByRole('button', { name: '+ Geschoss' }).click();
+  await expect(page.getByTestId('underlay').locator('polygon')).toHaveCount(4);
+  await expect(page.getByTestId('room-count')).toHaveText('0');
+});
