@@ -22,7 +22,7 @@ Each stage ends with a runnable app on `main`. **AT** = automated tests (CI), **
 
 ### Stage 2: 3D view + openings
 
-- 3D extrusion of walls and slabs, windows and doors as CSG holes, a simple gable/flat roof, storey visibility, section plane, click-to-select with an inspector, and 2D↔3D selection sync.
+- 3D extrusion of walls and slabs, windows and doors as holes in the wall mesh, a simple gable/flat roof, storey visibility, section plane, click-to-select with an inspector, and 2D↔3D selection sync.
 - **AT:** mesh generation tests (vertex count and bounds); opening placement constraints (no opening outside its wall or overlapping another); E2E: add a window in 2D, and it appears in the 3D scene graph.
 - **HF:** model your house with windows and roof. Does it look right? Is orbiting smooth on the laptop (Iris Xe)? Is selecting and editing in 3D intuitive?
 

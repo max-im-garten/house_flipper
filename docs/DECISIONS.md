@@ -2,6 +2,12 @@
 
 Newest first. Format: date · decision · why.
 
+- **2026-12-18 · Demo house as model data, built by model operations.** `apps/web/src/demo` builds the house with `addWall`/`addOpening`/`copyExteriorWalls`, not from a stored `.hfp`, so it can't fall out of step with the schema. Loading it is one undo step (`replaceProject`). Room names come from i18n.
+- **2026-12-18 · 3D: react-three-fiber, render on demand, meshes from `@hf/geometry`.** `frameloop="demand"` renders only after changes or camera moves, which keeps the iGPU idle. Meshes are built in the pure geometry package as plain arrays (testable in Node) and memoized per immutable storey object, so an edit rebuilds only its storey.
+- **2026-12-18 · Openings are cut while building the wall mesh, not by CSG.** Walls are straight boxes, so holes can be cut by splitting the faces into rectangles around the openings plus reveal faces. This is faster and more robust than `three-bvh-csg` and keeps three.js out of the geometry package.
+- **2026-12-18 · Roof per storey, over the largest building footprint's bounding box.** The roof belongs to the storey it sits on (eaves height above that storey's floor, so a knee wall is just `eavesHeight_m`). Walls of that storey are cut to the roof's underside, which forms the gable walls. Limitation: L-shaped plans get one roof over the bounding rectangle.
+- **2026-12-18 · Schema v2:** `openings` (window/door on a wall, position along its centre line) and `roof` per storey. Migration 1→2 adds empty values.
+- **2026-12-18 · Default view 2D | 3D side by side.** The 3D view updates live while drawing in 2D; this is the main payoff of stage 2. 2D-only and 3D-only stay one click away.
 - **2026-12-18 · Agents for well-specified subtasks.** Pure algorithms with tests (room detection), clearly bounded modules (persistence) and research/data entry (material seed) go to Sonnet agents in separate git worktrees, which are merged after `pnpm check`. Architecture and UX stay with the main session (Opus).
 - **2026-12-18 · 2D editor in plain SVG, rendered in screen pixels.** No canvas library is needed for a few hundred walls. The DOM makes hit testing and Playwright tests easy, and line widths and labels stay crisp at any zoom.
 - **2026-12-18 · Walls are centre lines and meet only at corners.** `addWall` snaps to corners and splits walls at T-junctions and crossings, so the wall graph stays planar. Wall outlines in 2D are rectangles extended into joints; proper mitred joints come with the 3D mesh in stage 2.

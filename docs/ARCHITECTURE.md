@@ -7,7 +7,7 @@
 | `apps/web`          | React UI: 2D editor, 3D viewer, inspector, i18n                     | all packages |
 | `apps/desktop`      | Tauri 2 shell around the `apps/web` build; native file access later | —            |
 | `packages/model`    | Domain types, IDs, model operations, commands                       | —            |
-| `packages/geometry` | Polygons, wall graph, room detection, mesh data                     | model        |
+| `packages/geometry` | Polygons, room detection, wall/slab/pane meshes, roof geometry      | model        |
 | `packages/physics`  | U-value, Glaser, heat load, energy balance, RC solver               | model        |
 
 Planned (created in their stage): `materials-db` (stage 3), `heating` (stage 4), `advisor` (stage 6).
@@ -35,11 +35,29 @@ user input (2D editor / 3D / inspector)
 ```
 src/app/          App shell: toolbar, storey list, file buttons, global shortcuts, autosave restore
 src/state/        Zustand store: undo history of the Project, active storey, tool, selection, drawing state
-src/editor2d/     2D editor: Editor2D, layers/ (grid, rooms, walls, corners, drawing preview),
-                  pure helpers (viewport, snapping, lengthInput, wallOutline, wallTool) with tests
-src/inspector/    Right panel: wall, room and storey properties
+src/editor2d/     2D editor: Editor2D, layers/ (grid, underlay, rooms, walls, openings, corners,
+                  drawing preview), pure helpers (viewport, snapping, lengthInput, wallOutline,
+                  wallTool, openingTool) with tests
+src/viewer3d/     3D view (react-three-fiber, render on demand): BuildingModel (per-storey meshes
+                  from @hf/geometry, memoized per storey object), CameraFit, section clipping,
+                  SceneProbe (mesh counts on the canvas for E2E)
+src/inspector/    Right panel: wall, opening, room and storey properties (incl. roof)
+src/demo/         Demo house built with model operations (toolbar "Demo-Haus laden")
 src/persistence/  .hfp file save/open, IndexedDB autosave
 src/i18n/         de/en strings (identical keys, checked by a test)
 ```
+
+## 3D pipeline
+
+`Storey` → `@hf/geometry` → `MeshData` (plain typed arrays, z up, metres) → `viewer3d` turns it into
+three.js `BufferGeometry` and rotates the building group by −90° about x (world = (x, z, −y)).
+
+- `mesh/wallFootprints`: mitred wall outlines at the corners.
+- `mesh/wallMesh`: extrudes a footprint and cuts window and door holes directly into the faces
+  (no CSG). The top edge can follow a height function, which is how gable walls get their shape.
+- `mesh/paneMesh`: glass or door leaf inside each hole. `mesh/slabMesh`: floor and ceiling slabs
+  from the building footprints (earcut).
+- `roof/roofGeometry`: flat, shed, gable and hip roofs over a rectangular footprint. It returns the
+  roof mesh, plus `heightAt` and `breakParams` so the walls below can be cut to the roof's underside.
 
 All edits go through `apply`/`applyToStorey` in the store, which makes each edit one undo step. Model operations are pure functions from `@hf/model`.
