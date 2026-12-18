@@ -1,18 +1,21 @@
 import { expect, test, type Page } from '@playwright/test';
 import { openEditor2D } from './helpers';
 
-/** Draws a 10 × 8 m rectangle by clicking (default zoom: 40 px/m). Returns the start point. */
-async function drawHouse(page: Page) {
+/**
+ * Draws a rectangle of 10 × 8 steps by clicking, `step_px` apart (default zoom is 40 px/m, so
+ * the default gives a 10 × 8 m house). Returns the start point.
+ */
+async function drawHouse(page: Page, step_px = 40) {
   const box = (await page.getByTestId('editor2d').boundingBox())!;
   const s = { x: box.x + 150, y: box.y + box.height - 150 };
   for (const [dx, dy] of [
     [0, 0],
-    [400, 0],
-    [400, -320],
-    [0, -320],
+    [10, 0],
+    [10, -8],
+    [0, -8],
     [0, 0],
   ] as const) {
-    await page.mouse.click(s.x + dx, s.y + dy);
+    await page.mouse.click(s.x + dx * step_px, s.y + dy * step_px);
   }
   return s;
 }
@@ -44,4 +47,16 @@ test('rejects a window that does not fit next to another opening', async ({ page
   await page.mouse.click(s.x + 100, s.y);
   await page.mouse.click(s.x + 110, s.y);
   await expect(page.getByTestId('opening')).toHaveCount(1);
+});
+
+test('a window placed in 2D appears in the 3D scene', async ({ page }) => {
+  await page.goto('/');
+  const s = await drawHouse(page, 20);
+  const canvas = page.getByTestId('viewer3d').locator('canvas');
+  await expect(canvas).toHaveAttribute('data-walls', '4');
+  await expect(canvas).toHaveAttribute('data-panes', '0');
+  await page.keyboard.press('f');
+  await page.mouse.click(s.x + 50, s.y);
+  await expect(page.getByTestId('opening')).toHaveCount(1);
+  await expect(canvas).toHaveAttribute('data-panes', '1');
 });

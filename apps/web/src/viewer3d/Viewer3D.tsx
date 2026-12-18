@@ -7,6 +7,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { selectActiveStorey, useProjectStore } from '../state/projectStore';
 import { BuildingModel } from './BuildingModel';
 import { CameraFit } from './CameraFit';
+import { SceneProbe } from './SceneProbe';
 import { setClipping } from './materials';
 import { View3DControls } from './View3DControls';
 
@@ -49,6 +50,7 @@ export function Viewer3D() {
         <SectionClipping />
         <OrbitControls makeDefault maxPolarAngle={Math.PI / 2 - 0.02} />
         <CameraFit fitRequest={fitRequest} />
+        <SceneProbe />
       </Canvas>
       <View3DControls />
       <button

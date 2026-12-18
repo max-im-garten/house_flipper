@@ -7,16 +7,18 @@ import { useProjectStore, type Selection } from '../state/projectStore';
 import { storeyModel, type StoreyModel } from './buildingMeshes';
 import type { Storey, WallId } from '@hf/model';
 import { MATERIALS } from './materials';
+import { PROBE_NAMES } from './probeNames';
 import { useMeshGeometry } from './MeshDataGeometry';
 
 function Part(props: {
   mesh: MeshData;
   material: Material;
+  name?: string;
   onClick?: (e: ThreeEvent<MouseEvent>) => void;
 }) {
   const geometry = useMeshGeometry(props.mesh);
   const click = props.onClick ? { onClick: props.onClick } : {};
-  return <mesh geometry={geometry} material={props.material} {...click} />;
+  return <mesh geometry={geometry} material={props.material} name={props.name ?? ''} {...click} />;
 }
 
 interface StoreyViewProps {
@@ -50,6 +52,7 @@ function StoreyView({ storey, isTop, capped }: StoreyViewProps) {
         <Part
           key={wallId}
           mesh={mesh}
+          name={PROBE_NAMES.wall}
           material={wallMaterial(model, wallId, selection)}
           onClick={pick({ kind: 'wall', id: wallId })}
         />
@@ -65,6 +68,7 @@ function StoreyView({ storey, isTop, capped }: StoreyViewProps) {
           <Part
             key={openingId}
             mesh={mesh}
+            name={PROBE_NAMES.pane}
             material={material}
             onClick={pick({ kind: 'opening', id: openingId })}
           />
