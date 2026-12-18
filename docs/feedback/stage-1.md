@@ -36,3 +36,6 @@ Start: `conda activate house_flipper && pnpm dev`, open http://localhost:5173 (C
   - **Done:** the walls of the storey below are drawn in light grey and can't be clicked.
   - The cursor snaps to the corners below (teal dot) and aligns with them. Snapping to a corner below doesn't end the wall chain.
   - "Grundriss einpassen" fits to the storey below while the current storey is empty.
+- **Wish:** an option to copy the exterior walls when adding a storey.
+  - **Done:** "+ Geschoss" offers "Mit Außenwänden von unten" or "Leer".
+  - Exterior walls split by interior walls below are merged back into single walls. Room names aren't copied.

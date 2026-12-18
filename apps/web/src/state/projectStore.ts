@@ -3,6 +3,7 @@ import {
   canRedo,
   canUndo,
   commit,
+  copyExteriorWalls,
   createHistory,
   createProject,
   findStorey,
@@ -56,7 +57,8 @@ interface ProjectState {
   readonly select: (selection: Selection) => void;
   readonly setDrawing: (drawing: Drawing) => void;
   readonly setActiveStorey: (id: StoreyId) => void;
-  readonly addStorey: () => void;
+  /** Adds a storey on top; optionally with the exterior walls of the current top storey. */
+  readonly addStorey: (copyExterior: boolean) => void;
   /** Replaces the whole project (open file / restore autosave); clears undo history. */
   readonly loadProject: (project: Project) => void;
 }
@@ -90,13 +92,18 @@ export const useProjectStore = create<ProjectState>()((set, get) => ({
   setDrawing: (drawing) => set({ drawing }),
   setActiveStorey: (activeStoreyId) =>
     set({ activeStoreyId, selection: null, drawing: IDLE_DRAWING }),
-  addStorey: () => {
+  addStorey: (copyExterior) => {
     const { history } = get();
+    const top = history.present.storeys[history.present.storeys.length - 1];
     const name = i18n.t('defaults.upperFloor', { n: history.present.storeys.length });
-    const { project, storeyId } = addStoreyOnTop(history.present, name);
+    const added = addStoreyOnTop(history.present, name);
+    const project =
+      copyExterior && top
+        ? updateStorey(added.project, added.storeyId, (s) => copyExteriorWalls(top, s))
+        : added.project;
     set({
       history: commit(history, project),
-      activeStoreyId: storeyId,
+      activeStoreyId: added.storeyId,
       selection: null,
       drawing: IDLE_DRAWING,
     });

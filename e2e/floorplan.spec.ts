@@ -64,6 +64,17 @@ test('shows the storey below as underlay on an upper floor', async ({ page }) =>
   await drawRectangle(page, '8', '6');
   await expect(page.getByTestId('underlay')).toHaveCount(0);
   await page.getByRole('button', { name: '+ Geschoss' }).click();
+  await page.getByRole('button', { name: 'Leer' }).click();
   await expect(page.getByTestId('underlay').locator('polygon')).toHaveCount(4);
   await expect(page.getByTestId('room-count')).toHaveText('0');
+});
+
+test('adds a storey with the exterior walls of the storey below', async ({ page }) => {
+  await page.goto('/');
+  await drawRectangle(page, '10', '8');
+  await page.getByRole('button', { name: '+ Geschoss' }).click();
+  await page.getByRole('button', { name: 'Mit Außenwänden von unten' }).click();
+  await expect(page.getByTestId('inspector')).toContainText('1. Obergeschoss');
+  await expect(page.getByTestId('room-count')).toHaveText('1');
+  await expect(page.getByTestId('room-area')).toHaveText('73,56 m²');
 });

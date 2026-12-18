@@ -8,10 +8,21 @@
     "groundFloor": "Erdgeschoss",
     "upperFloor": "{{n}}. Obergeschoss"
   },
-  "tool": { "select": "Auswahl", "wall": "Wand" },
-  "wallKind": { "exterior": "Außenwand", "interior": "Innenwand" },
-  "edit": { "undo": "Rückgängig", "redo": "Wiederholen" },
-  "editor": { "fit": "Grundriss einpassen" },
+  "tool": {
+    "select": "Auswahl",
+    "wall": "Wand"
+  },
+  "wallKind": {
+    "exterior": "Außenwand",
+    "interior": "Innenwand"
+  },
+  "edit": {
+    "undo": "Rückgängig",
+    "redo": "Wiederholen"
+  },
+  "editor": {
+    "fit": "Grundriss einpassen"
+  },
   "hint": {
     "select": "Wand oder Raum anklicken zum Bearbeiten · Ecken ziehen · Entf löscht · Leertaste+Ziehen verschiebt die Ansicht",
     "wall": "Klicken, um eine Wand zu beginnen",
@@ -50,7 +61,9 @@
     "rooms": "Räume",
     "walls": "Wände",
     "netArea": "Nettofläche gesamt",
-    "help": "Wähle das Werkzeug „Wand“ (W) und zeichne die Außenwände. Räume werden automatisch erkannt, sobald Wände einen geschlossenen Umriss bilden."
+    "help": "Wähle das Werkzeug „Wand“ (W) und zeichne die Außenwände. Räume werden automatisch erkannt, sobald Wände einen geschlossenen Umriss bilden.",
+    "addWithExterior": "Mit Außenwänden von unten",
+    "addEmpty": "Leer"
   },
   "file": {
     "save": "Speichern",

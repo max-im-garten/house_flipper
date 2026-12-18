@@ -8,10 +8,21 @@
     "groundFloor": "Ground floor",
     "upperFloor": "Upper floor {{n}}"
   },
-  "tool": { "select": "Select", "wall": "Wall" },
-  "wallKind": { "exterior": "Exterior wall", "interior": "Interior wall" },
-  "edit": { "undo": "Undo", "redo": "Redo" },
-  "editor": { "fit": "Fit plan" },
+  "tool": {
+    "select": "Select",
+    "wall": "Wall"
+  },
+  "wallKind": {
+    "exterior": "Exterior wall",
+    "interior": "Interior wall"
+  },
+  "edit": {
+    "undo": "Undo",
+    "redo": "Redo"
+  },
+  "editor": {
+    "fit": "Fit plan"
+  },
   "hint": {
     "select": "Click a wall or room to edit · drag corners · Del deletes · Space+drag pans",
     "wall": "Click to start a wall",
@@ -50,7 +61,9 @@
     "rooms": "Rooms",
     "walls": "Walls",
     "netArea": "Total net area",
-    "help": "Choose the Wall tool (W) and draw the exterior walls. Rooms are detected automatically once walls form a closed outline."
+    "help": "Choose the Wall tool (W) and draw the exterior walls. Rooms are detected automatically once walls form a closed outline.",
+    "addWithExterior": "With exterior walls from below",
+    "addEmpty": "Empty"
   },
   "file": {
     "save": "Save",
