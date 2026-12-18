@@ -2,5 +2,10 @@
   "app": {
     "title": "House Flipper",
     "disclaimer": "Ergebnisse sind Orientierungswerte und ersetzen keine Energieberatung."
+  },
+  "defaults": {
+    "projectName": "Mein Haus",
+    "groundFloor": "Erdgeschoss",
+    "upperFloor": "{{n}}. Obergeschoss"
   }
 }

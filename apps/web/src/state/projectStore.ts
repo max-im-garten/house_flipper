@@ -1,0 +1,108 @@
+import {
+  addStoreyOnTop,
+  canRedo,
+  canUndo,
+  commit,
+  createHistory,
+  createProject,
+  findStorey,
+  redo,
+  undo,
+  updateStorey,
+  type CornerId,
+  type History,
+  type Project,
+  type RoomMetaId,
+  type Storey,
+  type StoreyId,
+  type WallId,
+  type WallKind,
+} from '@hf/model';
+import { create } from 'zustand';
+import { i18n } from '../i18n/setup';
+
+export type Tool = 'select' | 'wall';
+
+export type Selection =
+  | { readonly kind: 'wall'; readonly id: WallId }
+  | { readonly kind: 'corner'; readonly id: CornerId }
+  | { readonly kind: 'room'; readonly key: string; readonly metaId: RoomMetaId | undefined }
+  | null;
+
+interface ProjectState {
+  readonly history: History<Project>;
+  readonly activeStoreyId: StoreyId;
+  readonly tool: Tool;
+  readonly wallKind: WallKind;
+  readonly selection: Selection;
+  /** Applies a change to the project as one undo step. */
+  readonly apply: (fn: (p: Project) => Project) => void;
+  /** Applies a change to the active storey as one undo step. */
+  readonly applyToStorey: (fn: (s: Storey) => Storey) => void;
+  readonly undo: () => void;
+  readonly redo: () => void;
+  readonly setTool: (tool: Tool) => void;
+  readonly setWallKind: (kind: WallKind) => void;
+  readonly select: (selection: Selection) => void;
+  readonly setActiveStorey: (id: StoreyId) => void;
+  readonly addStorey: () => void;
+  /** Replaces the whole project (open file / restore autosave); clears undo history. */
+  readonly loadProject: (project: Project) => void;
+}
+
+function newDefaultProject(): Project {
+  return createProject(i18n.t('defaults.projectName'), i18n.t('defaults.groundFloor'));
+}
+
+function firstStoreyId(project: Project): StoreyId {
+  const first = project.storeys[0];
+  if (!first) throw new Error('Project without storeys');
+  return first.id;
+}
+
+const initialProject = newDefaultProject();
+
+export const useProjectStore = create<ProjectState>()((set, get) => ({
+  history: createHistory(initialProject),
+  activeStoreyId: firstStoreyId(initialProject),
+  tool: 'wall',
+  wallKind: 'exterior',
+  selection: null,
+  apply: (fn) => set((s) => ({ history: commit(s.history, fn(s.history.present)) })),
+  applyToStorey: (fn) => get().apply((p) => updateStorey(p, get().activeStoreyId, fn)),
+  undo: () => set((s) => withValidStorey({ history: undo(s.history), selection: null }, s)),
+  redo: () => set((s) => withValidStorey({ history: redo(s.history), selection: null }, s)),
+  setTool: (tool) => set({ tool, selection: null }),
+  setWallKind: (wallKind) => set({ wallKind }),
+  select: (selection) => set({ selection }),
+  setActiveStorey: (activeStoreyId) => set({ activeStoreyId, selection: null }),
+  addStorey: () => {
+    const { history } = get();
+    const name = i18n.t('defaults.upperFloor', { n: history.present.storeys.length });
+    const { project, storeyId } = addStoreyOnTop(history.present, name);
+    set({ history: commit(history, project), activeStoreyId: storeyId, selection: null });
+  },
+  loadProject: (project) =>
+    set({
+      history: createHistory(project),
+      activeStoreyId: firstStoreyId(project),
+      selection: null,
+    }),
+}));
+
+/** After undo/redo the active storey may no longer exist; fall back to the first one. */
+function withValidStorey(
+  next: { history: History<Project>; selection: Selection },
+  prev: ProjectState,
+): Partial<ProjectState> {
+  const exists = findStorey(next.history.present, prev.activeStoreyId);
+  return exists ? next : { ...next, activeStoreyId: firstStoreyId(next.history.present) };
+}
+
+export const selectProject = (s: ProjectState): Project => s.history.present;
+
+export const selectActiveStorey = (s: ProjectState): Storey | undefined =>
+  findStorey(s.history.present, s.activeStoreyId);
+
+export const selectCanUndo = (s: ProjectState): boolean => canUndo(s.history);
+export const selectCanRedo = (s: ProjectState): boolean => canRedo(s.history);

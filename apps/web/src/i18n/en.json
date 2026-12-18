@@ -2,5 +2,10 @@
   "app": {
     "title": "House Flipper",
     "disclaimer": "Results are estimates and do not replace a certified energy consultation."
+  },
+  "defaults": {
+    "projectName": "My house",
+    "groundFloor": "Ground floor",
+    "upperFloor": "Upper floor {{n}}"
   }
 }
