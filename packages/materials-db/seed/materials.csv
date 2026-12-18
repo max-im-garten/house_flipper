@@ -1,0 +1,133 @@
+id,name_de,name_en,category,lambda_W_mK,rho_kg_m3,c_J_kgK,mu_dry,mu_wet,sd_m,fire_class,source_ids,notes
+brick-clinker-1800,Vollklinker/Hochlochklinker 1800,Clinker brick 1800,masonry,0.81,1800,,100,50,,,S01,"DIN 4108-4 row 4.1.1, normal/thin-bed mortar included; mu 50/100"
+brick-clinker-2000,Vollklinker/Hochlochklinker 2000,Clinker brick 2000,masonry,0.96,2000,,100,50,,,S01,"DIN 4108-4 row 4.1.1, normal/thin-bed mortar included; mu 50/100"
+brick-solid-1200,Vollziegel/Hochlochziegel 1200,Solid/perforated clay brick 1200,masonry,0.5,1200,,10,5,,,S01,"DIN 4108-4 row 4.1.2 (Vollziegel, Hochlochziegel, Fuellziegel); mu 5/10; c not verified (sources disagree: 840-920, see README)"
+brick-solid-1400,Vollziegel/Hochlochziegel 1400,Solid/perforated clay brick 1400,masonry,0.58,1400,,10,5,,,S01,"DIN 4108-4 row 4.1.2 (Vollziegel, Hochlochziegel, Fuellziegel); mu 5/10; c not verified (sources disagree: 840-920, see README)"
+brick-solid-1600,Vollziegel/Hochlochziegel 1600,Solid/perforated clay brick 1600,masonry,0.68,1600,,10,5,,,S01,"DIN 4108-4 row 4.1.2 (Vollziegel, Hochlochziegel, Fuellziegel); mu 5/10; c not verified (sources disagree: 840-920, see README)"
+brick-solid-1800,Vollziegel/Hochlochziegel 1800,Solid/perforated clay brick 1800,masonry,0.81,1800,,10,5,,,S01,"DIN 4108-4 row 4.1.2 (Vollziegel, Hochlochziegel, Fuellziegel); mu 5/10; c not verified (sources disagree: 840-920, see README)"
+brick-solid-2000,Vollziegel/Hochlochziegel 2000,Solid/perforated clay brick 2000,masonry,0.96,2000,,10,5,,,S01,"DIN 4108-4 row 4.1.2 (Vollziegel, Hochlochziegel, Fuellziegel); mu 5/10; c not verified (sources disagree: 840-920, see README)"
+brick-hlz-ab-600,Leichthochlochziegel HLzA/HLzB 600 (Normalmoertel),Lightweight perforated brick HLzA/B 600 (normal mortar),masonry,0.33,600,,10,5,,,S01,"DIN 4108-4 row 4.1.3, column NM/DM; with lightweight mortar LM21/LM36 value is lower (see standard); mu 5/10"
+brick-hlz-ab-800,Leichthochlochziegel HLzA/HLzB 800 (Normalmoertel),Lightweight perforated brick HLzA/B 800 (normal mortar),masonry,0.39,800,,10,5,,,S01,"DIN 4108-4 row 4.1.3, column NM/DM; with lightweight mortar LM21/LM36 value is lower (see standard); mu 5/10"
+brick-hlz-ab-1000,Leichthochlochziegel HLzA/HLzB 1000 (Normalmoertel),Lightweight perforated brick HLzA/B 1000 (normal mortar),masonry,0.45,1000,,10,5,,,S01,"DIN 4108-4 row 4.1.3, column NM/DM; with lightweight mortar LM21/LM36 value is lower (see standard); mu 5/10"
+brick-hlz-w-700,Hochlochziegel HLzW 700 (Normalmoertel),Perforated brick HLzW 700 (normal mortar),masonry,0.24,700,,10,5,,,S01,"DIN 4108-4 row 4.1.4, column NM; mu 5/10"
+sandlime-ks-1000,"Kalksandstein RDK 1,0",Sand-lime brick (KS) class 1.0,masonry,0.5,1000,1000,10,5,,,S01;S02;S30,"DIN 4108-4 row 4.2 (mu 5/10 up to 1600, 15/25 from 1800 per S02); c=1000 from Xella (Silka) S30"
+sandlime-ks-1200,"Kalksandstein RDK 1,2",Sand-lime brick (KS) class 1.2,masonry,0.56,1200,1000,10,5,,,S01;S02;S30,"DIN 4108-4 row 4.2 (mu 5/10 up to 1600, 15/25 from 1800 per S02); c=1000 from Xella (Silka) S30"
+sandlime-ks-1400,"Kalksandstein RDK 1,4",Sand-lime brick (KS) class 1.4,masonry,0.7,1400,1000,10,5,,,S01;S02;S30,"DIN 4108-4 row 4.2 (mu 5/10 up to 1600, 15/25 from 1800 per S02); c=1000 from Xella (Silka) S30"
+sandlime-ks-1600,"Kalksandstein RDK 1,6",Sand-lime brick (KS) class 1.6,masonry,0.79,1600,1000,10,5,,,S01;S02;S30,"DIN 4108-4 row 4.2 (mu 5/10 up to 1600, 15/25 from 1800 per S02); c=1000 from Xella (Silka) S30"
+sandlime-ks-1800,"Kalksandstein RDK 1,8",Sand-lime brick (KS) class 1.8,masonry,0.99,1800,1000,25,15,,,S01;S02;S30,"DIN 4108-4 row 4.2 (mu 5/10 up to 1600, 15/25 from 1800 per S02); c=1000 from Xella (Silka) S30"
+sandlime-ks-2000,"Kalksandstein RDK 2,0",Sand-lime brick (KS) class 2.0,masonry,1.1,2000,1000,25,15,,,S01;S02;S30,"DIN 4108-4 row 4.2 (mu 5/10 up to 1600, 15/25 from 1800 per S02); c=1000 from Xella (Silka) S30"
+sandlime-ks-2200,"Kalksandstein RDK 2,2",Sand-lime brick (KS) class 2.2,masonry,1.3,2200,,25,15,,,S01;S02;S30,"DIN 4108-4 row 4.2 (mu 5/10 up to 1600, 15/25 from 1800 per S02); c=1000 from Xella (Silka) S30"
+sandlime-ks-insulating-1000,Kalksandstein Waermedaemmstein 1000,Thermally optimised sand-lime unit 1000,masonry,0.27,1000,,10,5,,,S02;S01,UNIKA Tafel 3 row 1.2 (abZ units); lambda design; mu 5/10. POSSIBLE CONFLICT: layout-scrambled text of S01 shows 0.26/0.29 near the KS rows; verify against the standard
+sandlime-ks-insulating-1200,Kalksandstein Waermedaemmstein 1200,Thermally optimised sand-lime unit 1200,masonry,0.33,1200,,10,5,,,S02,UNIKA Tafel 3 row 1.2 (abZ units)
+aac-block-350,Porenbeton-Planstein PP 350,Autoclaved aerated concrete planblock 350,masonry,0.11,350,1000,10,5,,,S01;S30,"DIN 4108-4 row 4.3 (DIN EN 771-4 blocks, thin-bed); c=1000 (Xella S30); mu 5/10; manufacturer products often better, see products.csv"
+aac-block-400,Porenbeton-Planstein PP 400,Autoclaved aerated concrete planblock 400,masonry,0.13,400,1000,10,5,,,S01;S30,"DIN 4108-4 row 4.3 (DIN EN 771-4 blocks, thin-bed); c=1000 (Xella S30); mu 5/10; manufacturer products often better, see products.csv"
+aac-block-500,Porenbeton-Planstein PP 500,Autoclaved aerated concrete planblock 500,masonry,0.16,500,1000,10,5,,,S01;S30,"DIN 4108-4 row 4.3 (DIN EN 771-4 blocks, thin-bed); c=1000 (Xella S30); mu 5/10; manufacturer products often better, see products.csv"
+aac-block-600,Porenbeton-Planstein PP 600,Autoclaved aerated concrete planblock 600,masonry,0.19,600,1000,10,5,,,S01;S30,"DIN 4108-4 row 4.3 (DIN EN 771-4 blocks, thin-bed); c=1000 (Xella S30); mu 5/10; manufacturer products often better, see products.csv"
+aac-block-700,Porenbeton-Planstein PP 700,Autoclaved aerated concrete planblock 700,masonry,0.22,700,1000,10,5,,,S01;S30,"DIN 4108-4 row 4.3 (DIN EN 771-4 blocks, thin-bed); c=1000 (Xella S30); mu 5/10; manufacturer products often better, see products.csv"
+aac-block-800,Porenbeton-Planstein PP 800,Autoclaved aerated concrete planblock 800,masonry,0.25,800,1000,10,5,,,S01;S30,"DIN 4108-4 row 4.3 (DIN EN 771-4 blocks, thin-bed); c=1000 (Xella S30); mu 5/10; manufacturer products often better, see products.csv"
+aac-element-350,Dampfgehaerteter Porenbeton (Bauteile) 350,Autoclaved aerated concrete (components) 350,concrete,0.11,350,1000,10,5,,,S01;S30,DIN 4108-4 row 2.3 (DIN EN 12602 components); mu 5/10; c=1000 from Xella S30
+aac-element-400,Dampfgehaerteter Porenbeton (Bauteile) 400,Autoclaved aerated concrete (components) 400,concrete,0.12,400,1000,10,5,,,S01;S30,DIN 4108-4 row 2.3 (DIN EN 12602 components); mu 5/10; c=1000 from Xella S30
+aac-element-450,Dampfgehaerteter Porenbeton (Bauteile) 450,Autoclaved aerated concrete (components) 450,concrete,0.13,450,1000,10,5,,,S01;S30,DIN 4108-4 row 2.3 (DIN EN 12602 components); mu 5/10; c=1000 from Xella S30
+aac-element-500,Dampfgehaerteter Porenbeton (Bauteile) 500,Autoclaved aerated concrete (components) 500,concrete,0.14,500,1000,10,5,,,S01;S30,DIN 4108-4 row 2.3 (DIN EN 12602 components); mu 5/10; c=1000 from Xella S30
+aac-element-550,Dampfgehaerteter Porenbeton (Bauteile) 550,Autoclaved aerated concrete (components) 550,concrete,0.16,550,1000,10,5,,,S01;S30,DIN 4108-4 row 2.3 (DIN EN 12602 components); mu 5/10; c=1000 from Xella S30
+aac-element-600,Dampfgehaerteter Porenbeton (Bauteile) 600,Autoclaved aerated concrete (components) 600,concrete,0.18,600,1000,10,5,,,S01;S30,DIN 4108-4 row 2.3 (DIN EN 12602 components); mu 5/10; c=1000 from Xella S30
+aac-element-700,Dampfgehaerteter Porenbeton (Bauteile) 700,Autoclaved aerated concrete (components) 700,concrete,0.2,700,1000,10,5,,,S01;S30,DIN 4108-4 row 2.3 (DIN EN 12602 components); mu 5/10; c=1000 from Xella S30
+aac-element-800,Dampfgehaerteter Porenbeton (Bauteile) 800,Autoclaved aerated concrete (components) 800,concrete,0.23,800,1000,10,5,,,S01;S30,DIN 4108-4 row 2.3 (DIN EN 12602 components); mu 5/10; c=1000 from Xella S30
+aac-element-1000,Dampfgehaerteter Porenbeton (Bauteile) 1000,Autoclaved aerated concrete (components) 1000,concrete,0.29,1000,1000,10,5,,,S01;S30,DIN 4108-4 row 2.3 (DIN EN 12602 components); mu 5/10; c=1000 from Xella S30
+lwc-pumice-600,Leichtbeton mit Naturbims 600,"Lightweight concrete, natural pumice 600",masonry,0.18,600,,15,5,,,S01,"DIN 4108-4 row 2.4.2.1 (haufwerkporig, Naturbims); mu 5/15"
+lwc-pumice-800,Leichtbeton mit Naturbims 800,"Lightweight concrete, natural pumice 800",masonry,0.24,800,,15,5,,,S01,"DIN 4108-4 row 2.4.2.1 (haufwerkporig, Naturbims); mu 5/15"
+lwc-pumice-1000,Leichtbeton mit Naturbims 1000,"Lightweight concrete, natural pumice 1000",masonry,0.32,1000,,15,5,,,S01,"DIN 4108-4 row 2.4.2.1 (haufwerkporig, Naturbims); mu 5/15"
+lwc-expanded-clay-600,Leichtbeton mit Blaehton 600,"Lightweight concrete, expanded clay 600",masonry,0.19,600,,15,5,,,S01,"DIN 4108-4 row 2.4.2.2 (haufwerkporig, Blaehton); mu 5/15"
+lwc-expanded-clay-800,Leichtbeton mit Blaehton 800,"Lightweight concrete, expanded clay 800",masonry,0.26,800,,15,5,,,S01,"DIN 4108-4 row 2.4.2.2 (haufwerkporig, Blaehton); mu 5/15"
+lwc-expanded-clay-1000,Leichtbeton mit Blaehton 1000,"Lightweight concrete, expanded clay 1000",masonry,0.35,1000,,15,5,,,S01,"DIN 4108-4 row 2.4.2.2 (haufwerkporig, Blaehton); mu 5/15"
+lwc-expanded-clay-1400,Leichtbeton mit Blaehton 1400,"Lightweight concrete, expanded clay 1400",masonry,0.55,1400,,15,5,,,S01,"DIN 4108-4 row 2.4.2.2 (haufwerkporig, Blaehton); mu 5/15"
+lwc-closed-800,Leichtbeton geschlossenes Gefuege 800,"Lightweight concrete, closed structure 800",concrete,0.39,800,,150,70,,,S01,"DIN 4108-4 row 2.2 (porous aggregate per DIN EN 13055-1, without quartz sand); mu 70/150"
+lwc-closed-1200,Leichtbeton geschlossenes Gefuege 1200,"Lightweight concrete, closed structure 1200",concrete,0.62,1200,,150,70,,,S01,"DIN 4108-4 row 2.2 (porous aggregate per DIN EN 13055-1, without quartz sand); mu 70/150"
+lwc-closed-1600,Leichtbeton geschlossenes Gefuege 1600,"Lightweight concrete, closed structure 1600",concrete,1.0,1600,,150,70,,,S01,"DIN 4108-4 row 2.2 (porous aggregate per DIN EN 13055-1, without quartz sand); mu 70/150"
+lwc-closed-2000,Leichtbeton geschlossenes Gefuege 2000,"Lightweight concrete, closed structure 2000",concrete,1.35,2000,,150,70,,,S01,"DIN 4108-4 row 2.2 (porous aggregate per DIN EN 13055-1, without quartz sand); mu 70/150"
+concrete-2400,Beton 2400 (hohe Rohdichte),"Concrete, high density 2400",concrete,2.0,2400,1000,130,80,,,S09;S03,lambda/c from EN ISO 10456 Table 3 per S09 excerpt; mu from S03; DIN 4108-4 row 2.1 refers to ISO 10456
+concrete-reinforced-2300,Stahlbeton 1 % Bewehrung,Reinforced concrete 1 % steel,concrete,2.3,2300,1000,130,80,,,S02;S09;S10,UNIKA gives mu 80/130; c=1000 per ISO 10456 excerpts S09/S10
+concrete-reinforced-2400,Stahlbeton 2 % Bewehrung,Reinforced concrete 2 % steel,concrete,2.5,2400,1000,130,80,,,S02;S09,UNIKA mu 80/130; c per S09 (same concrete class)
+plaster-lime-1800,Kalk-/Kalkzement-/Putzmoertel aus hydraulischem Kalk,Lime / lime-cement plaster,mortar-plaster,1.0,1800,,35,15,,,S01;S02,"DIN 4108-4 row 1.1.1; rho in brackets = estimate only per standard; mu 15/35; c: S06 lists lime plaster 960 (low reliability, not used)"
+plaster-gypsum-900,Gipsputz 900,Gypsum plaster 900,mortar-plaster,0.3,900,,10,4,,,S01,DIN 4108-4:2020 row 1.1.2 (Gipsputzmoertel DIN EN 13279-1); mu 4/10. CONFLICT: UNIKA/older DIN list 1200 -> 0.51 and 1400 -> 0.70
+plaster-gypsum-1200,Gipsputz 1200,Gypsum plaster 1200,mortar-plaster,0.43,1200,,10,4,,,S01,DIN 4108-4:2020 row 1.1.2 (Gipsputzmoertel DIN EN 13279-1); mu 4/10. CONFLICT: UNIKA/older DIN list 1200 -> 0.51 and 1400 -> 0.70
+plaster-gypsum-1500,Gipsputz 1500,Gypsum plaster 1500,mortar-plaster,0.56,1500,,10,4,,,S01,DIN 4108-4:2020 row 1.1.2 (Gipsputzmoertel DIN EN 13279-1); mu 4/10. CONFLICT: UNIKA/older DIN list 1200 -> 0.51 and 1400 -> 0.70
+plaster-light-700,Leichtputz <=700,Lightweight plaster <=700,mortar-plaster,0.25,700,,20,15,,,S01;S02,DIN 4108-4 row 1.1.5; mu 15/20
+plaster-light-1000,Leichtputz <=1000,Lightweight plaster <=1000,mortar-plaster,0.38,1000,,20,15,,,S01;S02,DIN 4108-4 row 1.1.4; mu 15/20
+plaster-synthetic-resin,Kunstharzputz,Synthetic resin plaster,mortar-plaster,0.7,1100,,200,50,,,S01,DIN 4108-4 row 1.1.6; rho bracketed (estimate); mu 50/200
+plaster-thermal-t1,Waermedaemmputz Kategorie T1,Thermal insulating plaster cat. T1,mortar-plaster,0.12,,,20,5,,,S01,DIN 4108-4 Table 2 row 5.11 (DIN EN 998-1); lambda_B; mu 5/20
+plaster-thermal-t2,Waermedaemmputz Kategorie T2,Thermal insulating plaster cat. T2,mortar-plaster,0.24,,,20,5,,,S01,DIN 4108-4 Table 2 row 5.11 (DIN EN 998-1); lambda_B; mu 5/20
+mortar-cement-2000,Zementmoertel,Cement mortar,mortar-plaster,1.6,2000,,35,15,,,S01,DIN 4108-4 row 1.2.1; mu 15/35
+mortar-masonry-nm-1800,Normalmauermoertel NM,Normal masonry mortar NM,mortar-plaster,1.2,1800,,35,15,,,S01;S02,DIN 4108-4 row 1.2.2; mu 15/35
+mortar-thinbed-1600,Duennbettmauermoertel DM,Thin-bed masonry mortar,mortar-plaster,1.0,1600,,35,15,,,S01;S02,DIN 4108-4 row 1.2.3; mu 15/35
+mortar-light-lm36,Leichtmauermoertel LM36 (<=1000),Lightweight masonry mortar LM36,mortar-plaster,0.36,1000,,20,5,,,S01,"DIN 4108-4 row 1.2.4; mu 5/20 (row 1.2.6 value, applies to light mortars)"
+mortar-light-lm21,Leichtmauermoertel LM21 (<=700),Lightweight masonry mortar LM21,mortar-plaster,0.21,700,,20,5,,,S01,DIN 4108-4 row 1.2.5; mu 5/20
+screed-mastic-asphalt,Gussasphaltestrich,Mastic asphalt screed,screed,0.9,2300,,,,,,S01,DIN 4108-4 row 1.3.1; rho bracketed (estimate)
+screed-cement-2000,Zementestrich,Cement screed,screed,1.4,2000,1000,35,15,,,S01;S06,DIN 4108-4 row 1.3.2; mu 15/35; c=1000 from S06 (low reliability)
+screed-anhydrite-2100,Calciumsulfatestrich (Anhydritestrich),Calcium sulphate (anhydrite) screed,screed,1.2,2100,,35,15,,,S01;S02,DIN 4108-4 row 1.3.3; mu 15/35
+screed-calcium-sulphate-flow-2100,Calciumsulfat-Fliessestrich,Calcium sulphate flowing screed,screed,1.4,2100,,35,15,,,S01,DIN 4108-4 row 1.3.4; mu 15/35
+screed-magnesia-1400,Magnesiaestrich 1400,Magnesia screed 1400,screed,0.47,1400,,35,15,,,S01,DIN 4108-4 row 1.3.5; mu 15/35
+screed-magnesia-2300,Magnesiaestrich 2300,Magnesia screed 2300,screed,0.7,2300,,35,15,,,S01,DIN 4108-4 row 1.3.5; mu 15/35
+loam-800,Lehmbaustoff 800,Loam / earth building material 800,masonry,0.25,800,,10,5,,,S01,DIN 4108-4 row 8.5; mu 5/10
+loam-1200,Lehmbaustoff 1200,Loam / earth building material 1200,masonry,0.47,1200,,10,5,,,S01,DIN 4108-4 row 8.5; mu 5/10
+loam-1600,Lehmbaustoff 1600,Loam / earth building material 1600,masonry,0.73,1600,,10,5,,,S01,DIN 4108-4 row 8.5; mu 5/10
+loam-2000,Lehmbaustoff 2000,Loam / earth building material 2000,masonry,1.1,2000,,10,5,,,S01,DIN 4108-4 row 8.5; mu 5/10
+gypsum-board-700,Gipsplatte 700,Gypsum board 700,gypsum,0.21,700,1000,10,4,,"A2-s1,d0",S01;S10;S39;S38,DIN 4108-4 row 3.4 / Knauf lambda 0.21; c=1000 per ISO 10456 excerpt (S10); manufacturer Rigips quotes c=960 (S38); fire per Knauf/Rigips sheets
+gypsum-board-900,Gipsplatte 900,Gypsum board 900,gypsum,0.25,900,1000,10,4,,"A2-s1,d0",S01;S10;S38,DIN 4108-4 row 3.4; Rigips RB 12.5 lists lambda 0.25 (ISO 10456); c=1000 per S10 vs 960 Rigips
+gypsum-fibre-board-1150,Gipsfaserplatte 1150,Gypsum fibre board 1150,gypsum,0.32,1150,1100,13,,,,S37,"fermacell sheet: mu=13 (single value), c=1.1 kJ/(kg K)"
+gypsum-wall-panel-1000,Gips-Wandbauplatte 1000,Gypsum wall block 1000,gypsum,0.34,1000,,10,4,,,S01,DIN 4108-4 row 3.3 (DIN EN 12859); mu 4/10
+gypsum-wall-panel-1200,Gips-Wandbauplatte 1200,Gypsum wall block 1200,gypsum,0.43,1200,,10,4,,,S01,DIN 4108-4 row 3.3 (DIN EN 12859); mu 4/10
+timber-softwood-500,Konstruktionsholz Nadelholz 500,Softwood structural timber 500,timber,0.13,500,1600,50,20,,,S02;S03;S05,lambda/mu per S02/S03 (mu 20/50); c=1600 solid wood per S05; heat flow perpendicular to grain
+timber-hardwood-700,Laubholz / Konstruktionsholz 700,Hardwood / dense timber 700,timber,0.18,700,1600,200,50,,,S02;S03;S05,"lambda per S02 (mu 50/200), c per S05"
+osb-650,OSB-Platte 650,OSB 650,wood-based-board,0.13,650,,50,30,,,S02;S03,"mu 30/50 (S02); S03 gives ranges 50-300 dry, 30-200 wet depending on binder; c not verified for OSB (S05 gives 1600 for solid wood and plywood)"
+chipboard-600,Spanplatte 600,Particle board 600,wood-based-board,0.14,600,,50,15,,,S02;S03,S02 mu 15/50; S03 lists chipboard 900 kg/m3 mu 50/20 and 300 kg/m3 50/10 (partly conflicting)
+plywood-500,Sperrholz 500,Plywood 500,wood-based-board,0.13,500,1600,200,70,,,S13;S14;S05,"lambda/mu wet per S13 (SIA 279), mu dry 200 per S14 excerpt; c=1600 per S05 (Holz massiv, Sperr-)"
+plywood-700,Sperrholz 700,Plywood 700,wood-based-board,0.17,700,1600,220,90,,,S14;S05,from web-search excerpt of S14 (EN ISO 10456 values); c per S05
+eps-032,EPS 032 (Graphit),EPS 032 graphite,insulation,0.033,,1400,100,20,,,S01;S04,"lambda = design value lambda_B derived from lambda_D=0.032 with DIN 4108-4 footnote a (S01 Table 2). Typical rho 15-30 kg/m3 (S02); c per S04 for EPS (Isobouw graphite EPS: 1450, see S29)"
+eps-035,EPS 035,EPS 035,insulation,0.036,,1400,100,20,,,S01;S04,lambda = design value lambda_B derived from lambda_D=0.035 with DIN 4108-4 footnote a (S01 Table 2). Typical rho 15-30 (S02); c per S04
+eps-040,EPS 040,EPS 040,insulation,0.041,,1400,100,20,,,S01;S04,lambda = design value lambda_B derived from lambda_D=0.04 with DIN 4108-4 footnote a (S01 Table 2). Typical rho 15-30 (S02); c per S04
+xps-032,XPS 032,XPS 032,insulation,0.033,,,250,80,,,S01,lambda = design value lambda_B derived from lambda_D=0.032 with DIN 4108-4 footnote a (S01 Table 2). Typical rho 20-45 (S02); c not verified
+xps-035,XPS 035,XPS 035,insulation,0.036,,,250,80,,,S01;S26,lambda = design value lambda_B derived from lambda_D=0.035 with DIN 4108-4 footnote a (S01 Table 2). Typical rho 20-45 (S02); Austrotherm TOP 30 SF 70-120 mm: lambda_D 0.035 / lambda_B 0.036 (S26)
+pur-pir-022,PUR/PIR 022,PUR/PIR 022,insulation,0.023,,,200,40,,,S01;S28,lambda = design value lambda_B derived from lambda_D=0.022 with DIN 4108-4 footnote a (S01 Table 2). Typical rho 30-100 (S02); matches BauderPIR FA (S28)
+pur-pir-025,PUR/PIR 025,PUR/PIR 025,insulation,0.025,,,200,40,,,S01,lambda = design value lambda_B derived from lambda_D=0.024 with DIN 4108-4 footnote a (S01 Table 2). Typical rho 30-100 (S02)
+pur-pir-030,PUR/PIR 030,PUR/PIR 030,insulation,0.031,,,200,40,,,S01,lambda = design value lambda_B derived from lambda_D=0.03 with DIN 4108-4 footnote a (S01 Table 2). 0.030*1.03=0.0309 -> 0.031; typical rho 30-100 (S02)
+glass-wool-032,Glaswolle 032,Glass wool 032,insulation,0.033,,840,1,1,,A1,S01;S19,"lambda = design value lambda_B derived from lambda_D=0.032 with DIN 4108-4 footnote a (S01 Table 2). Typical rho 20-200 for mineral wool (S02); c=840 from ISOVER 2013 sheet (S19; newer ISOVER sheet reportedly 1030, not verified)"
+glass-wool-035,Glaswolle 035,Glass wool 035,insulation,0.036,,840,1,1,,A1,S01;S19,lambda = design value lambda_B derived from lambda_D=0.035 with DIN 4108-4 footnote a (S01 Table 2). See glass-wool-032 notes
+glass-wool-040,Glaswolle 040,Glass wool 040,insulation,0.041,,840,1,1,,A1,S01;S19,lambda = design value lambda_B derived from lambda_D=0.04 with DIN 4108-4 footnote a (S01 Table 2). See glass-wool-032 notes
+stone-wool-035,Steinwolle 035,Stone wool 035,insulation,0.036,,,1,1,,A1,S01;S04;S16,"lambda = design value lambda_B derived from lambda_D=0.035 with DIN 4108-4 footnote a (S01 Table 2). Typical rho 20-200 (S02); c 830-1000 per S04 (range, not set); ROCKWOOL products at lambda_D 0.034 -> lambda_B 0.035 (S16)"
+stone-wool-040,Steinwolle 040,Stone wool 040,insulation,0.041,,,1,1,,A1,S01;S04,"lambda = design value lambda_B derived from lambda_D=0.04 with DIN 4108-4 footnote a (S01 Table 2). c 830-1000 per S04 (range, not set)"
+wood-fibre-board-040,Holzfaser-Daemmplatte 040,Wood fibre insulation board 040,insulation,0.042,,2100,5,3,,E,S01;S04,"lambda = design value lambda_B derived from lambda_D=0.04 with DIN 4108-4 footnote b (S01 Table 2). FNR lists rho 110-270, c 2100, mu 2-5; DIN mu 3/5; fire class per FNR (EN 13501-1: E)"
+cork-board-040,Korkdaemmplatte 040,Expanded cork board 040,insulation,0.042,120,1800,10,5,,E,S01;S04,lambda = design value lambda_B derived from lambda_D=0.04 with DIN 4108-4 footnote b (S01 Table 2). rho 120 and c 1800 per FNR (manufacturer based); DIN mu 5/10
+perlite-board-045,Perlite-Daemmplatte 045,Expanded perlite board 045,insulation,0.046,,,5,5,,,S01;S03,"lambda = design value lambda_B derived from lambda_D=0.045 with DIN 4108-4 footnote a (S01 Table 2). Typical rho 90-490 (S02), S03 lists 140-240 kg/m3; mu 5"
+foam-glass-050,Schaumglas 050,Foam glass 050,insulation,0.052,,,,,,,S01;S02,lambda = design value lambda_B derived from lambda_D=0.05 with DIN 4108-4 footnote a (S01 Table 2). Vapour-tight (sd >= 1500 m per DIN 4108-4 footnote d); typical rho 90-220 (S02); c not verified
+wood-wool-board-090,Holzwolle-Leichtbauplatte 090,Wood wool board 090,insulation,0.095,,2100,5,2,,,S01;S04,"lambda_D 0.090 -> lambda_B 0.095 (S01 Table 2 row 5.7.1); FNR: rho 330-500, c 2100, fire B1 (DIN 4102)"
+cellulose-blown-039,Zellulose-Einblasdaemmung,Blown-in cellulose,insulation,0.039,,2110,3,1,,,S25;S04,"lambda_B (DE, abZ) 0.039, lambda_D 0.037 per ISOCELL (S25); installed rho 28-65; c 2.11 kJ/kgK (S25); mu 3 (S25) vs 1-2 (S04)"
+hemp-mat-043,Hanfdaemmmatte,Hemp insulation mat,insulation,0.043,,,2,1,,,S04,"FNR nominal value 0.043 (NOT a Bemessungswert); rho 30-110, c 1600-2300; use product data for design"
+flax-mat-039,Flachsdaemmmatte,Flax insulation mat,insulation,0.039,,,2,1,,,S04,"FNR nominal value (NOT a Bemessungswert); rho 30-40, c 1550-2300"
+sheep-wool-036,Schafwolle-Daemmung,Sheep wool insulation,insulation,0.036,,,2,1,,,S04,"FNR nominal value (NOT a Bemessungswert); rho 20-90, c 1300-1730"
+straw-bale-052,Strohballen,Straw bale,insulation,0.052,,2000,2,2,,,S04,FNR nominal value (NOT a Bemessungswert); rho 85-115
+reed-board-065,Schilfplatte,Reed board,insulation,0.065,150,1200,6.5,3,,,S04,FNR nominal value (NOT a Bemessungswert); mu 3-6.5
+fill-cork-granulate,"Korkschrot expandiert (lose, abgedeckt)","Expanded cork granulate (loose, covered)",insulation,0.055,200,,3,3,,,S01,DIN 4108-4 row 8.1.1; rho (<=200) = bulk density upper limit; mu 3
+fill-eps-beads,"Polystyrol-Partikel (lose, abgedeckt)","EPS beads (loose, covered)",insulation,0.05,15,,3,3,,,S01,DIN 4108-4 row 8.1.2; bulk density 15; mu 3
+fill-sand-gravel-dry,"Sand, Kies, Splitt (trocken)","Sand, gravel, chippings (dry)",soil,0.7,1800,,3,3,,,S01,"DIN 4108-4 row 8.1.3 (loose fill, bulk density); mu 3"
+steel-7800,Stahl,Steel,metal,50,7800,450,,,,,S02;S05,"vapour-tight; lambda/rho per S02 (EN ISO 10456), c per S05"
+stainless-steel-7900,Edelstahl,Stainless steel,metal,17,7900,,,,,,S02,vapour-tight; c not verified
+aluminium-2800,Aluminium und Aluminiumlegierungen,Aluminium and alloys,metal,160,2800,880,,,,,S02;S09;S05,"vapour-tight; c=880 per S09 (ISO 10456), S05 says 860, Wikibooks ~895 - conflict"
+copper-8900,Kupfer,Copper,metal,380,8900,,,,,,S08,"regional guideline (S08), not ISO table; S07 gives 240-401 depending on purity; c not verified"
+glass-float-2500,Floatglas (Natronkalkglas),Float glass (soda-lime),glass,1.0,2500,750,,,,,S02;S05,vapour-tight; c=750 per S05
+air-still,Ruhende Luft,Still air,air-layer,0.025,1.23,,1,1,,,S02,Material property only; use DIN EN ISO 6946 for cavity thermal resistances (not in this seed)
+bitumen-sheet-roofing,Bitumenbahn (DIN EN 13707),Bitumen roofing membrane,roofing,0.17,1200,,20000,20000,,,S01,DIN 4108-4 row 7.3.1; rho bracketed (estimate); mu 20000
+bitumen-sheet-bare,Nackte Bitumenbahn (DIN 52129),Bare bitumen sheet,membrane,0.17,1200,,20000,2000,,,S01,DIN 4108-4 row 7.3.2; rho bracketed; mu 2000/20000
+asphalt-mastic-seal,"Asphaltmastix (Abdichtung, d>=7 mm)",Mastic asphalt sealing layer (>=7 mm),membrane,0.7,2000,,,,,,S01,DIN 4108-4 row 7.2.1; vapour-tight; rho bracketed
+foil-ptfe-0.05,"PTFE-Folie d>=0,05 mm",PTFE foil >=0.05 mm,membrane,,,,10000,10000,0.5,,S01,DIN 4108-4 row 7.4.1 gives mu 10000 for d>=0.05 mm; sd = mu*d = 0.5 m is DERIVED
+foil-pa-0.05,"PA-Folie d>=0,05 mm",PA foil >=0.05 mm,membrane,,,,50000,50000,2.5,,S01,DIN 4108-4 row 7.4.2 mu 50000; sd = 2.5 m DERIVED
+foil-pp-0.05,"PP-Folie d>=0,05 mm",PP foil >=0.05 mm,membrane,,,,1000,1000,0.05,,S01,DIN 4108-4 row 7.4.3 mu 1000; sd = 0.05 m DERIVED
+roof-tile-clay-2000,Dachziegel (Ton),Clay roof tile,roofing,1.0,2000,800,,,,,S11;S12,"lambda/rho from S11 excerpt (EN ISO 10456 based); c=800 from S12 (IES, rho 1900, NOT ISO) - low reliability"
+roof-tile-concrete-2100,Betondachstein,Concrete roof tile,roofing,1.5,2100,837,,,,,S11;S12,"lambda/rho from S11 excerpt; c from S12 (IES, lambda 1.1 there!) - low reliability"
+stone-granite-2750,Granit,Granite,natural-stone,2.8,2750,,10000,10000,,,S07;S06;S03,"lambda from Wikipedia (S07, 0 degC); rho from S06; mu (crystalline natural stone) from S03; ISO 10456 crystalline rock per S09: 2800 / 3.5 / c 1000 (conflict in lambda)"
+stone-crystalline-2800,Naturstein kristallin (ISO 10456),"Natural stone, crystalline (ISO 10456)",natural-stone,3.5,2800,1000,10000,10000,,,S09;S03,ISO 10456 Table 3 values as reproduced in S09 excerpt; mu per S03
+stone-sandstone,Sandstein,Sandstone,natural-stone,2.3,,,250,200,,,S08;S07;S03,lambda 2.3 per S07/S08 (S12 gives 1.83); mu is the sedimentary-stone value of S03 (rho 2600 there); rho 2150-2300 per S06 not set
+stone-limestone,Kalkstein,Limestone,natural-stone,2.2,,,250,200,,,S07;S03,"lambda per Wikipedia (S07, 0 degC) - low reliability; mu sedimentary stone per S03; rho 2000-3000 per S06 not set"
+flooring-carpet-200,Teppichboden,Carpet / textile flooring,flooring,0.06,200,,,,,,S10,from web-search excerpt of ISO 10456 copy (S10); S12 Wilton carpet 0.06 / 186 consistent
+flooring-parquet-hardwood-850,Hartholz-Klebeparkett,Hardwood parquet,flooring,0.22,850,,,,,,S08,"regional guideline (S08), not ISO table"
+flooring-tile-ceramic-2000,Keramische Fliesen,Ceramic tiles,flooring,1.2,2000,,,,,,S08,"regional guideline (S08), not ISO table; DIN 4108-4 refers to ISO 10456 for tiles"
