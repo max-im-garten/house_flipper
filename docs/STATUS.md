@@ -14,7 +14,7 @@
 ## Open / next
 
 - [ ] HF gate stage 1 (see `docs/feedback/stage-1.md`)
-- [ ] Merge material-seed research branch (agent still running) for stage 3
+- Material seed data is ready on branch `agent/materials-seed` (132 materials, 46 products, 23 windows, 42 sources; DIN 4108-4, the Bundesanzeiger 2026 window table and manufacturer data sheets). Merge it in stage 3. Gaps: specific heat c is missing for many masonry/plaster rows, there's no VIP/laminate/PE foil data, some ISO 10456 values come only from search excerpts (marked), and μ is sometimes a range string ("5/10"). Idea: default U-values by building age from Bundesanzeiger Tabelle 2 for unknown existing constructions.
 - Then: stage 2 (3D view + openings)
 
 ## Known issues
