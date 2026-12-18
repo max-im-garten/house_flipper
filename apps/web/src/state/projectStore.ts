@@ -15,6 +15,7 @@ import {
   type RoomMetaId,
   type Storey,
   type StoreyId,
+  type Vec2,
   type WallId,
   type WallKind,
 } from '@hf/model';
@@ -29,12 +30,21 @@ export type Selection =
   | { readonly kind: 'room'; readonly key: string; readonly metaId: RoomMetaId | undefined }
   | null;
 
+/** In-progress wall drawing: start point of the current segment and a typed length. */
+export interface Drawing {
+  readonly from: Vec2 | null;
+  readonly typed: string;
+}
+
+export const IDLE_DRAWING: Drawing = { from: null, typed: '' };
+
 interface ProjectState {
   readonly history: History<Project>;
   readonly activeStoreyId: StoreyId;
   readonly tool: Tool;
   readonly wallKind: WallKind;
   readonly selection: Selection;
+  readonly drawing: Drawing;
   /** Applies a change to the project as one undo step. */
   readonly apply: (fn: (p: Project) => Project) => void;
   /** Applies a change to the active storey as one undo step. */
@@ -44,6 +54,7 @@ interface ProjectState {
   readonly setTool: (tool: Tool) => void;
   readonly setWallKind: (kind: WallKind) => void;
   readonly select: (selection: Selection) => void;
+  readonly setDrawing: (drawing: Drawing) => void;
   readonly setActiveStorey: (id: StoreyId) => void;
   readonly addStorey: () => void;
   /** Replaces the whole project (open file / restore autosave); clears undo history. */
@@ -68,19 +79,27 @@ export const useProjectStore = create<ProjectState>()((set, get) => ({
   tool: 'wall',
   wallKind: 'exterior',
   selection: null,
+  drawing: IDLE_DRAWING,
   apply: (fn) => set((s) => ({ history: commit(s.history, fn(s.history.present)) })),
   applyToStorey: (fn) => get().apply((p) => updateStorey(p, get().activeStoreyId, fn)),
   undo: () => set((s) => withValidStorey({ history: undo(s.history), selection: null }, s)),
   redo: () => set((s) => withValidStorey({ history: redo(s.history), selection: null }, s)),
-  setTool: (tool) => set({ tool, selection: null }),
+  setTool: (tool) => set({ tool, selection: null, drawing: IDLE_DRAWING }),
   setWallKind: (wallKind) => set({ wallKind }),
   select: (selection) => set({ selection }),
-  setActiveStorey: (activeStoreyId) => set({ activeStoreyId, selection: null }),
+  setDrawing: (drawing) => set({ drawing }),
+  setActiveStorey: (activeStoreyId) =>
+    set({ activeStoreyId, selection: null, drawing: IDLE_DRAWING }),
   addStorey: () => {
     const { history } = get();
     const name = i18n.t('defaults.upperFloor', { n: history.present.storeys.length });
     const { project, storeyId } = addStoreyOnTop(history.present, name);
-    set({ history: commit(history, project), activeStoreyId: storeyId, selection: null });
+    set({
+      history: commit(history, project),
+      activeStoreyId: storeyId,
+      selection: null,
+      drawing: IDLE_DRAWING,
+    });
   },
   loadProject: (project) =>
     set({
