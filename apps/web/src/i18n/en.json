@@ -124,5 +124,20 @@
     "upToActive": "Up to current storey",
     "section": "Section",
     "fit": "Fit house"
+  },
+  "demo": {
+    "load": "Load demo house",
+    "loaded": "Demo house loaded – undo with Ctrl+Z",
+    "projectName": "Demo house",
+    "attic": "Attic",
+    "room": {
+      "living": "Living/dining",
+      "kitchen": "Kitchen",
+      "hall": "Hall",
+      "wc": "WC",
+      "bedroom": "Bedroom",
+      "child": "Child's room",
+      "bath": "Bathroom"
+    }
   }
 }

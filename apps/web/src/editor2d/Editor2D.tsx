@@ -11,6 +11,7 @@ import { RoomLayer } from './layers/RoomLayer';
 import { UnderlayLayer } from './layers/UnderlayLayer';
 import { WallLayer } from './layers/WallLayer';
 import { useEditorKeys } from './useEditorKeys';
+import { useFitOnLoad } from './useFitOnLoad';
 import { useElementSize } from './useElementSize';
 import { usePointerTools } from './usePointerTools';
 import { useRooms } from './useRooms';
@@ -35,6 +36,7 @@ export function Editor2D() {
   const vp = useViewport(svgRef);
   const spaceDown = useEditorKeys(cursorRef);
   const rooms = useRooms(storey);
+  useFitOnLoad(vp.fitTo);
 
   useEffect(() => {
     const svg = svgRef.current;

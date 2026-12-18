@@ -55,6 +55,8 @@ interface ProjectState {
   readonly drawing: Drawing;
   readonly viewMode: ViewMode;
   readonly view3dScope: View3DScope;
+  /** Incremented whenever the whole project is replaced, so views can re-frame it. */
+  readonly projectEpoch: number;
   readonly setViewMode: (mode: ViewMode) => void;
   readonly setView3DScope: (scope: View3DScope) => void;
   /** Applies a change to the project as one undo step. */
@@ -72,6 +74,8 @@ interface ProjectState {
   readonly addStorey: (copyExterior: boolean) => void;
   /** Replaces the whole project (open file / restore autosave); clears undo history. */
   readonly loadProject: (project: Project) => void;
+  /** Replaces the whole project as one undo step (e.g. loading the demo house). */
+  readonly replaceProject: (project: Project) => void;
 }
 
 function newDefaultProject(): Project {
@@ -95,6 +99,7 @@ export const useProjectStore = create<ProjectState>()((set, get) => ({
   drawing: IDLE_DRAWING,
   viewMode: 'split',
   view3dScope: 'all',
+  projectEpoch: 0,
   setViewMode: (viewMode) => set({ viewMode }),
   setView3DScope: (view3dScope) => set({ view3dScope }),
   apply: (fn) => set((s) => ({ history: commit(s.history, fn(s.history.present)) })),
@@ -124,11 +129,21 @@ export const useProjectStore = create<ProjectState>()((set, get) => ({
     });
   },
   loadProject: (project) =>
-    set({
+    set((s) => ({
       history: createHistory(project),
       activeStoreyId: firstStoreyId(project),
       selection: null,
-    }),
+      drawing: IDLE_DRAWING,
+      projectEpoch: s.projectEpoch + 1,
+    })),
+  replaceProject: (project) =>
+    set((s) => ({
+      history: commit(s.history, project),
+      activeStoreyId: firstStoreyId(project),
+      selection: null,
+      drawing: IDLE_DRAWING,
+      projectEpoch: s.projectEpoch + 1,
+    })),
 }));
 
 /** After undo/redo the active storey may no longer exist; fall back to the first one. */

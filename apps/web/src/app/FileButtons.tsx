@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { buildDemoHouse } from '../demo/demoHouse';
 import { openProjectFile, saveProjectFile } from '../persistence/fileIO';
 import { useProjectStore } from '../state/projectStore';
 
-/** Save / open .hfp project files. Errors are shown inline in German via i18n. */
+/** Load the demo house, open / save .hfp project files. Messages are shown inline via i18n. */
 export function FileButtons() {
   const { t } = useTranslation();
   const [message, setMessage] = useState<string | null>(null);
@@ -25,6 +26,11 @@ export function FileButtons() {
     }
   };
 
+  const loadDemo = () => {
+    useProjectStore.getState().replaceProject(buildDemoHouse((key) => t(key)));
+    setMessage(t('demo.loaded'));
+  };
+
   return (
     <div className="flex items-center gap-2">
       {message && (
@@ -32,6 +38,13 @@ export function FileButtons() {
           {message}
         </span>
       )}
+      <button
+        type="button"
+        className="rounded px-3 py-1 text-sm hover:bg-slate-200"
+        onClick={loadDemo}
+      >
+        {t('demo.load')}
+      </button>
       <button
         type="button"
         className="rounded px-3 py-1 text-sm hover:bg-slate-200"

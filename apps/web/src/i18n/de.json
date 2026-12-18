@@ -124,5 +124,20 @@
     "upToActive": "Bis aktuelles Geschoss",
     "section": "Schnitt",
     "fit": "Haus einpassen"
+  },
+  "demo": {
+    "load": "Demo-Haus laden",
+    "loaded": "Demo-Haus geladen – Rückgängig mit Strg+Z",
+    "projectName": "Demo-Haus",
+    "attic": "Dachgeschoss",
+    "room": {
+      "living": "Wohnen/Essen",
+      "kitchen": "Küche",
+      "hall": "Flur",
+      "wc": "WC",
+      "bedroom": "Schlafen",
+      "child": "Kind",
+      "bath": "Bad"
+    }
   }
 }
