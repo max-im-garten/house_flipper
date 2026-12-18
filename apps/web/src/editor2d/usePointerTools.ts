@@ -1,8 +1,10 @@
 import type { DetectedRoom } from '@hf/geometry';
-import { moveCorner, type CornerId, type Storey, type Vec2, type WallId } from '@hf/model';
-import { useRef, useState } from 'react';
+import type { CornerId, Storey, Vec2, WallId } from '@hf/model';
+import { useState } from 'react';
 import { useProjectStore } from '../state/projectStore';
+import { placeOpening, wallTargetAt, type WallTarget } from './openingTool';
 import { snapPoint, type SnapResult } from './snapping';
+import { useDrag } from './useDrag';
 import type { ViewportControls } from './useViewport';
 import { toWorld } from './viewport';
 import { wallCancel, wallClick } from './wallTool';
@@ -26,7 +28,7 @@ const localPoint = (e: React.PointerEvent<SVGSVGElement>): Vec2 => {
   return { x: e.clientX - r.left, y: e.clientY - r.top };
 };
 
-/** Select-tool click: selects the wall or room under the pointer (via data attributes), or nothing. */
+/** Select-tool click: selects the wall or room under the pointer, or nothing. */
 function selectTarget(target: Element, rooms: readonly DetectedRoom[]): void {
   const { select } = useProjectStore.getState();
   const wallId = target.getAttribute('data-wall-id') as WallId | null;
@@ -37,65 +39,71 @@ function selectTarget(target: Element, rooms: readonly DetectedRoom[]): void {
   else select(null);
 }
 
-/** Pointer handling for the 2D editor: pan, wall drawing, selection and corner dragging. */
+const isOpeningTool = (tool: string): tool is 'window' | 'door' =>
+  tool === 'window' || tool === 'door';
+
+/** Pointer handling for the 2D editor: pan, wall drawing, placing openings, selection, dragging. */
 export function usePointerTools({ storey, underlay, rooms, vp, spaceDown, cursorRef }: Args) {
   const [cursor, setCursor] = useState<SnapResult | null>(null);
-  const [drag, setDrag] = useState<{ id: CornerId; point: Vec2 } | null>(null);
-  const dragMoved = useRef(false);
-
-  const snapAt = (screen: Vec2, ignoreCornerId?: CornerId): SnapResult =>
-    snapPoint(storey, toWorld(vp.viewport, screen), {
-      tolerance_m: SNAP_RADIUS_PX / vp.viewport.scale_px_m,
+  const [hover, setHover] = useState<WallTarget | null>(null);
+  const tolerance_m = SNAP_RADIUS_PX / vp.viewport.scale_px_m;
+  const snapAt = (world: Vec2, ignoreCornerId?: CornerId): SnapResult =>
+    snapPoint(storey, world, {
+      tolerance_m,
       grid_m: snapGrid_m(vp.viewport.scale_px_m),
       from: useProjectStore.getState().drawing.from ?? undefined,
       ignoreCornerId,
       underlay,
     });
+  const drag = useDrag(storey, snapAt);
 
   const onPointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
     const screen = localPoint(e);
+    const world = toWorld(vp.viewport, screen);
     e.currentTarget.setPointerCapture(e.pointerId);
     if (e.button === 1 || spaceDown.current) return vp.startPan(screen);
     if (e.button === 2) return void wallCancel();
     if (e.button !== 0) return;
-    if (useProjectStore.getState().tool === 'wall') return wallClick(snapAt(screen));
-    const target = e.target as Element;
-    const cornerId = target.getAttribute('data-corner-id') as CornerId | null;
-    if (!cornerId) return selectTarget(target, rooms);
-    dragMoved.current = false;
-    setDrag({ id: cornerId, point: toWorld(vp.viewport, screen) });
+    const tool = useProjectStore.getState().tool;
+    if (tool === 'wall') return wallClick(snapAt(world));
+    if (isOpeningTool(tool)) {
+      const target = wallTargetAt(storey, world, tolerance_m);
+      if (target) placeOpening(tool, target);
+      return;
+    }
+    if (!drag.start(e.target as Element, world)) selectTarget(e.target as Element, rooms);
   };
 
   const onPointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
     const screen = localPoint(e);
     if (vp.movePan(screen)) return;
+    const world = toWorld(vp.viewport, screen);
+    if (drag.active) return setCursor(drag.move(world));
     const tool = useProjectStore.getState().tool;
-    if (drag) {
-      const snap = snapAt(screen, drag.id);
-      dragMoved.current = true;
-      setDrag({ id: drag.id, point: snap.point });
-      setCursor(snap);
-    } else setCursor(tool === 'wall' ? snapAt(screen) : null);
-    cursorRef.current = tool === 'wall' ? snapAt(screen).point : null;
+    const snap = tool === 'wall' ? snapAt(world) : null;
+    setCursor(snap);
+    setHover(isOpeningTool(tool) ? (wallTargetAt(storey, world, tolerance_m) ?? null) : null);
+    cursorRef.current = snap?.point ?? null;
   };
 
   const onPointerUp = () => {
     vp.endPan();
-    if (drag && dragMoved.current) {
-      const { id, point } = drag;
-      useProjectStore.getState().applyToStorey((s) => moveCorner(s, id, point));
-    }
-    if (drag) setCursor(null);
-    setDrag(null);
+    if (drag.active) setCursor(null);
+    drag.end();
   };
 
-  const shownStorey = drag ? moveCorner(storey, drag.id, drag.point) : storey;
+  const onPointerLeave = () => {
+    setCursor(null);
+    setHover(null);
+  };
+
   return {
     cursor,
-    shownStorey,
+    hover,
+    shownStorey: drag.shownStorey,
     onPointerDown,
     onPointerMove,
     onPointerUp,
-    onPointerLeave: () => setCursor(null),
+    onPointerLeave,
   };
 }

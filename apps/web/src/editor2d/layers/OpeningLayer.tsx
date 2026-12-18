@@ -1,0 +1,148 @@
+import {
+  add,
+  DEFAULT_OPENING,
+  length,
+  scale,
+  sub,
+  type Opening,
+  type OpeningId,
+  type OpeningKind,
+  type Storey,
+  type Vec2,
+} from '@hf/model';
+import type { WallTarget } from '../openingTool';
+import { toScreen, type Viewport } from '../viewport';
+
+interface Props {
+  readonly storey: Storey;
+  readonly viewport: Viewport;
+  readonly selectedId: OpeningId | undefined;
+  /** Window/door tool: preview of the opening at the pointer. */
+  readonly preview: { readonly kind: OpeningKind; readonly target: WallTarget } | null;
+}
+
+interface Frame {
+  readonly a: Vec2; // opening start on the centre line
+  readonly b: Vec2; // opening end on the centre line
+  readonly normal: Vec2; // unit normal of the wall
+  readonly half_m: number; // half wall thickness
+}
+
+function frameOf(
+  storey: Storey,
+  o: Pick<Opening, 'wallId' | 'center_m' | 'width_m'>,
+): Frame | undefined {
+  const wall = storey.walls[o.wallId];
+  const s = wall && storey.corners[wall.startId];
+  const e = wall && storey.corners[wall.endId];
+  if (!wall || !s || !e) return undefined;
+  const d = sub(e, s);
+  const len = length(d);
+  if (len === 0) return undefined;
+  const dir = scale(d, 1 / len);
+  return {
+    a: add(s, scale(dir, o.center_m - o.width_m / 2)),
+    b: add(s, scale(dir, o.center_m + o.width_m / 2)),
+    normal: { x: -dir.y, y: dir.x },
+    half_m: wall.thickness_m / 2,
+  };
+}
+
+/**
+ * Plan symbols: windows as a gap in the wall with a glass line, doors as a gap with a quarter-circle
+ * swing. Each symbol carries data-opening-id for hit testing.
+ */
+export function OpeningLayer({ storey, viewport, selectedId, preview }: Props) {
+  const symbols = Object.values(storey.openings).map((o) => (
+    <OpeningSymbol
+      key={o.id}
+      storey={storey}
+      viewport={viewport}
+      opening={o}
+      selected={o.id === selectedId}
+    />
+  ));
+  const p = preview && { ...DEFAULT_OPENING[preview.kind], ...preview.target, kind: preview.kind };
+  return (
+    <g>
+      {symbols}
+      {p && (
+        <g className="pointer-events-none opacity-60" data-testid="opening-preview">
+          <OpeningSymbol storey={storey} viewport={viewport} opening={p} selected />
+        </g>
+      )}
+    </g>
+  );
+}
+
+function OpeningSymbol(props: {
+  storey: Storey;
+  viewport: Viewport;
+  opening: Pick<Opening, 'wallId' | 'center_m' | 'width_m' | 'kind'> & { id?: OpeningId };
+  selected: boolean;
+}) {
+  const { storey, viewport, opening, selected } = props;
+  const f = frameOf(storey, opening);
+  if (!f) return null;
+  const off = (p: Vec2, k: number) => toScreen(viewport, add(p, scale(f.normal, k * f.half_m)));
+  const gap = [off(f.a, -1), off(f.b, -1), off(f.b, 1), off(f.a, 1)];
+  const stroke = selected ? 'stroke-amber-500' : 'stroke-slate-700';
+  return (
+    <g
+      data-opening-id={opening.id}
+      data-testid={opening.id ? 'opening' : undefined}
+      className="cursor-grab"
+    >
+      <polygon
+        points={gap.map((p) => `${p.x},${p.y}`).join(' ')}
+        data-opening-id={opening.id}
+        className={`fill-white ${stroke}`}
+        strokeWidth={1.5}
+      />
+      {opening.kind === 'window' ? (
+        <WindowGlass a={toScreen(viewport, f.a)} b={toScreen(viewport, f.b)} stroke={stroke} />
+      ) : (
+        <DoorSwing frame={f} viewport={viewport} stroke={stroke} />
+      )}
+    </g>
+  );
+}
+
+function WindowGlass({ a, b, stroke }: { a: Vec2; b: Vec2; stroke: string }) {
+  return (
+    <line
+      x1={a.x}
+      y1={a.y}
+      x2={b.x}
+      y2={b.y}
+      className={`pointer-events-none ${stroke}`}
+      strokeWidth={2}
+    />
+  );
+}
+
+/** Leaf drawn open by 90° towards the wall's left side, hinged at the opening start. */
+function DoorSwing({
+  frame,
+  viewport,
+  stroke,
+}: {
+  frame: Frame;
+  viewport: Viewport;
+  stroke: string;
+}) {
+  const width_m = length(sub(frame.b, frame.a));
+  const hinge = add(frame.a, scale(frame.normal, frame.half_m));
+  const leafEnd = add(hinge, scale(frame.normal, width_m));
+  const closedEnd = add(frame.b, scale(frame.normal, frame.half_m));
+  const h = toScreen(viewport, hinge);
+  const l = toScreen(viewport, leafEnd);
+  const c = toScreen(viewport, closedEnd);
+  const r = width_m * viewport.scale_px_m;
+  return (
+    <g className={`pointer-events-none fill-none ${stroke}`} strokeWidth={1.2}>
+      <line x1={h.x} y1={h.y} x2={l.x} y2={l.y} />
+      <path d={`M ${l.x} ${l.y} A ${r} ${r} 0 0 1 ${c.x} ${c.y}`} strokeDasharray="3 3" />
+    </g>
+  );
+}

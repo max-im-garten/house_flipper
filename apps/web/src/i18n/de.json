@@ -10,7 +10,9 @@
   },
   "tool": {
     "select": "Auswahl",
-    "wall": "Wand"
+    "wall": "Wand",
+    "window": "Fenster",
+    "door": "Tür"
   },
   "wallKind": {
     "exterior": "Außenwand",
@@ -26,7 +28,9 @@
   "hint": {
     "select": "Wand oder Raum anklicken zum Bearbeiten · Ecken ziehen · Entf löscht · Leertaste+Ziehen verschiebt die Ansicht",
     "wall": "Klicken, um eine Wand zu beginnen",
-    "wallDrawing": "Klicken setzt die nächste Ecke · Länge tippen (z. B. 5,24 oder 250cm) + Enter · Klick auf Ecke/Wand oder Esc beendet"
+    "wallDrawing": "Klicken setzt die nächste Ecke · Länge tippen (z. B. 5,24 oder 250cm) + Enter · Klick auf Ecke/Wand oder Esc beendet",
+    "window": "Auf eine Wand klicken, um ein Fenster zu setzen (Standard 1,01 × 1,385 m, Brüstung 90 cm)",
+    "door": "Auf eine Wand klicken, um eine Tür zu setzen (Standard 0,885 × 2,01 m)"
   },
   "wall": {
     "title": "Wand",
@@ -77,5 +81,18 @@
       "invalid-structure": "Datei enthält ungültige Daten.",
       "broken-reference": "Datei ist inkonsistent (fehlende Verweise)."
     }
+  },
+  "openingKind": {
+    "window": "Fenster",
+    "door": "Tür"
+  },
+  "opening": {
+    "kind": "Art",
+    "width_m": "Breite (cm, Rohbau)",
+    "height_m": "Höhe (cm, Rohbau)",
+    "sill_m": "Brüstungshöhe (cm)",
+    "area": "Fläche",
+    "position": "Mitte ab Wandanfang",
+    "delete": "Löschen"
   }
 }

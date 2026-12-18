@@ -12,6 +12,7 @@ import {
   updateStorey,
   type CornerId,
   type History,
+  type OpeningId,
   type Project,
   type RoomMetaId,
   type Storey,
@@ -23,11 +24,12 @@ import {
 import { create } from 'zustand';
 import { i18n } from '../i18n/setup';
 
-export type Tool = 'select' | 'wall';
+export type Tool = 'select' | 'wall' | 'window' | 'door';
 
 export type Selection =
   | { readonly kind: 'wall'; readonly id: WallId }
   | { readonly kind: 'corner'; readonly id: CornerId }
+  | { readonly kind: 'opening'; readonly id: OpeningId }
   | { readonly kind: 'room'; readonly key: string; readonly metaId: RoomMetaId | undefined }
   | null;
 

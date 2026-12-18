@@ -10,7 +10,9 @@
   },
   "tool": {
     "select": "Select",
-    "wall": "Wall"
+    "wall": "Wall",
+    "window": "Window",
+    "door": "Door"
   },
   "wallKind": {
     "exterior": "Exterior wall",
@@ -26,7 +28,9 @@
   "hint": {
     "select": "Click a wall or room to edit · drag corners · Del deletes · Space+drag pans",
     "wall": "Click to start a wall",
-    "wallDrawing": "Click places the next corner · type a length (e.g. 5.24 or 250cm) + Enter · click a corner/wall or Esc to finish"
+    "wallDrawing": "Click places the next corner · type a length (e.g. 5.24 or 250cm) + Enter · click a corner/wall or Esc to finish",
+    "window": "Click a wall to place a window (default 1.01 × 1.385 m, sill 90 cm)",
+    "door": "Click a wall to place a door (default 0.885 × 2.01 m)"
   },
   "wall": {
     "title": "Wall",
@@ -77,5 +81,18 @@
       "invalid-structure": "File contains invalid data.",
       "broken-reference": "File is inconsistent (missing references)."
     }
+  },
+  "openingKind": {
+    "window": "Window",
+    "door": "Door"
+  },
+  "opening": {
+    "kind": "Type",
+    "width_m": "Width (cm, shell)",
+    "height_m": "Height (cm, shell)",
+    "sill_m": "Sill height (cm)",
+    "area": "Area",
+    "position": "Centre from wall start",
+    "delete": "Delete"
   }
 }

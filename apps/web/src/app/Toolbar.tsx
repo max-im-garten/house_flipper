@@ -6,6 +6,8 @@ import { FileButtons } from './FileButtons';
 const TOOLS: readonly { tool: Tool; key: string }[] = [
   { tool: 'select', key: 'V' },
   { tool: 'wall', key: 'W' },
+  { tool: 'window', key: 'F' },
+  { tool: 'door', key: 'T' },
 ];
 const KINDS: readonly WallKind[] = ['exterior', 'interior'];
 

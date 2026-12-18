@@ -6,6 +6,7 @@ import { selectActiveStorey, selectStoreyBelow, useProjectStore } from '../state
 import { CornerLayer } from './layers/CornerLayer';
 import { DrawingLayer } from './layers/DrawingLayer';
 import { GridLayer } from './layers/GridLayer';
+import { OpeningLayer } from './layers/OpeningLayer';
 import { RoomLayer } from './layers/RoomLayer';
 import { UnderlayLayer } from './layers/UnderlayLayer';
 import { WallLayer } from './layers/WallLayer';
@@ -120,7 +121,7 @@ function EditorCanvas(props: CanvasProps) {
       ref={svgRef}
       width={width}
       height={height}
-      className={tool === 'wall' ? 'cursor-crosshair' : 'cursor-default'}
+      className={tool === 'select' ? 'cursor-default' : 'cursor-crosshair'}
       onPointerDown={pointer.onPointerDown}
       onPointerMove={pointer.onPointerMove}
       onPointerUp={pointer.onPointerUp}
@@ -140,6 +141,16 @@ function EditorCanvas(props: CanvasProps) {
         viewport={vp.viewport}
         selectedId={selection?.kind === 'wall' ? selection.id : undefined}
         interactive={tool === 'select'}
+      />
+      <OpeningLayer
+        storey={storey}
+        viewport={vp.viewport}
+        selectedId={selection?.kind === 'opening' ? selection.id : undefined}
+        preview={
+          pointer.hover && (tool === 'window' || tool === 'door')
+            ? { kind: tool, target: pointer.hover }
+            : null
+        }
       />
       {tool === 'select' && <CornerLayer storey={storey} viewport={vp.viewport} />}
       <DrawingLayer

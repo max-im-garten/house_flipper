@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useRooms } from '../editor2d/useRooms';
 import { selectActiveStorey, useProjectStore } from '../state/projectStore';
+import { OpeningInspector } from './OpeningInspector';
 import { RoomInspector } from './RoomInspector';
 import { StoreyInspector } from './StoreyInspector';
 import { WallInspector } from './WallInspector';
@@ -14,6 +15,7 @@ export function Inspector() {
   if (!storey) return null;
   const room = selection?.kind === 'room' ? rooms.find((r) => r.key === selection.key) : undefined;
   const wall = selection?.kind === 'wall' ? storey.walls[selection.id] : undefined;
+  const opening = selection?.kind === 'opening' ? storey.openings[selection.id] : undefined;
   return (
     <aside
       className="w-72 shrink-0 overflow-y-auto border-l border-slate-300 bg-white p-4 text-sm"
@@ -21,7 +23,8 @@ export function Inspector() {
     >
       {wall && <WallInspector storey={storey} wall={wall} />}
       {room && <RoomInspector storey={storey} room={room} />}
-      {!wall && !room && <StoreyInspector storey={storey} rooms={rooms} />}
+      {opening && <OpeningInspector opening={opening} />}
+      {!wall && !room && !opening && <StoreyInspector storey={storey} rooms={rooms} />}
       <p className="mt-6 text-xs text-slate-400">{t('app.disclaimer')}</p>
     </aside>
   );

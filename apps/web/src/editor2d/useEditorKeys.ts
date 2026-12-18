@@ -1,4 +1,4 @@
-import { removeRoomMeta, removeWall, type Vec2 } from '@hf/model';
+import { removeOpening, removeRoomMeta, removeWall, type Vec2 } from '@hf/model';
 import { useEffect, useRef } from 'react';
 import { useProjectStore } from '../state/projectStore';
 import { wallCancel, wallConfirmTyped, wallType } from './wallTool';
@@ -10,6 +10,7 @@ const isTextInput = (t: EventTarget | null): boolean =>
 function deleteSelection(): void {
   const { selection, applyToStorey, select } = useProjectStore.getState();
   if (selection?.kind === 'wall') applyToStorey((s) => removeWall(s, selection.id));
+  else if (selection?.kind === 'opening') applyToStorey((s) => removeOpening(s, selection.id));
   else if (selection?.kind === 'room' && selection.metaId) {
     const id = selection.metaId;
     applyToStorey((s) => removeRoomMeta(s, id));
