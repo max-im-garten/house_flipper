@@ -38,7 +38,7 @@ const otherEnd = (w: Wall, id: CornerId): CornerId => (w.startId === id ? w.endI
 
 /**
  * Removes corners where exactly two walls of the same kind and thickness meet in a straight line,
- * replacing the two walls by one.
+ * replacing the two walls by one. Only used on freshly copied walls, which have no openings.
  */
 function mergeCollinearWalls(s: Draft<Storey>): void {
   for (const corner of Object.values(s.corners)) {

@@ -5,6 +5,7 @@ export type CornerId = Id<'Corner'>;
 export type WallId = Id<'Wall'>;
 export type StoreyId = Id<'Storey'>;
 export type RoomMetaId = Id<'RoomMeta'>;
+export type OpeningId = Id<'Opening'>;
 
 /** A wall end point. Walls meet only at corners; crossing walls are split on insert. */
 export interface Corner extends Vec2 {
@@ -45,6 +46,40 @@ export interface RoomMeta {
   readonly use: RoomUse;
 }
 
+export type OpeningKind = 'window' | 'door';
+
+/** A window or door in a wall. Positions are measured along the wall's centre line. */
+export interface Opening {
+  readonly id: OpeningId;
+  readonly wallId: WallId;
+  readonly kind: OpeningKind;
+  /** Distance from the wall's start corner to the centre of the opening, along the centre line. */
+  readonly center_m: number;
+  /** Clear width of the opening in the shell (Rohbaumaß). */
+  readonly width_m: number;
+  readonly height_m: number;
+  /** Bottom edge above the storey's finished floor (0 for doors). */
+  readonly sill_m: number;
+}
+
+export type RoofType = 'flat' | 'shed' | 'gable' | 'hip';
+
+/**
+ * Roof covering a storey. The roof is fitted to the storey's footprint (oriented bounding box
+ * along `ridgeAngle_deg`). TODO(stage-7): roofs for L/T-shaped footprints.
+ */
+export interface Roof {
+  readonly type: RoofType;
+  /** Roof pitch; ignored for flat roofs. */
+  readonly pitch_deg: number;
+  /** Plan angle of the ridge (gable, hip) or of the eaves line (shed), from the plan x axis. */
+  readonly ridgeAngle_deg: number;
+  /** Height of the eaves line (top of the exterior walls) above the storey's finished floor. */
+  readonly eavesHeight_m: number;
+  /** Horizontal overhang beyond the outer wall face. */
+  readonly overhang_m: number;
+}
+
 export interface Storey {
   readonly id: StoreyId;
   readonly name: string;
@@ -55,9 +90,12 @@ export interface Storey {
   readonly corners: Readonly<Record<CornerId, Corner>>;
   readonly walls: Readonly<Record<WallId, Wall>>;
   readonly rooms: Readonly<Record<RoomMetaId, RoomMeta>>;
+  readonly openings: Readonly<Record<OpeningId, Opening>>;
+  /** Roof on top of this storey, or null if the next storey (or a flat ceiling) is on top. */
+  readonly roof: Roof | null;
 }
 
-export const PROJECT_SCHEMA_VERSION = 1;
+export const PROJECT_SCHEMA_VERSION = 2;
 
 export interface Project {
   readonly schemaVersion: typeof PROJECT_SCHEMA_VERSION;
@@ -69,4 +107,20 @@ export interface Project {
 export const DEFAULT_WALL_THICKNESS_M: Readonly<Record<WallKind, number>> = {
   exterior: 0.365,
   interior: 0.115,
+};
+
+/** Typical German shell dimensions (Rohbaumaße). */
+export const DEFAULT_OPENING: Readonly<
+  Record<OpeningKind, Omit<Opening, 'id' | 'wallId' | 'center_m' | 'kind'>>
+> = {
+  window: { width_m: 1.01, height_m: 1.385, sill_m: 0.9 },
+  door: { width_m: 0.885, height_m: 2.01, sill_m: 0 },
+};
+
+export const DEFAULT_ROOF: Roof = {
+  type: 'gable',
+  pitch_deg: 35,
+  ridgeAngle_deg: 0,
+  eavesHeight_m: 1.0,
+  overhang_m: 0.5,
 };

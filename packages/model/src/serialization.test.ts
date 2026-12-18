@@ -1,5 +1,6 @@
 import { produce, type Draft } from 'immer';
 import { describe, expect, it } from 'vitest';
+import { PROJECT_SCHEMA_VERSION } from './types';
 import { parseProject, serializeProject, type ParseErrorCode } from './serialization';
 import { addStoreyOnTop, createProject, updateStorey } from './projectOps';
 import { addRoomMeta } from './roomOps';
@@ -68,7 +69,9 @@ describe('project serialization', () => {
   });
 
   it('reports unsupported-version for newer files and missing migrations', () => {
-    expect(errorCode(envelope(sampleProject(), 2))).toBe('unsupported-version');
+    expect(errorCode(envelope(sampleProject(), PROJECT_SCHEMA_VERSION + 1))).toBe(
+      'unsupported-version',
+    );
     expect(errorCode(envelope(sampleProject(), 0))).toBe('unsupported-version');
   });
 
@@ -108,14 +111,29 @@ describe('project serialization', () => {
 
   it('applies injected migrations in order', () => {
     const { name, ...rest } = sampleProject();
-    const old = { ...rest, schemaVersion: 0, title: name };
+    const old = { ...rest, schemaVersion: PROJECT_SCHEMA_VERSION - 1, title: name };
     const migrations = {
-      0: (raw: unknown) => {
+      [PROJECT_SCHEMA_VERSION - 1]: (raw: unknown) => {
         const { title, ...rest } = raw as { title: string; schemaVersion: number };
-        return { ...rest, name: title, schemaVersion: 1 };
+        return { ...rest, name: title, schemaVersion: PROJECT_SCHEMA_VERSION };
       },
     };
-    const result = parseProject(envelope(old, 0), { migrations, currentVersion: 1 });
+    const result = parseProject(envelope(old, PROJECT_SCHEMA_VERSION - 1), { migrations });
     expect(result.ok && result.project.name).toBe('Haus');
+  });
+
+  it('migrates version 1 files (no openings, no roof) to the current version', () => {
+    const v1 = {
+      ...sampleProject(),
+      schemaVersion: 1,
+      storeys: sampleProject().storeys.map(({ openings, roof, ...s }) => s),
+    };
+    const result = parseProject(envelope(v1, 1));
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.project.schemaVersion).toBe(PROJECT_SCHEMA_VERSION);
+      expect(result.project.storeys.every((s) => s.roof === null)).toBe(true);
+      expect(result.project.storeys.every((s) => Object.keys(s.openings).length === 0)).toBe(true);
+    }
   });
 });

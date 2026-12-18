@@ -42,18 +42,32 @@ function createCorner(s: DraftStorey, p: Vec2): CornerId {
   return id;
 }
 
-/** Splits wall `wallId` at the corner `cornerId` (which must lie on it) into two walls. */
+/** Splits wall `wallId` at the corner `cornerId` (which must lie on it) into two walls. Openings follow their centre. */
 function splitAtCorner(s: DraftStorey, wallId: WallId, cornerId: CornerId): void {
   const wall = s.walls[wallId];
-  if (!wall || wall.startId === cornerId || wall.endId === cornerId) return;
+  const corner = s.corners[cornerId];
+  if (!wall || !corner || wall.startId === cornerId || wall.endId === cornerId) return;
+  const start = s.corners[wall.startId];
+  if (!start) return;
+  const split_m = distance(start, corner);
   delete s.walls[wallId];
-  for (const [from, to] of [
-    [wall.startId, cornerId],
-    [cornerId, wall.endId],
-  ] as const) {
-    const id = newId<'Wall'>();
-    s.walls[id] = { ...wall, id, startId: from, endId: to };
+  const firstId = newId<'Wall'>();
+  const secondId = newId<'Wall'>();
+  s.walls[firstId] = { ...wall, id: firstId, startId: wall.startId, endId: cornerId };
+  s.walls[secondId] = { ...wall, id: secondId, startId: cornerId, endId: wall.endId };
+  for (const o of Object.values(s.openings)) {
+    if (o.wallId !== wallId) continue;
+    if (o.center_m < split_m) o.wallId = firstId;
+    else {
+      o.wallId = secondId;
+      o.center_m -= split_m;
+    }
   }
+}
+
+/** Removes a wall's openings. */
+function removeOpeningsOf(s: DraftStorey, wallId: WallId): void {
+  for (const o of Object.values(s.openings)) if (o.wallId === wallId) delete s.openings[o.id];
 }
 
 /** Returns a corner at p: an existing one, one splitting a wall p lies on, or a new one. */
@@ -118,10 +132,11 @@ export function addWall(
   return { storey: next, wallIds };
 }
 
-/** Removes a wall and any corners no longer used by a wall. */
+/** Removes a wall, its openings and any corners no longer used by a wall. */
 export function removeWall(storey: Storey, wallId: WallId): Storey {
   return produce(storey, (s) => {
     delete s.walls[wallId];
+    removeOpeningsOf(s, wallId);
     removeOrphanCorners(s);
   });
 }
@@ -172,7 +187,10 @@ function mergeCorner(s: DraftStorey, from: CornerId, into: CornerId): void {
         ((w.startId === wall.startId && w.endId === wall.endId) ||
           (w.startId === wall.endId && w.endId === wall.startId)),
     );
-    if (wall.startId === wall.endId || duplicate) delete s.walls[wall.id];
+    if (wall.startId === wall.endId || duplicate) {
+      delete s.walls[wall.id];
+      removeOpeningsOf(s, wall.id);
+    }
   }
   delete s.corners[from];
 }

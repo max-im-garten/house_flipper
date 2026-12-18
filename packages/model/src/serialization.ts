@@ -24,8 +24,20 @@ export type ParseResult =
 /** Migration from schema version n to n+1, keyed by n. Operates on the raw project object. */
 export type Migrations = Readonly<Record<number, (raw: unknown) => unknown>>;
 
-/** Currently empty: schema version 1 is the first. */
-export const migrations: Migrations = {};
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null;
+
+/** Schema history. 1 → 2: storeys gained `openings` and `roof`. */
+export const migrations: Migrations = {
+  1: (raw) => {
+    if (!isRecord(raw) || !Array.isArray(raw['storeys'])) return raw;
+    const storeys: unknown[] = raw['storeys'];
+    return {
+      ...raw,
+      schemaVersion: 2,
+      storeys: storeys.map((s) => (isRecord(s) ? { openings: {}, roof: null, ...s } : s)),
+    };
+  },
+};
 
 export interface ParseOptions {
   readonly migrations?: Migrations;

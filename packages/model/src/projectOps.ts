@@ -9,7 +9,17 @@ export function createStorey(
   elevation_m: number,
   height_m = DEFAULT_STOREY_HEIGHT_M,
 ): Storey {
-  return { id: newId<'Storey'>(), name, elevation_m, height_m, corners: {}, walls: {}, rooms: {} };
+  return {
+    id: newId<'Storey'>(),
+    name,
+    elevation_m,
+    height_m,
+    corners: {},
+    walls: {},
+    rooms: {},
+    openings: {},
+    roof: null,
+  };
 }
 
 /** A new project with one empty ground-floor storey. */
