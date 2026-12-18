@@ -39,3 +39,10 @@ Start: `conda activate house_flipper && pnpm dev`, open http://localhost:5173 (C
 - **Wish:** an option to copy the exterior walls when adding a storey.
   - **Done:** "+ Geschoss" offers "Mit Außenwänden von unten" or "Leer".
   - Exterior walls split by interior walls below are merged back into single walls. Room names aren't copied.
+
+### 2026-12-18, close
+
+- User: "looks good". Drawing, snapping, the storey underlay and copying exterior walls were tested and accepted.
+- Not reported explicitly: comparing areas with the real floor plan (E.13) and the file save/open round trip (D.12). Both remain open as feedback for stage 2. D.12 and autosave are covered by automated tests.
+
+**HF gate stage 1: passed.**
