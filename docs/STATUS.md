@@ -1,6 +1,6 @@
 # Status
 
-**Current stage:** 0, toolchain and skeleton (branch `stage/0-skeleton`)
+**Current stage:** 1, model + 2D floor-plan editor (stage 0 done, tagged `v0.0.0`)
 **Last updated:** 2026-12-18
 
 ## Done
@@ -15,9 +15,8 @@
 
 ## Open / next
 
-- [ ] Install `webkit2gtk-4.1` locally (pacman, needs the user's OK) for `pnpm tauri dev`. Target is this laptop only, no Windows for now.
-- [ ] HF gate stage 0 (see `docs/feedback/stage-0.md`)
-- Then: merge to `main`, tag `v0.0.0`, start stage 1 (model + 2D floor-plan editor)
+- [ ] Stage 1: domain types, command/undo stack, 2D wall drawing with snapping and length input, room detection, storeys, save/load `.hfp`
+- Desktop shell (Tauri) is deferred: browser-first, and `webkit2gtk-4.1` isn't installed
 
 ## Known issues
 
