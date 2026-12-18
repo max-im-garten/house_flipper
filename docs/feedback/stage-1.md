@@ -1,0 +1,27 @@
+# Stage 1: human feedback
+
+## Test request (2026-12-18)
+
+Start: `conda activate house_flipper && pnpm dev`, open http://localhost:5173 (Chrome and Firefox).
+
+**A. Drawing**
+
+1. The "Wand" tool is active. Click once in the plan, move the mouse to the right, type `10` and press Enter. Move up, type `8`, Enter. Move left, type `10`, Enter. Click the start corner.
+   - Expected: a closed outline, one room labelled about 73,56 m².
+2. Choose "Innenwand" and draw a wall across the house (click on the bottom wall, then on the top wall).
+   - Expected: two rooms, and the areas add up to slightly less than before (wall thickness).
+3. Try snapping: corners (green dot), walls (blue), alignment with other corners (pink dashed line), 15° angles (orange). Try lengths like `3,5`, `250cm`, `4200mm`.
+
+**B. Editing** 4. Press `V` (Auswahl). Click a wall and change its thickness or type in the right panel. 5. Drag a corner. Do the room areas update afterwards? 6. Click a room, give it a name and a use. 7. Ctrl+Z / Ctrl+Y (or the buttons): does undo/redo behave as expected? 8. Select a wall and press Entf (Delete).
+
+**C. Navigation and storeys** 9. Zoom with the mouse wheel or touchpad pinch, and pan with the two-finger touchpad gesture, middle mouse button or Space+drag. Try "Grundriss einpassen". 10. Click "+ Geschoss" and draw something there. Switch between storeys.
+
+**D. Saving** 11. Reload the page: is everything still there (autosave)? 12. Click "Speichern", then reload, draw something else, and "Öffnen" the saved file.
+
+**E. Your real house** 13. Draw your own ground floor from your plans. - Is drawing intuitive? What's annoying or missing? - Compare 2–3 room areas with your plans. Note: the app shows the net area between the wall surfaces, without plaster.
+
+**Report back:** pass or fail for each step, and especially what felt clumsy in E.
+
+## Results
+
+_(pending)_

@@ -1,0 +1,130 @@
+import type { Vec2 } from '@hf/model';
+import { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useShallow } from 'zustand/react/shallow';
+import { selectActiveStorey, useProjectStore } from '../state/projectStore';
+import { CornerLayer } from './layers/CornerLayer';
+import { DrawingLayer } from './layers/DrawingLayer';
+import { GridLayer } from './layers/GridLayer';
+import { RoomLayer } from './layers/RoomLayer';
+import { WallLayer } from './layers/WallLayer';
+import { useEditorKeys } from './useEditorKeys';
+import { useElementSize } from './useElementSize';
+import { usePointerTools } from './usePointerTools';
+import { useRooms } from './useRooms';
+import { useViewport } from './useViewport';
+
+/** The 2D floor-plan editor for the active storey. */
+export function Editor2D() {
+  const { t } = useTranslation();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const cursorRef = useRef<Vec2 | null>(null);
+  const { width, height } = useElementSize(containerRef);
+  const storey = useProjectStore(selectActiveStorey);
+  const { tool, wallKind, selection, drawing } = useProjectStore(
+    useShallow((s) => ({
+      tool: s.tool,
+      wallKind: s.wallKind,
+      selection: s.selection,
+      drawing: s.drawing,
+    })),
+  );
+  const vp = useViewport(svgRef);
+  const spaceDown = useEditorKeys(cursorRef);
+  const rooms = useRooms(storey);
+
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    svg.addEventListener('wheel', vp.onWheel, { passive: false });
+    return () => svg.removeEventListener('wheel', vp.onWheel);
+  }, [vp.onWheel]);
+
+  if (!storey) return null;
+  return (
+    <div
+      ref={containerRef}
+      className="relative h-full w-full overflow-hidden bg-white"
+      data-testid="editor2d"
+    >
+      <EditorCanvas
+        {...{
+          svgRef,
+          width,
+          height,
+          storey,
+          rooms,
+          vp,
+          spaceDown,
+          cursorRef,
+          tool,
+          wallKind,
+          selection,
+          drawing,
+        }}
+      />
+      <div className="pointer-events-none absolute bottom-2 left-2 rounded bg-white/80 px-2 py-1 text-xs text-slate-600">
+        {t(`hint.${tool}${drawing.from ? 'Drawing' : ''}`)}
+      </div>
+      <button
+        type="button"
+        onClick={() => vp.fitTo(storey)}
+        className="absolute right-2 bottom-2 rounded border border-slate-300 bg-white px-2 py-1 text-xs hover:bg-slate-50"
+      >
+        {t('editor.fit')}
+      </button>
+    </div>
+  );
+}
+
+type CanvasProps = Parameters<typeof usePointerTools>[0] & {
+  readonly svgRef: React.RefObject<SVGSVGElement | null>;
+  readonly width: number;
+  readonly height: number;
+  readonly tool: ReturnType<typeof useProjectStore.getState>['tool'];
+  readonly wallKind: ReturnType<typeof useProjectStore.getState>['wallKind'];
+  readonly selection: ReturnType<typeof useProjectStore.getState>['selection'];
+  readonly drawing: ReturnType<typeof useProjectStore.getState>['drawing'];
+};
+
+function EditorCanvas(props: CanvasProps) {
+  const { svgRef, width, height, rooms, vp, tool, wallKind, selection, drawing } = props;
+  const pointer = usePointerTools(props);
+  const storey = pointer.shownStorey;
+  return (
+    <svg
+      ref={svgRef}
+      width={width}
+      height={height}
+      className={tool === 'wall' ? 'cursor-crosshair' : 'cursor-default'}
+      onPointerDown={pointer.onPointerDown}
+      onPointerMove={pointer.onPointerMove}
+      onPointerUp={pointer.onPointerUp}
+      onPointerLeave={pointer.onPointerLeave}
+      onContextMenu={(e) => e.preventDefault()}
+    >
+      <GridLayer viewport={vp.viewport} width={width} height={height} />
+      <RoomLayer
+        storey={storey}
+        rooms={rooms}
+        viewport={vp.viewport}
+        selectedKey={selection?.kind === 'room' ? selection.key : undefined}
+      />
+      <WallLayer
+        storey={storey}
+        viewport={vp.viewport}
+        selectedId={selection?.kind === 'wall' ? selection.id : undefined}
+        interactive={tool === 'select'}
+      />
+      {tool === 'select' && <CornerLayer storey={storey} viewport={vp.viewport} />}
+      <DrawingLayer
+        viewport={vp.viewport}
+        cursor={pointer.cursor}
+        from={drawing.from}
+        typed={drawing.typed}
+        wallKind={wallKind}
+      />
+    </svg>
+  );
+}

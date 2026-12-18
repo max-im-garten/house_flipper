@@ -83,6 +83,7 @@ function WallPreview(props: {
         y2={b.y}
         strokeWidth={width}
         className="stroke-amber-500/50"
+        data-testid="wall-preview"
       />
       <rect
         x={mid.x - 40}

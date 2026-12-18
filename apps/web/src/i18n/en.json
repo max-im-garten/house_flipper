@@ -7,5 +7,62 @@
     "projectName": "My house",
     "groundFloor": "Ground floor",
     "upperFloor": "Upper floor {{n}}"
+  },
+  "tool": { "select": "Select", "wall": "Wall" },
+  "wallKind": { "exterior": "Exterior wall", "interior": "Interior wall" },
+  "edit": { "undo": "Undo", "redo": "Redo" },
+  "editor": { "fit": "Fit plan" },
+  "hint": {
+    "select": "Click a wall or room to edit · drag corners · Del deletes · Space+drag pans",
+    "wall": "Click to start a wall",
+    "wallDrawing": "Click places the next corner · type a length (e.g. 5.24 or 250cm) + Enter · click a corner/wall or Esc to finish"
+  },
+  "wall": {
+    "title": "Wall",
+    "length": "Length (axis)",
+    "kind": "Type",
+    "thickness": "Thickness (cm)",
+    "delete": "Delete wall"
+  },
+  "room": {
+    "title": "Room",
+    "unnamed": "Room",
+    "name": "Name",
+    "use": "Use",
+    "netArea": "Net area",
+    "grossArea": "Area (wall axes)",
+    "netPerimeter": "Perimeter (net)"
+  },
+  "roomUse": {
+    "living": "Living",
+    "bedroom": "Bedroom",
+    "kitchen": "Kitchen",
+    "bathroom": "Bathroom/WC",
+    "hallway": "Hallway",
+    "office": "Office",
+    "storage": "Storage",
+    "technical": "Utility room",
+    "other": "Other"
+  },
+  "storey": {
+    "list": "Storeys",
+    "add": "Storey",
+    "rooms": "Rooms",
+    "walls": "Walls",
+    "netArea": "Total net area",
+    "help": "Choose the Wall tool (W) and draw the exterior walls. Rooms are detected automatically once walls form a closed outline."
+  },
+  "file": {
+    "save": "Save",
+    "open": "Open",
+    "saved": "Saved",
+    "opened": "Opened",
+    "error": {
+      "invalid-json": "File is corrupt (not valid JSON).",
+      "wrong-format": "Not a House Flipper project file.",
+      "unsupported-version": "File comes from a newer program version.",
+      "invalid-structure": "File contains invalid data.",
+      "broken-reference": "File is inconsistent (missing references)."
+    }
   }
 }

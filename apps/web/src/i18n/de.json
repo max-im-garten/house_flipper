@@ -7,5 +7,62 @@
     "projectName": "Mein Haus",
     "groundFloor": "Erdgeschoss",
     "upperFloor": "{{n}}. Obergeschoss"
+  },
+  "tool": { "select": "Auswahl", "wall": "Wand" },
+  "wallKind": { "exterior": "Außenwand", "interior": "Innenwand" },
+  "edit": { "undo": "Rückgängig", "redo": "Wiederholen" },
+  "editor": { "fit": "Grundriss einpassen" },
+  "hint": {
+    "select": "Wand oder Raum anklicken zum Bearbeiten · Ecken ziehen · Entf löscht · Leertaste+Ziehen verschiebt die Ansicht",
+    "wall": "Klicken, um eine Wand zu beginnen",
+    "wallDrawing": "Klicken setzt die nächste Ecke · Länge tippen (z. B. 5,24 oder 250cm) + Enter · Klick auf Ecke/Wand oder Esc beendet"
+  },
+  "wall": {
+    "title": "Wand",
+    "length": "Länge (Achse)",
+    "kind": "Art",
+    "thickness": "Dicke (cm)",
+    "delete": "Wand löschen"
+  },
+  "room": {
+    "title": "Raum",
+    "unnamed": "Raum",
+    "name": "Name",
+    "use": "Nutzung",
+    "netArea": "Nettofläche",
+    "grossArea": "Fläche (Wandachsen)",
+    "netPerimeter": "Umfang (netto)"
+  },
+  "roomUse": {
+    "living": "Wohnen",
+    "bedroom": "Schlafen",
+    "kitchen": "Küche",
+    "bathroom": "Bad/WC",
+    "hallway": "Flur",
+    "office": "Arbeiten",
+    "storage": "Abstellraum",
+    "technical": "Technikraum",
+    "other": "Sonstiges"
+  },
+  "storey": {
+    "list": "Geschosse",
+    "add": "Geschoss",
+    "rooms": "Räume",
+    "walls": "Wände",
+    "netArea": "Nettofläche gesamt",
+    "help": "Wähle das Werkzeug „Wand“ (W) und zeichne die Außenwände. Räume werden automatisch erkannt, sobald Wände einen geschlossenen Umriss bilden."
+  },
+  "file": {
+    "save": "Speichern",
+    "open": "Öffnen",
+    "saved": "Gespeichert",
+    "opened": "Geöffnet",
+    "error": {
+      "invalid-json": "Datei ist beschädigt (kein gültiges JSON).",
+      "wrong-format": "Keine House-Flipper-Projektdatei.",
+      "unsupported-version": "Datei stammt aus einer neueren Programmversion.",
+      "invalid-structure": "Datei enthält ungültige Daten.",
+      "broken-reference": "Datei ist inkonsistent (fehlende Verweise)."
+    }
   }
 }

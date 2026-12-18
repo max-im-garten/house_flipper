@@ -1,4 +1,4 @@
-import type { Storey, WallId } from '@hf/model';
+import type { Storey, Wall, WallId } from '@hf/model';
 import { toScreen, type Viewport } from '../viewport';
 import { wallOutline } from '../wallOutline';
 
@@ -13,7 +13,7 @@ interface Props {
 export function WallLayer({ storey, viewport, selectedId, interactive }: Props) {
   return (
     <g>
-      {Object.values(storey.walls).map((wall) => {
+      {drawOrder(storey).map((wall) => {
         const outline = wallOutline(storey, wall);
         if (!outline) return null;
         const points = outline
@@ -39,3 +39,9 @@ export function WallLayer({ storey, viewport, selectedId, interactive }: Props) 
     </g>
   );
 }
+
+/** Interior walls first, so exterior walls cover T-junctions cleanly. */
+const drawOrder = (storey: Storey): Wall[] =>
+  Object.values(storey.walls).sort(
+    (a, b) => Number(a.kind === 'exterior') - Number(b.kind === 'exterior'),
+  );

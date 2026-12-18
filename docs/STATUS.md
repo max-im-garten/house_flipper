@@ -1,24 +1,25 @@
 # Status
 
-**Current stage:** 1, model + 2D floor-plan editor (stage 0 done, tagged `v0.0.0`)
+**Current stage:** 1, model + 2D floor-plan editor (branch `stage/1-floorplan`), waiting for HF
 **Last updated:** 2026-12-18
 
-## Done
+## Done (stage 1)
 
-- conda env `house_flipper` (node 22, pnpm 10, rust, gh, Playwright Chromium)
-- pnpm monorepo: `apps/web` (Vite, React 19, R3F placeholder scene, Tailwind 4, i18next de/en), `apps/desktop` (Tauri 2 scaffold), `packages/{model,geometry,physics}` each with first function and tests
-- Quality gate `pnpm check` (tsc, ESLint with layering rules, Prettier, Vitest) as the pre-commit hook
-- Layering rules tested against deliberate violations (model→lib import and react in a pure package were both caught, then removed)
-- Playwright smoke test (app starts, canvas renders) passes locally
-- CI: `ci.yml` (check + build + e2e on every push), `desktop.yml` (Linux-only Tauri build, triggered by hand)
-- Branch pushed to GitHub, and CI is green (check, build, e2e)
+- Model: corners/walls/storeys/room metadata, wall ops (snap, T-junction and crossing splits, move/merge corners), snapshot undo/redo
+- Geometry: room detection (planar faces), net areas by wall-thickness offset, holes, label points
+- Persistence: `.hfp` JSON with validation and migrations; save/open (FS Access API or download fallback); IndexedDB autosave and restore on startup
+- 2D editor: wall tool (click chain, typed lengths in m/cm/mm, snapping to corners, walls, alignment, 15° angles and grid), select tool (select wall/room, drag corners), inspector (wall type/thickness, room name/use/areas), storeys, pan/zoom, shortcuts
+- Tests: 80 unit tests, 4 Playwright E2E (10 × 8 m house → 73,56 m² net, naming + undo, autosave restore)
 
 ## Open / next
 
-- [ ] Stage 1: domain types, command/undo stack, 2D wall drawing with snapping and length input, room detection, storeys, save/load `.hfp`
-- Desktop shell (Tauri) is deferred: browser-first, and `webkit2gtk-4.1` isn't installed
+- [ ] HF gate stage 1 (see `docs/feedback/stage-1.md`)
+- [ ] Merge material-seed research branch (agent still running) for stage 3
+- Then: stage 2 (3D view + openings)
 
 ## Known issues
 
-- CI warns that actions/checkout, setup-node and pnpm/action-setup v4 run on deprecated Node 20. Bump them when new majors are confirmed.
-- The web bundle is > 500 kB (three.js). Code splitting comes once there are several views.
+- The web bundle is > 500 kB (three.js is still bundled, though the 3D view returns in stage 2).
+- Room detection: no polygon clipping, so very short, thick walls at acute angles can give wrong net areas.
+- Moving a corner onto a wall doesn't split that wall (only addWall does). Walls can overlap after dragging.
+- CI warns that actions/checkout, setup-node and pnpm/action-setup v4 run on deprecated Node 20.
