@@ -1,6 +1,6 @@
 # House Flipper — rules for working in this repo
 
-3D house modeller for homeowners: true dimensions, layered constructions with real material and product data, building physics (U-values, Glaser, heat load, energy balance), transient heat simulation, heating system, and later an energy-advisor module. German UI, GEG/DIN standards. Browser app (PWA) plus a Tauri desktop shell for Linux and Windows.
+3D house modeller for homeowners: true dimensions, layered constructions with real material and product data, building physics (U-values, Glaser, heat load, energy balance), transient heat simulation, heating system, and later an energy-advisor module. German UI, GEG/DIN standards. Browser app (PWA) plus a Tauri desktop shell. Current target: this Linux laptop only (Windows deferred, see docs/DECISIONS.md).
 
 **This project is vibe-coded: Claude owns the state of the code.** The user tests and gives feedback. These rules keep the code base readable for the long run. They are binding.
 

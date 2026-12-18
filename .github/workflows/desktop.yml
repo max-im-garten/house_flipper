@@ -1,8 +1,8 @@
 name: Desktop build
 
+# Linux only for now: the app targets this laptop (user decision 2026-12-18).
+# Add windows-latest to the matrix when a Windows build is wanted again.
 on:
-  push:
-    tags: ['v*']
   workflow_dispatch:
 
 jobs:
@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, windows-latest]
+        os: [ubuntu-22.04]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4

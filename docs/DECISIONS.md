@@ -2,6 +2,7 @@
 
 Newest first. Format: date · decision · why.
 
+- **2026-12-18 · Target this Linux laptop only for now; no Windows build.** User decision. The desktop CI workflow is Linux-only and runs only when triggered by hand. The code stays cross-platform (Tauri), so Windows can be added later.
 - **2026-12-18 · TypeScript pinned to 6.x.** TS 7 (native) is out, but typescript-eslint 8 doesn't support it yet. Revisit when typescript-eslint supports TS ≥ 7.
 - **2026-12-18 · Layering enforced by ESLint** (`eslint-plugin-boundaries` + `eslint-import-resolver-typescript`, `no-restricted-imports`). Readability rules need to be machine-checked in a vibe-coded repo.
 - **2026-12-18 · Tooling in the conda env `house_flipper`.** User rule. The only exception is the system WebView `webkit2gtk-4.1` for Tauri on Linux, which conda can't provide.

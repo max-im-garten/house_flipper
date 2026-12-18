@@ -52,6 +52,6 @@ Each stage ends with a runnable app on `main`. **AT** = automated tests (CI), **
 
 ### Stage 7: Polish
 
-- Background floor-plan import with scale calibration, glTF/IFC export, English locale, ÖKOBAUDAT import, Windows installer via CI.
+- Background floor-plan import with scale calibration, glTF/IFC export, English locale, ÖKOBAUDAT import. (Windows installer deferred: user decision 2026-12-18, laptop-only for now.)
 - **AT:** the import calibration maths; export→re-import round-trip; i18n key completeness (no missing keys in `en`).
-- **HF:** install and run on a Windows PC; model a second house from scratch using only the scanned-plan import, and report the time it took and any stumbling blocks.
+- **HF:** model a second house from scratch using only the scanned-plan import, and report the time it took and any stumbling blocks.

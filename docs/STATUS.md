@@ -10,13 +10,13 @@
 - Quality gate `pnpm check` (tsc, ESLint with layering rules, Prettier, Vitest) as the pre-commit hook
 - Layering rules tested against deliberate violations (model→lib import and react in a pure package were both caught, then removed)
 - Playwright smoke test (app starts, canvas renders) passes locally
-- CI: `ci.yml` (check + build + e2e on every push), `desktop.yml` (Tauri build for Linux and Windows on tags or manual trigger)
+- CI: `ci.yml` (check + build + e2e on every push), `desktop.yml` (Linux-only Tauri build, triggered by hand)
+- Branch pushed to GitHub
 
 ## Open / next
 
 - [ ] Confirm the CI run on GitHub is green
-- [ ] Trigger `desktop.yml` once by hand to verify the Tauri build on Linux and Windows
-- [ ] Install `webkit2gtk-4.1` locally (pacman, needs the user's OK) for `pnpm tauri dev`
+- [ ] Install `webkit2gtk-4.1` locally (pacman, needs the user's OK) for `pnpm tauri dev`. Target is this laptop only, no Windows for now.
 - [ ] HF gate stage 0 (see `docs/feedback/stage-0.md`)
 - Then: merge to `main`, tag `v0.0.0`, start stage 1 (model + 2D floor-plan editor)
 
