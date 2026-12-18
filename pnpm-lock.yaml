@@ -132,6 +132,9 @@ importers:
       '@hf/model':
         specifier: workspace:*
         version: link:../model
+      earcut:
+        specifier: ^3.2.5
+        version: 3.2.5
     devDependencies:
       typescript:
         specifier: ^6.0.3
@@ -1075,6 +1078,9 @@ packages:
 
   draco3d@1.5.9:
     resolution: {integrity: sha512-MqC0eAfW5gPATGY3GABIyFWpHwdDGAyewTdek5R/e+mhI9ZDUMKb2mTDkTMUW0+Vm7an+ThEMUop3+svS72Uug==}
+
+  earcut@3.2.5:
+    resolution: {integrity: sha512-JCdBMrEv2uwB6KF3cX8SHsJNuMEY5KGrDxwYhTnLijK0TFLg6MfigJQSHAyrOMYaQk+T7FTSvlqWvW3OQZXCcA==}
 
   electron-to-chromium@1.5.513:
     resolution: {integrity: sha512-JVZ/CPo464h3W7kSoNzxEa4ddkBcHN+7g7Fb0TggXL/pWBDrAVqs01AH3eYrvUIsRxARl05Y2C42QYVVqFgYvA==}
@@ -2883,6 +2889,8 @@ snapshots:
   detect-libc@2.1.2: {}
 
   draco3d@1.5.9: {}
+
+  earcut@3.2.5: {}
 
   electron-to-chromium@1.5.513: {}
 
