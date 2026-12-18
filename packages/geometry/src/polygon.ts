@@ -1,8 +1,4 @@
-/** A 2D point in metres, plan coordinates (x = east, y = north). */
-export interface Vec2 {
-  readonly x: number;
-  readonly y: number;
-}
+import type { Vec2 } from '@hf/model';
 
 /** Signed polygon area in m² via the shoelace formula; positive for counter-clockwise order. */
 export function signedArea_m2(points: readonly Vec2[]): number {

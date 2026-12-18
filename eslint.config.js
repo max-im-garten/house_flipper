@@ -31,6 +31,8 @@ export default tseslint.config(
       'max-lines': ['error', { max: 500, skipBlankLines: true, skipComments: true }],
       'max-lines-per-function': ['warn', { max: 60, skipBlankLines: true, skipComments: true }],
       'no-console': ['warn', { allow: ['warn', 'error'] }],
+      // The model stores entities in ID-keyed records (JSON-serialisable maps); deleting keys is intended.
+      '@typescript-eslint/no-dynamic-delete': 'off',
     },
   },
   {

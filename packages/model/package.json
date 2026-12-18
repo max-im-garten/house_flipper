@@ -12,5 +12,8 @@
   },
   "devDependencies": {
     "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "immer": "^11.2.15"
   }
 }
