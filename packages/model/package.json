@@ -1,0 +1,16 @@
+{
+  "name": "@hf/model",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Domain model of a building: types, IDs and model operations (pure TS)",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

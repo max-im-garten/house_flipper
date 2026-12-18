@@ -1,0 +1,13 @@
+{
+  "name": "@hf/desktop",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Tauri desktop shell around @hf/web",
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}

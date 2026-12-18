@@ -1,0 +1,8 @@
+name: house_flipper
+channels:
+  - conda-forge
+dependencies:
+  - nodejs=22
+  - pnpm
+  - rust
+  - gh

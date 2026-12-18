@@ -1,0 +1,3 @@
+# Quality gate — see CLAUDE.md. Never bypass with --no-verify.
+pnpm exec lint-staged
+pnpm check

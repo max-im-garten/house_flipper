@@ -1,0 +1,19 @@
+{
+  "name": "@hf/physics",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Building physics: U-values, Glaser, heat load, energy balance, RC solver (pure TS)",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@hf/model": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}
