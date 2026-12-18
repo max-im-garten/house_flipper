@@ -1,9 +1,6 @@
-/** Triangle mesh in world coordinates (z up). Vertices are not shared across differently oriented faces. */
-export interface MeshData {
-  readonly positions: Float32Array;
-  readonly normals: Float32Array;
-  readonly indices: Uint32Array;
-}
+import type { MeshData } from '../mesh/meshData';
+
+export type { MeshData };
 
 export type Vec3 = readonly [number, number, number];
 
