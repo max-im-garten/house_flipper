@@ -1,0 +1,57 @@
+# Stages
+
+The full plan is in [PLAN.md](PLAN.md).
+
+## Stages, with test criteria
+
+Each stage ends with a runnable app on `main`. **AT** = automated tests (CI), **HF** = human feedback gate (you test it).
+
+### Stage 0: Toolchain and skeleton
+
+- **Software goes in a conda env** (user's rule). Create `environment.yml` in the repo with an env named `house_flipper` (conda-forge: `nodejs` 22 LTS, `pnpm`, `rust`), then run `mamba env create -f environment.yml`. Every command runs through `conda run -n house_flipper …` or an activated env. `CLAUDE.md` documents this.
+- Exception: Tauri on Linux needs the system WebView `webkit2gtk-4.1` (and `libappindicator-gtk3`), which conda-forge can't provide reliably; `librsvg` is already installed. This is the only system package. Claude will ask before installing it via pacman (and show the transaction). Until then, the browser build is fully usable and the desktop shell is built in CI.
+- pnpm monorepo, Vite + React + TS, ESLint/Prettier/boundaries, husky, Vitest, Playwright, GitHub Actions CI, `CLAUDE.md`, `docs/`, Tauri shell.
+- **AT:** CI is green; a dummy test passes in every package; the boundary lint fails on a deliberate violation (verified once, then removed).
+- **HF:** `pnpm dev` opens an empty app with a 3D cube in the browser; `pnpm tauri dev` opens the same app as a desktop window. You confirm both start.
+
+### Stage 1: Model + 2D floor-plan editor
+
+- Domain types, command/undo stack, 2D wall drawing with snapping and length input, automatic room detection, storeys, save and load of `.hfp` files.
+- **AT:** room detection on rectangular, L-shaped, T-shaped and nested plans; area and perimeter checks; undo/redo round-trips; save→load gives an identical model; a Playwright test draws a 10×8 m house and checks the room area of 80 m² (minus wall thickness).
+- **HF:** draw your own ground floor from a real floor plan. Is drawing intuitive? Are snapping and length input usable? Are the room areas plausible compared with the real plan?
+
+### Stage 2: 3D view + openings
+
+- 3D extrusion of walls and slabs, windows and doors as CSG holes, a simple gable/flat roof, storey visibility, section plane, click-to-select with an inspector, and 2D↔3D selection sync.
+- **AT:** mesh generation tests (vertex count and bounds); opening placement constraints (no opening outside its wall or overlapping another); E2E: add a window in 2D, and it appears in the 3D scene graph.
+- **HF:** model your house with windows and roof. Does it look right? Is orbiting smooth on the laptop (Iris Xe)? Is selecting and editing in 3D intuitive?
+
+### Stage 3: Materials DB + layer constructions + U-values
+
+- SQLite schema, seed of generic materials plus about 100 curated products, product search with filters, the layer stack editor, U-value per ISO 6946 (including inhomogeneous layers), Glaser condensation analysis, thermal bridge surcharge, user-defined products.
+- **AT:** U-values for reference walls and roofs from DIN/textbook examples (±1 %); Glaser example from DIN 4108-3; a seed-integrity test (every material has λ, ρ, c, μ and a source).
+- **HF:** enter your real wall, roof and floor constructions. Can you find the products? Compare 2–3 U-values with ubakus.de or the manufacturer's data sheet and report the differences.
+
+### Stage 4: Energy balance + heating system
+
+- Climate data by postcode, heat load per room (EN 12831), monthly balance, H_T′, heating system module (generators, distribution, emitters, DHW, ventilation), final and primary energy, efficiency class, dashboard.
+- **AT:** EN 12831 example building; monthly balance against a reference calculation; heat pump JAZ estimate against known values; energy balance closes (gains + heating = losses ± 0.5 %).
+- **HF:** model your heating. Compare the computed annual consumption with your real gas, oil or electricity bills over the last few years. A deviation of up to about 20 % is plausible; larger gaps get investigated together.
+
+### Stage 5: Transient heat simulation
+
+- RC network built from the model, an implicit solver in a Web Worker, a 3D heat map with time slider, the wall cross-section temperature profile with dew point, and scenarios.
+- **AT:** a single-layer wall step response matches the analytical solution; energy conservation; steady-state limit equals the Stage 4 result; a one-year run takes under 10 s.
+- **HF:** run the scenarios "heating off overnight" and "−12 °C cold snap". Is the visualisation understandable? Is the behaviour plausible (e.g. a north-facing room cools faster)? Does the UI stay smooth while the simulation runs?
+
+### Stage 6: Energy advisor
+
+- Measure catalogue with rules, variant comparison (recompute with the measure applied), savings in kWh/€/CO₂, cost estimate, payback time, funding notes, PDF export of a renovation roadmap.
+- **AT:** every rule fires on a test model built to trigger it; variants never change the original model; PDF generation succeeds.
+- **HF:** read the suggestions for your own house. Are they sensible and understandable? Is anything missing or plainly wrong? Ideally compare with a real energy advisor's report if you have one.
+
+### Stage 7: Polish
+
+- Background floor-plan import with scale calibration, glTF/IFC export, English locale, ÖKOBAUDAT import, Windows installer via CI.
+- **AT:** the import calibration maths; export→re-import round-trip; i18n key completeness (no missing keys in `en`).
+- **HF:** install and run on a Windows PC; model a second house from scratch using only the scanned-plan import, and report the time it took and any stumbling blocks.
