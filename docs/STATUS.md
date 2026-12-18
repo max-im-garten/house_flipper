@@ -11,15 +11,15 @@
 - Layering rules tested against deliberate violations (model→lib import and react in a pure package were both caught, then removed)
 - Playwright smoke test (app starts, canvas renders) passes locally
 - CI: `ci.yml` (check + build + e2e on every push), `desktop.yml` (Linux-only Tauri build, triggered by hand)
-- Branch pushed to GitHub
+- Branch pushed to GitHub, and CI is green (check, build, e2e)
 
 ## Open / next
 
-- [ ] Confirm the CI run on GitHub is green
 - [ ] Install `webkit2gtk-4.1` locally (pacman, needs the user's OK) for `pnpm tauri dev`. Target is this laptop only, no Windows for now.
 - [ ] HF gate stage 0 (see `docs/feedback/stage-0.md`)
 - Then: merge to `main`, tag `v0.0.0`, start stage 1 (model + 2D floor-plan editor)
 
 ## Known issues
 
+- CI warns that actions/checkout, setup-node and pnpm/action-setup v4 run on deprecated Node 20. Bump them when new majors are confirmed.
 - The web bundle is > 500 kB (three.js). Code splitting comes once there are several views.
