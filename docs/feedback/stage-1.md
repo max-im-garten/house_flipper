@@ -24,4 +24,10 @@ Start: `conda activate house_flipper && pnpm dev`, open http://localhost:5173 (C
 
 ## Results
 
-_(pending)_
+### 2026-12-18, first round (partial)
+
+- Snapping to horizontal while drawing an interior wall: **good**.
+- **Issue:** approaching the other wall to connect to, there was no snapping any more.
+  - Cause 1: the wall snap used the nearest point on the wall, so the horizontal direction was lost.
+  - Cause 2: the wall snap only triggered near the wall's centre line, not over its drawn thickness.
+  - **Fixed:** the end point is now where the angle-snapped ray meets the wall, and the whole wall thickness counts as a target (tests in `snapping.test.ts`).

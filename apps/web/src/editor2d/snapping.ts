@@ -4,6 +4,7 @@ import {
   distanceToSegment,
   lerp,
   projectOnSegment,
+  segmentIntersection,
   type Storey,
   type Vec2,
 } from '@hf/model';
@@ -39,24 +40,48 @@ function snapToCorner(storey: Storey, p: Vec2, tol: number): SnapResult | undefi
   return best && { point: best.point, kind: 'corner', guides: [] };
 }
 
-function snapToWall(storey: Storey, p: Vec2, tol: number): SnapResult | undefined {
+/** Direction from `from` towards p, rounded to the nearest multiple of the angle step. */
+function snappedDirection(from: Vec2, p: Vec2, angleStep_deg: number): Vec2 {
+  const step = (angleStep_deg * Math.PI) / 180;
+  const angle = roundTo(Math.atan2(p.y - from.y, p.x - from.x), step);
+  return { x: Math.cos(angle), y: Math.sin(angle) };
+}
+
+/** Far end of the snapped ray, long enough to cross any wall of a house. */
+const RAY_LENGTH_M = 1000;
+
+/**
+ * Snaps onto a wall when the pointer is over its drawn thickness (plus tolerance).
+ * While drawing, the point is where the angle-snapped ray from the start meets the wall,
+ * so a horizontal wall stays horizontal; otherwise the nearest point on the centre line.
+ */
+function snapToWall(storey: Storey, p: Vec2, opts: SnapOptions): SnapResult | undefined {
+  let best: { d: number; point: Vec2 } | undefined;
   for (const w of Object.values(storey.walls)) {
     const a = storey.corners[w.startId];
     const b = storey.corners[w.endId];
-    if (a && b && distanceToSegment(p, a, b) <= tol) {
-      return { point: lerp(a, b, projectOnSegment(p, a, b)), kind: 'wall', guides: [] };
-    }
+    if (!a || !b) continue;
+    const reach = opts.tolerance_m + w.thickness_m / 2;
+    const d = distanceToSegment(p, a, b);
+    if (d > reach || (best && d >= best.d)) continue;
+    best = { d, point: wallPoint(a, b, p, reach, opts) };
   }
-  return undefined;
+  return best && { point: best.point, kind: 'wall', guides: [] };
+}
+
+function wallPoint(a: Vec2, b: Vec2, p: Vec2, reach: number, opts: SnapOptions): Vec2 {
+  const nearest = lerp(a, b, projectOnSegment(p, a, b));
+  if (!opts.from) return nearest;
+  const dir = snappedDirection(opts.from, p, opts.angleStep_deg ?? 15);
+  const rayEnd = { x: opts.from.x + dir.x * RAY_LENGTH_M, y: opts.from.y + dir.y * RAY_LENGTH_M };
+  const hit = segmentIntersection(opts.from, rayEnd, a, b);
+  return hit && distance(hit.point, p) <= reach ? hit.point : nearest;
 }
 
 /** Snaps the direction from `from` to multiples of the angle step, and the length to the grid. */
 function snapToAngle(from: Vec2, p: Vec2, opts: SnapOptions): SnapResult | undefined {
-  const step = ((opts.angleStep_deg ?? 15) * Math.PI) / 180;
-  const angle = Math.atan2(p.y - from.y, p.x - from.x);
-  const snapped = roundTo(angle, step);
+  const dir = snappedDirection(from, p, opts.angleStep_deg ?? 15);
   const len = distance(from, p);
-  const dir = { x: Math.cos(snapped), y: Math.sin(snapped) };
   const offRay = Math.abs((p.x - from.x) * dir.y - (p.y - from.y) * dir.x);
   if (offRay > opts.tolerance_m) return undefined;
   const snappedLen = roundTo(len, opts.grid_m);
@@ -104,7 +129,7 @@ export function snapPoint(fullStorey: Storey, raw: Vec2, opts: SnapOptions): Sna
   const storey = opts.ignoreCornerId ? withoutCorner(fullStorey, opts.ignoreCornerId) : fullStorey;
   const corner = snapToCorner(storey, raw, tol);
   if (corner) return corner;
-  const wall = snapToWall(storey, raw, tol);
+  const wall = snapToWall(storey, raw, opts);
   if (wall) return wall;
   const aligned = snapToAlignment(storey, raw, tol);
   const angled = opts.from ? snapToAngle(opts.from, raw, opts) : undefined;

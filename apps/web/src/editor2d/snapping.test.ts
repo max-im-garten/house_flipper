@@ -48,3 +48,30 @@ describe('snapPoint while dragging a corner', () => {
     expect(r.kind).not.toBe('corner');
   });
 });
+
+describe('ending a wall on another wall', () => {
+  const house = storeyWithLoop(rect(10, 8)); // exterior walls 0.365 m thick
+  const from = { x: 4, y: 3 };
+
+  it('keeps the snapped direction: ends where the horizontal ray meets the wall', () => {
+    // cursor near the east wall, slightly above the horizontal through the start point
+    const r = snapPoint(house, { x: 9.97, y: 3.12 }, { ...opts, from });
+    expect(r.kind).toBe('wall');
+    expect(r.point.x).toBeCloseTo(10);
+    expect(r.point.y).toBeCloseTo(3);
+  });
+
+  it('snaps when the cursor is over the wall face, not only near its centre line', () => {
+    // inner face of the east wall is at x = 9.8175; tolerance is only 0.05 m here
+    const r = snapPoint(house, { x: 9.83, y: 3.01 }, { ...opts, tolerance_m: 0.05, from });
+    expect(r.kind).toBe('wall');
+    expect(r.point).toMatchObject({ x: 10, y: 3 });
+  });
+
+  it('falls back to the nearest point when the direction is far from any snap angle', () => {
+    const r = snapPoint(house, { x: 9.95, y: 5.0 }, { ...opts, from, angleStep_deg: 90 });
+    expect(r.kind).toBe('wall');
+    expect(r.point.x).toBeCloseTo(10);
+    expect(r.point.y).toBeCloseTo(5);
+  });
+});
