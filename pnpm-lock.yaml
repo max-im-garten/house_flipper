@@ -180,6 +180,16 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
 
+  packages/heating:
+    dependencies:
+      '@hf/model':
+        specifier: workspace:*
+        version: link:../model
+    devDependencies:
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+
   packages/materials-db:
     devDependencies:
       typescript:
