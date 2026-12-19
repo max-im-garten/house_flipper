@@ -28,6 +28,8 @@ export function createProject(name: string, firstStoreyName: string): Project {
     schemaVersion: PROJECT_SCHEMA_VERSION,
     name,
     storeys: [createStorey(firstStoreyName, 0)],
+    constructions: {},
+    defaultConstructions: {},
   };
 }
 

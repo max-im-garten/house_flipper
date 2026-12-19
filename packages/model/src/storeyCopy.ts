@@ -37,7 +37,7 @@ const wallsAt = (s: Draft<Storey>, id: CornerId): Draft<Wall>[] =>
 const otherEnd = (w: Wall, id: CornerId): CornerId => (w.startId === id ? w.endId : w.startId);
 
 /**
- * Removes corners where exactly two walls of the same kind and thickness meet in a straight line,
+ * Removes corners where exactly two walls of the same kind, thickness and construction meet in a straight line,
  * replacing the two walls by one. Only used on freshly copied walls, which have no openings.
  */
 function mergeCollinearWalls(s: Draft<Storey>): void {
@@ -46,6 +46,7 @@ function mergeCollinearWalls(s: Draft<Storey>): void {
     const [w1, w2] = touching;
     if (touching.length !== 2 || !w1 || !w2) continue;
     if (w1.kind !== w2.kind || w1.thickness_m !== w2.thickness_m) continue;
+    if (w1.constructionId !== w2.constructionId) continue;
     const a = s.corners[otherEnd(w1, corner.id)];
     const b = s.corners[otherEnd(w2, corner.id)];
     if (!a || !b || Math.abs(cross(sub(corner, a), sub(b, corner))) > 1e-9) continue;

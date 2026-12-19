@@ -6,6 +6,8 @@ import { addStoreyOnTop, createProject, updateStorey } from './projectOps';
 import { addRoomMeta } from './roomOps';
 import { rect, storeyWithLoop } from './testing';
 import type { CornerId, Project, Wall } from './types';
+import type { ConstructionId } from './constructionTypes';
+import { addConstruction, setDefaultConstruction } from './constructionOps';
 import { addWall } from './wallOps';
 
 function sampleProject(): Project {
@@ -135,5 +137,50 @@ describe('project serialization', () => {
       expect(result.project.storeys.every((s) => s.roof === null)).toBe(true);
       expect(result.project.storeys.every((s) => Object.keys(s.openings).length === 0)).toBe(true);
     }
+  });
+
+  it('migrates version 2 files (no constructions) to version 3', () => {
+    const { constructions, defaultConstructions, ...v2 } = sampleProject();
+    const result = parseProject(envelope({ ...v2, schemaVersion: 2 }, 2));
+    expect(result.ok && result.project.constructions).toEqual({});
+    expect(result.ok && result.project.defaultConstructions).toEqual({});
+  });
+
+  it('round-trips constructions and element references', () => {
+    const { project: p, id } = addConstruction(sampleProject(), {
+      name: 'AW',
+      kind: 'exteriorWall',
+      layers: [
+        { materialId: 'brick', thickness_m: 0.24 },
+        {
+          materialId: 'mw',
+          thickness_m: 0.16,
+          inhomogeneous: { materialId: 'wood', fraction: 0.1 },
+        },
+        { materialId: 'air-still', thickness_m: 0.04, ventilation: 'wellVentilated' },
+      ],
+    });
+    const withDefault = setDefaultConstruction(p, 'exteriorWall', id);
+    const linked = produce(withDefault, (d) => {
+      firstWall(d).constructionId = id;
+      d.storeys[0]!.floorConstructionId = id;
+    });
+    expect(parseProject(serializeProject(linked))).toEqual({ ok: true, project: linked });
+  });
+
+  it('rejects references to missing constructions and invalid layers', () => {
+    const ghost = 'ghost' as ConstructionId;
+    const badWall = mutate((p) => void (firstWall(p).constructionId = ghost));
+    expect(errorCode(envelope(badWall, PROJECT_SCHEMA_VERSION))).toBe('broken-reference');
+    const badDefault = mutate((p) => void (p.defaultConstructions.roof = ghost));
+    expect(errorCode(envelope(badDefault, PROJECT_SCHEMA_VERSION))).toBe('broken-reference');
+    const { project: p } = addConstruction(sampleProject(), {
+      name: 'x',
+      kind: 'roof',
+      layers: [
+        { materialId: 'a', thickness_m: 0.1, inhomogeneous: { materialId: 'b', fraction: 1 } },
+      ],
+    });
+    expect(errorCode(envelope(p, PROJECT_SCHEMA_VERSION))).toBe('invalid-structure');
   });
 });

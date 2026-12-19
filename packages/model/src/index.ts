@@ -9,3 +9,5 @@ export * from './vec2';
 export * from './wallOps';
 export * from './storeyCopy';
 export * from './openingOps';
+export * from './constructionTypes';
+export * from './constructionOps';

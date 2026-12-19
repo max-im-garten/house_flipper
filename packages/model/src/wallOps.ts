@@ -1,4 +1,5 @@
 import { produce, type Draft } from 'immer';
+import type { ConstructionId } from './constructionTypes';
 import { newId } from './ids';
 import type { Corner, CornerId, Storey, Wall, WallId, WallKind } from './types';
 import {
@@ -156,6 +157,20 @@ export function updateWall(
   return produce(storey, (s) => {
     const wall = s.walls[wallId];
     if (wall) Object.assign(wall, patch);
+  });
+}
+
+/** Sets or clears (undefined → project default) the own construction of a wall. */
+export function setWallConstruction(
+  storey: Storey,
+  wallId: WallId,
+  constructionId: ConstructionId | undefined,
+): Storey {
+  return produce(storey, (s) => {
+    const wall = s.walls[wallId];
+    if (!wall) return;
+    if (constructionId === undefined) delete wall.constructionId;
+    else wall.constructionId = constructionId;
   });
 }
 

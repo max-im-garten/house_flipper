@@ -101,3 +101,23 @@ export function removeOpening(storey: Storey, id: OpeningId): Storey {
 export function setRoof(storey: Storey, roof: Roof | null): Storey {
   return { ...storey, roof };
 }
+
+/** Thermal data of an opening: catalogue window and/or manual U-value (undefined clears). */
+export function setOpeningThermal(
+  storey: Storey,
+  id: OpeningId,
+  thermal: { readonly windowId?: string | undefined; readonly U_W_m2K?: number | undefined },
+): Storey {
+  return produce(storey, (s) => {
+    const o = s.openings[id];
+    if (!o) return;
+    if ('windowId' in thermal) {
+      if (thermal.windowId === undefined) delete o.windowId;
+      else o.windowId = thermal.windowId;
+    }
+    if ('U_W_m2K' in thermal) {
+      if (thermal.U_W_m2K === undefined || thermal.U_W_m2K <= 0) delete o.U_W_m2K;
+      else o.U_W_m2K = thermal.U_W_m2K;
+    }
+  });
+}

@@ -26,7 +26,11 @@ export type Migrations = Readonly<Record<number, (raw: unknown) => unknown>>;
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null;
 
-/** Schema history. 1 → 2: storeys gained `openings` and `roof`. */
+/**
+ * Schema history. 1 → 2: storeys gained `openings` and `roof`. 2 → 3: project gained
+ * `constructions` and `defaultConstructions` (element references are optional, so old elements
+ * simply use the defaults).
+ */
 export const migrations: Migrations = {
   1: (raw) => {
     if (!isRecord(raw) || !Array.isArray(raw['storeys'])) return raw;
@@ -37,6 +41,8 @@ export const migrations: Migrations = {
       storeys: storeys.map((s) => (isRecord(s) ? { openings: {}, roof: null, ...s } : s)),
     };
   },
+  2: (raw) =>
+    isRecord(raw) ? { constructions: {}, defaultConstructions: {}, ...raw, schemaVersion: 3 } : raw,
 };
 
 export interface ParseOptions {

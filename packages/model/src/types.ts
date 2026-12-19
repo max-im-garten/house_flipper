@@ -1,3 +1,4 @@
+import type { Construction, ConstructionId, ElementKind } from './constructionTypes';
 import type { Id } from './ids';
 import type { Vec2 } from './vec2';
 
@@ -12,7 +13,7 @@ export interface Corner extends Vec2 {
   readonly id: CornerId;
 }
 
-/** TODO(stage-3): party walls, walls against unheated space or ground. */
+/** TODO(stage-4): party walls, walls against unheated space or ground. */
 export type WallKind = 'exterior' | 'interior';
 
 /** A straight wall along its centre line between two corners. */
@@ -22,6 +23,8 @@ export interface Wall {
   readonly endId: CornerId;
   readonly thickness_m: number;
   readonly kind: WallKind;
+  /** Own construction; without it the project default for the wall kind applies. */
+  readonly constructionId?: ConstructionId;
 }
 
 export type RoomUse =
@@ -60,6 +63,10 @@ export interface Opening {
   readonly height_m: number;
   /** Bottom edge above the storey's finished floor (0 for doors). */
   readonly sill_m: number;
+  /** Window product from the catalogue (windows only). */
+  readonly windowId?: string;
+  /** Manually entered U-value of the window or door; wins over the catalogue product. */
+  readonly U_W_m2K?: number;
 }
 
 export type RoofType = 'flat' | 'shed' | 'gable' | 'hip';
@@ -78,6 +85,8 @@ export interface Roof {
   readonly eavesHeight_m: number;
   /** Horizontal overhang beyond the outer wall face. */
   readonly overhang_m: number;
+  /** Own construction; without it the project default roof construction applies. */
+  readonly constructionId?: ConstructionId;
 }
 
 export interface Storey {
@@ -93,15 +102,22 @@ export interface Storey {
   readonly openings: Readonly<Record<OpeningId, Opening>>;
   /** Roof on top of this storey, or null if the next storey (or a flat ceiling) is on top. */
   readonly roof: Roof | null;
+  /** Own construction of this storey's floor slab (ground floor or intermediate floor). */
+  readonly floorConstructionId?: ConstructionId;
+  /** Own construction of the ceiling; only used for the top storey without a roof. */
+  readonly ceilingConstructionId?: ConstructionId;
 }
 
-export const PROJECT_SCHEMA_VERSION = 2;
+export const PROJECT_SCHEMA_VERSION = 3;
 
 export interface Project {
   readonly schemaVersion: typeof PROJECT_SCHEMA_VERSION;
   readonly name: string;
   /** Ordered bottom to top. */
   readonly storeys: readonly Storey[];
+  readonly constructions: Readonly<Record<ConstructionId, Construction>>;
+  /** Construction used by elements without their own. */
+  readonly defaultConstructions: Readonly<Partial<Record<ElementKind, ConstructionId>>>;
 }
 
 export const DEFAULT_WALL_THICKNESS_M: Readonly<Record<WallKind, number>> = {

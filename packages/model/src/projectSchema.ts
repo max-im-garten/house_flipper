@@ -25,6 +25,7 @@ const wall = z.object({
   endId: z.string().min(1),
   thickness_m: positive,
   kind: z.enum(['exterior', 'interior']),
+  constructionId: z.string().min(1).optional(),
 });
 
 const room = z.object({
@@ -42,6 +43,8 @@ const opening = z.object({
   width_m: positive,
   height_m: positive,
   sill_m: finite.nonnegative(),
+  windowId: z.string().min(1).optional(),
+  U_W_m2K: positive.optional(),
 });
 
 const roof = z.object({
@@ -50,6 +53,7 @@ const roof = z.object({
   ridgeAngle_deg: finite,
   eavesHeight_m: finite.nonnegative(),
   overhang_m: finite.nonnegative(),
+  constructionId: z.string().min(1).optional(),
 });
 
 const storey = z.object({
@@ -62,18 +66,67 @@ const storey = z.object({
   rooms: z.record(z.string(), room),
   openings: z.record(z.string(), opening),
   roof: roof.nullable(),
+  floorConstructionId: z.string().min(1).optional(),
+  ceilingConstructionId: z.string().min(1).optional(),
+});
+
+const elementKind = z.enum([
+  'exteriorWall',
+  'interiorWall',
+  'roof',
+  'groundFloor',
+  'intermediateFloor',
+  'topCeiling',
+]);
+
+const layer = z.object({
+  materialId: z.string().min(1),
+  thickness_m: positive,
+  inhomogeneous: z
+    .object({ materialId: z.string().min(1), fraction: finite.gt(0).lt(1) })
+    .optional(),
+  ventilation: z.enum(['unventilated', 'slightlyVentilated', 'wellVentilated']).optional(),
+});
+
+const construction = z.object({
+  id: z.string().min(1),
+  name: z.string(),
+  kind: elementKind,
+  layers: z.array(layer),
 });
 
 export const projectSchema = z.object({
   schemaVersion: z.literal(PROJECT_SCHEMA_VERSION),
   name: z.string(),
   storeys: z.array(storey).min(1),
+  constructions: z.record(z.string(), construction),
+  defaultConstructions: z.partialRecord(elementKind, z.string().min(1)),
 });
 
 export type RawProject = z.infer<typeof projectSchema>;
 
 /** Returns a description of the first cross-record inconsistency, or undefined if consistent. */
 export function findIntegrityProblem(project: RawProject): string | undefined {
+  return findStoreyProblem(project) ?? findConstructionProblem(project);
+}
+
+function findConstructionProblem(project: RawProject): string | undefined {
+  const known = (id: string | undefined) => id === undefined || id in project.constructions;
+  for (const [key, c] of Object.entries(project.constructions)) {
+    if (key !== c.id) return `constructions key ${key} != id ${c.id}`;
+  }
+  for (const [kind, id] of Object.entries(project.defaultConstructions)) {
+    if (!known(id)) return `default ${kind} references a missing construction`;
+  }
+  for (const s of project.storeys) {
+    const refs = [s.floorConstructionId, s.ceilingConstructionId, s.roof?.constructionId];
+    refs.push(...Object.values(s.walls).map((w) => w.constructionId));
+    if (!refs.every(known)) return `storey ${s.id} references a missing construction`;
+  }
+  return undefined;
+}
+
+function findStoreyProblem(project: RawProject): string | undefined {
   for (const s of project.storeys) {
     const tables = { corners: s.corners, walls: s.walls, rooms: s.rooms, openings: s.openings };
     for (const [table, records] of Object.entries(tables)) {
