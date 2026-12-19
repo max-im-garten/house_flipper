@@ -18,6 +18,7 @@ import {
 } from '@hf/physics';
 import { defaultN50_per_h } from './airtightness';
 import { buildingZone } from './buildingZone';
+import { elementLosses, type ElementLoss } from './elementLosses';
 import { climateInput } from './climateInput';
 import type { MissingU } from './missing';
 import { roomLoadInputs, type RoomInfo } from './roomLoads';
@@ -47,6 +48,8 @@ export interface EnergyAnalysis {
   readonly efficiencyClass: EfficiencyClass;
   /** Undefined without a design outdoor temperature (no postcode and no override). */
   readonly heatLoad: HeatLoadResult | undefined;
+  /** Transmission loss per model element; ΣH_W_K = reference.heat.H_T_W_K. */
+  readonly elementLosses: readonly ElementLoss[];
   /** Envelope surfaces left out because no construction / U-value is known. */
   readonly missing: readonly MissingU[];
 }
@@ -102,7 +105,7 @@ function heatLoad(project: Project, cat: Catalogue, site: SiteClimate): HeatLoad
  */
 export function analyseBuilding(project: Project, cat: Catalogue): EnergyAnalysis {
   const site = climateForPostcode(project.energy.postcode);
-  const { zone, missing } = buildingZone(project, cat);
+  const { zone, sources, missing } = buildingZone(project, cat);
   const reference = balance(project, zone, REFERENCE_CLIMATE);
   return {
     site,
@@ -114,6 +117,7 @@ export function analyseBuilding(project: Project, cat: Catalogue): EnergyAnalysi
       reference.system.finalEnergyTotal_kWh / Math.max(zone.netFloorArea_m2, 1),
     ),
     heatLoad: heatLoad(project, cat, site),
+    elementLosses: elementLosses(zone, sources),
     missing,
   };
 }
