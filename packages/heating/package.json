@@ -1,0 +1,19 @@
+{
+  "name": "@hf/heating",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Heating system: final and primary energy, CO2, costs, GEG efficiency class (pure TS)",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@hf/model": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}
