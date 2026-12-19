@@ -25,12 +25,16 @@ export interface Catalogue {
   searchMaterials(query: MaterialQuery): Material[];
 }
 
+/** Lower case with umlauts spelled out (ä → ae, ...), as the seed data spells them. */
 const normalize = (s: string): string =>
   s
     .toLowerCase()
+    .replace(/ä/g, 'ae')
+    .replace(/ö/g, 'oe')
+    .replace(/ü/g, 'ue')
+    .replace(/ß/g, 'ss')
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/ß/g, 'ss');
+    .replace(/[\u0300-\u036f]/g, '');
 
 function matches(m: Material, q: MaterialQuery): boolean {
   if (q.category !== undefined && m.category !== q.category) return false;

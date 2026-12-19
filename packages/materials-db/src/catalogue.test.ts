@@ -21,6 +21,8 @@ describe('catalogue queries', () => {
     const hits = cat.searchMaterials({ text: 'ytong pv 2-0,35' });
     expect(hits.map((m) => m.id)).toContain('xella-ytong-pv2-035-thermoplus');
     expect(cat.searchMaterials({ text: 'KLEMMROCK' })).toHaveLength(1);
+    const multipor = cat.searchMaterials({ text: 'Mineraldämmplatte 042' });
+    expect(multipor.map((m) => m.id)).toEqual(['xella-multipor-042']);
   });
 
   it('filters by category, kind and λ range', () => {
