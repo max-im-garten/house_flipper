@@ -1,7 +1,8 @@
 {
   "app": {
     "title": "House Flipper",
-    "disclaimer": "Results are estimates and do not replace a certified energy consultation."
+    "disclaimer": "Results are estimates and do not replace a certified energy consultation.",
+    "resizePanel": "Resize panel (drag, double-click to reset)"
   },
   "defaults": {
     "projectName": "My house",

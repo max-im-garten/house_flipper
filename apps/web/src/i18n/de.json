@@ -1,7 +1,8 @@
 {
   "app": {
     "title": "House Flipper",
-    "disclaimer": "Ergebnisse sind Orientierungswerte und ersetzen keine Energieberatung."
+    "disclaimer": "Ergebnisse sind Orientierungswerte und ersetzen keine Energieberatung.",
+    "resizePanel": "Panelbreite ändern (ziehen, Doppelklick setzt zurück)"
   },
   "defaults": {
     "projectName": "Mein Haus",
