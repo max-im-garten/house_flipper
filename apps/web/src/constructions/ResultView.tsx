@@ -25,16 +25,16 @@ export function ResultView({ result }: { readonly result: ConstructionResult }) 
   if (!u) return null;
   return (
     <div className="mb-3 rounded bg-slate-50 p-2" data-testid="construction-result">
-      <ReadOnly label={t('result.U')} value={`${fmt(u.U_W_m2K, 3)} W/m²K`} testId="u-value" />
+      <ReadOnly label={t('result.U')} value={`${fmt(u.U_W_m2K, 3)}\u00A0W/m²K`} testId="u-value" />
       {result.UWithBridges_W_m2K !== undefined && (
         <ReadOnly
           label={t('result.UBridges')}
-          value={`${fmt(result.UWithBridges_W_m2K, 3)} W/m²K`}
+          value={`${fmt(result.UWithBridges_W_m2K, 3)}\u00A0W/m²K`}
         />
       )}
-      <ReadOnly label={t('result.R')} value={`${fmt(u.R_T_m2K_W, 2)} m²K/W`} />
+      <ReadOnly label={t('result.R')} value={`${fmt(u.R_T_m2K_W, 2)}\u00A0m²K/W`} />
       {u.relativeError > 0 && (
-        <ReadOnly label={t('result.error')} value={`${fmt(u.relativeError * 100, 1)} %`} />
+        <ReadOnly label={t('result.error')} value={`${fmt(u.relativeError * 100, 1)}\u00A0%`} />
       )}
       <p className="mt-2 text-xs text-slate-500">{t('result.glaser')}</p>
       {glaser ? (

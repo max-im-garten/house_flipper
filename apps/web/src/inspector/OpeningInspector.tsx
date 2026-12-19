@@ -1,3 +1,4 @@
+import { formatNumber, withUnit } from '../format/numbers';
 import { removeOpening, updateOpening, type Opening, type OpeningKind } from '@hf/model';
 import { useTranslation } from 'react-i18next';
 import { formatLength } from '../editor2d/lengthInput';
@@ -45,7 +46,7 @@ export function OpeningInspector({ opening }: { readonly opening: Opening }) {
       ))}
       <ReadOnly
         label={t('opening.area')}
-        value={`${(opening.width_m * opening.height_m).toLocaleString('de-DE', { maximumFractionDigits: 2 })} m²`}
+        value={withUnit(formatNumber(opening.width_m * opening.height_m, 0, 2), 'm²')}
       />
       <ReadOnly label={t('opening.position')} value={formatLength(opening.center_m)} />
       <OpeningThermal opening={opening} />

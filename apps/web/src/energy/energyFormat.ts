@@ -1,6 +1,6 @@
-/** Rounded German number formatting for energy results. */
-export const fmtInt = (n: number): string =>
-  Math.round(n).toLocaleString('de-DE', { maximumFractionDigits: 0 });
+import { formatNumber } from '../format/numbers';
 
-export const fmtDec = (n: number, digits: number): string =>
-  n.toLocaleString('de-DE', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+/** Rounded number formatting for energy results (locale of the UI language). */
+export const fmtInt = (n: number): string => formatNumber(Math.round(n), 0);
+
+export const fmtDec = (n: number, digits: number): string => formatNumber(n, digits);

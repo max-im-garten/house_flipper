@@ -49,7 +49,7 @@ export function OpeningThermal({ opening }: { readonly opening: Opening }) {
       </Field>
       <ReadOnly
         label={t('thermal.effectiveU')}
-        value={u === undefined ? '–' : `${fmt(u, 2)} W/m²K`}
+        value={u === undefined ? '–' : `${fmt(u, 2)}\u00A0W/m²K`}
         testId="opening-effective-u"
       />
     </div>

@@ -40,7 +40,7 @@ function MeasureItem({ m }: { readonly m: Measure }) {
     m.action.type === 'construction' ? project.constructions[m.action.constructionId] : undefined;
   const what =
     m.action.type === 'window'
-      ? `U = ${fmtDec(m.action.U_W_m2K ?? 0, 2)} W/(m²K)`
+      ? `U = ${fmtDec(m.action.U_W_m2K ?? 0, 2)}\u00A0W/(m²K)`
       : (construction?.name ?? '–');
   return (
     <li className="border-b border-slate-100 py-1" data-testid="measure">

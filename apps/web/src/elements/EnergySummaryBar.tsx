@@ -18,20 +18,25 @@ const FIGURES: readonly {
     key: 'finalEnergy_kWh',
     label: 'finalEnergy',
     testId: 'summary-final',
-    format: (n) => `${fmtInt(n)} kWh/a`,
+    format: (n) => `${fmtInt(n)}\u00A0kWh/a`,
   },
-  { key: 'costs_EUR', label: 'costs', testId: 'summary-costs', format: (n) => `${fmtInt(n)} €/a` },
+  {
+    key: 'costs_EUR',
+    label: 'costs',
+    testId: 'summary-costs',
+    format: (n) => `${fmtInt(n)}\u00A0€/a`,
+  },
   {
     key: 'H_T_prime_W_m2K',
     label: 'ht',
     testId: 'summary-ht',
-    format: (n) => `${fmtDec(n, 2)} W/(m²K)`,
+    format: (n) => `${fmtDec(n, 2)}\u00A0W/(m²K)`,
   },
   {
     key: 'heatLoad_W',
     label: 'heatLoad',
     testId: 'summary-load',
-    format: (n) => `${fmtDec(n / 1000, 1)} kW`,
+    format: (n) => `${fmtDec(n / 1000, 1)}\u00A0kW`,
   },
 ];
 

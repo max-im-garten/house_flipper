@@ -67,7 +67,7 @@ export function TemperatureChart(props: {
         <TemperatureGradient id={gradientId} />
       </defs>
       <SectionLayers layers={props.layers} xs={xs} catalogue={props.catalogue} />
-      <YAxis values={ticks(AXIS.min, AXIS.max, AXIS.step)} y={yOf} format={(v) => `${v} °C`} />
+      <YAxis values={ticks(AXIS.min, AXIS.max, AXIS.step)} y={yOf} format={(v) => `${v}\u00A0°C`} />
       <polyline
         points={polyline(xs, dews)}
         fill="none"

@@ -1,3 +1,4 @@
+import { formatNumber } from '../format/numbers';
 /** Result of parsing an optional numeric field: a value, empty (use the default) or invalid. */
 export type ParsedNumber = { readonly value: number | undefined } | 'invalid';
 
@@ -12,6 +13,4 @@ export function parseOptionalNumber(text: string, min: number, max: number): Par
 
 /** Formats a number for an input field (German decimal comma, no grouping). */
 export const toInput = (n: number | undefined, digits = 2): string =>
-  n === undefined
-    ? ''
-    : n.toLocaleString('de-DE', { maximumFractionDigits: digits, useGrouping: false });
+  n === undefined ? '' : formatNumber(n, 0, digits, false);

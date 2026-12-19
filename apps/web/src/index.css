@@ -1,8 +1,42 @@
 @import 'tailwindcss';
 
+/*
+ * Design tokens (ADR 2026-12-19 "UX pass"): roles, not hues. Components use `bg-primary`,
+ * `text-muted`, ... so a colour changes in one place.
+ */
+@theme {
+  --color-primary: #0284c7; /* sky-600: actions, active tab, links */
+  --color-primary-strong: #0369a1; /* sky-700: hover, link text */
+  --color-measure: #047857; /* emerald-700: everything "mit Maßnahmen" */
+  --color-highlight: #f59e0b; /* amber-500: selection */
+  --color-chrome: #1e293b; /* slate-800: active tool/storey */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc; /* slate-50 */
+  --color-border: #cbd5e1; /* slate-300 */
+  --color-muted: #475569; /* slate-600: secondary text, ≥ 4.5:1 on white */
+}
+
 html,
 body,
 #root {
   height: 100%;
   margin: 0;
+}
+
+/* One visible keyboard focus for every control (guideline: focus-visible, never outline: none). */
+@layer base {
+  :where(
+    button,
+    a,
+    input,
+    select,
+    textarea,
+    summary,
+    [role='tab'],
+    [role='separator'],
+    [tabindex]
+  ):focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
 }

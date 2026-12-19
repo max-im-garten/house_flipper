@@ -20,7 +20,7 @@ describe('parseLength_m', () => {
 
 describe('formatting', () => {
   it('uses German notation', () => {
-    expect(formatLength(5.244)).toBe('5,24 m');
-    expect(formatArea(73.5632)).toBe('73,56 m²');
+    expect(formatLength(5.244)).toBe('5,24\u00A0m');
+    expect(formatArea(73.5632)).toBe('73,56\u00A0m²');
   });
 });

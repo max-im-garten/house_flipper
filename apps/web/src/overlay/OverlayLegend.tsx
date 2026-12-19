@@ -57,13 +57,13 @@ function RampBar({ scale }: { readonly scale: RampScale }) {
 function readout(metric: OverlayMetric, m: ElementMetrics, t: TFunction): string {
   switch (metric) {
     case 'U':
-      return `U = ${fmtDec(m.U_W_m2K, 2)} W/(m²K)`;
+      return `U = ${fmtDec(m.U_W_m2K, 2)}\u00A0W/(m²K)`;
     case 'q':
-      return m.q_W_m2 === undefined ? '–' : `q = ${fmtInt(m.q_W_m2)} W/m²`;
+      return m.q_W_m2 === undefined ? '–' : `q = ${fmtInt(m.q_W_m2)}\u00A0W/m²`;
     case 'surfaceTemp':
       return m.theta_si_C === undefined || m.fRsi === undefined
         ? '–'
-        : `θsi = ${fmtDec(m.theta_si_C, 1)} °C · fRsi = ${fmtDec(m.fRsi, 2)}`;
+        : `θsi = ${fmtDec(m.theta_si_C, 1)}\u00A0°C · fRsi = ${fmtDec(m.fRsi, 2)}`;
     case 'condensate':
       return m.glaserVerdict === undefined
         ? '–'

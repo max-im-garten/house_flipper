@@ -19,7 +19,7 @@ function Quantity(props: { readonly text: string; readonly main: string; readonl
   );
 }
 
-const kWh = (n: number) => `${fmtInt(n)} kWh/a`;
+const kWh = (n: number) => `${fmtInt(n)}\u00A0kWh/a`;
 
 /** Annual figures with the local climate: what the bills should roughly show. */
 function AnnualFigures({ a }: { readonly a: EnergyAnalysis }) {
@@ -30,7 +30,7 @@ function AnnualFigures({ a }: { readonly a: EnergyAnalysis }) {
     <>
       <ReadOnly
         label={t('energy.result.heatingDemand')}
-        value={`${kWh(heat.Q_h_kWh_a)} · ${perM2(heat.Q_h_kWh_a)} kWh/m²`}
+        value={`${kWh(heat.Q_h_kWh_a)} · ${perM2(heat.Q_h_kWh_a)}\u00A0kWh/m²`}
         testId="energy-qh"
       />
       <ReadOnly label={t('energy.result.hotWater')} value={kWh(hotWater_kWh)} />
@@ -49,10 +49,10 @@ function AnnualFigures({ a }: { readonly a: EnergyAnalysis }) {
         />
       )}
       <ReadOnly label={t('energy.result.primaryEnergy')} value={kWh(system.primaryEnergy_kWh)} />
-      <ReadOnly label={t('energy.result.co2')} value={`${fmtInt(system.co2_kg)} kg/a`} />
+      <ReadOnly label={t('energy.result.co2')} value={`${fmtInt(system.co2_kg)}\u00A0kg/a`} />
       <ReadOnly
         label={t('energy.result.costs')}
-        value={`${fmtInt(system.costs_EUR)} €/a`}
+        value={`${fmtInt(system.costs_EUR)}\u00A0€/a`}
         testId="energy-costs"
       />
     </>
@@ -66,28 +66,28 @@ function BuildingFigures({ a }: { readonly a: EnergyAnalysis }) {
     <>
       <ReadOnly
         label={<Quantity text={t('energy.result.volume')} main="V" sub="e" />}
-        value={`${fmtInt(a.heatedVolume_m3)} m³`}
+        value={`${fmtInt(a.heatedVolume_m3)}\u00A0m³`}
       />
       <ReadOnly
         label={<Quantity text={t('energy.result.floorArea')} main="A" sub="N" />}
-        value={`${fmtInt(a.netFloorArea_m2)} m²`}
+        value={`${fmtInt(a.netFloorArea_m2)}\u00A0m²`}
       />
       <ReadOnly
         label={<Quantity text={t('energy.result.envelope')} main="A" />}
-        value={`${fmtInt(heat.envelopeArea_m2)} m²`}
+        value={`${fmtInt(heat.envelopeArea_m2)}\u00A0m²`}
       />
       <ReadOnly
         label={<Quantity text={t('energy.result.compactness')} main="A/V" sub="e" />}
-        value={`${fmtDec(heat.A_V_ratio_1_m, 2)} 1/m`}
+        value={`${fmtDec(heat.A_V_ratio_1_m, 2)}\u00A01/m`}
       />
       <ReadOnly
         label={<Quantity text={t('energy.result.transmission')} main="H′" sub="T" />}
-        value={`${fmtDec(heat.H_T_prime_W_m2K, 2)} W/(m²K)`}
+        value={`${fmtDec(heat.H_T_prime_W_m2K, 2)}\u00A0W/(m²K)`}
         testId="energy-ht"
       />
       <ReadOnly
         label={<Quantity text={t('energy.result.ventilationLoss')} main="H" sub="V" />}
-        value={`${fmtInt(heat.H_V_W_K)} W/K`}
+        value={`${fmtInt(heat.H_V_W_K)}\u00A0W/K`}
       />
     </>
   );
@@ -121,7 +121,7 @@ export function EnergyResults(props: {
         <>
           <ReadOnly
             label={t('energy.rooms.total')}
-            value={`${fmtDec(a.heatLoad.total_W / 1000, 1)} kW`}
+            value={`${fmtDec(a.heatLoad.total_W / 1000, 1)}\u00A0kW`}
             testId="energy-heat-load"
           />
           <p className="mb-2 text-xs text-slate-500">

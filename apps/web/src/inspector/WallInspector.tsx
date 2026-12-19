@@ -1,3 +1,4 @@
+import { formatNumber } from '../format/numbers';
 import {
   resolveConstruction,
   removeWall,
@@ -73,9 +74,7 @@ function WallThickness({ wall }: { readonly wall: Wall }) {
       />
     );
   }
-  const thickness_cm = (wall.thickness_m * 100).toLocaleString('de-DE', {
-    maximumFractionDigits: 1,
-  });
+  const thickness_cm = formatNumber(wall.thickness_m * 100, 0, 1, false);
   return (
     <Field label={t('wall.thickness')}>
       <CommitInput

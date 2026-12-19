@@ -21,7 +21,7 @@ export function PanelResizeHandle({
       title={t('app.resizePanel')}
       tabIndex={0}
       data-testid="panel-resize-handle"
-      className="absolute inset-y-0 left-0 z-10 w-2 -translate-x-1/2 cursor-col-resize touch-none hover:bg-sky-400/70 focus:bg-sky-400/70 focus:outline-none active:bg-sky-500"
+      className="absolute inset-y-0 left-0 z-10 w-2 -translate-x-1/2 cursor-col-resize touch-none hover:bg-sky-400/70 focus-visible:bg-sky-400/70 active:bg-sky-500"
       {...handleProps}
     />
   );

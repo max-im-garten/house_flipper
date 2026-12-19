@@ -1,3 +1,4 @@
+import { formatNumber } from '../format/numbers';
 import { useState, type ReactNode } from 'react';
 
 export function Field({
@@ -9,7 +10,7 @@ export function Field({
 }) {
   return (
     <label className="mb-3 block">
-      <span className="mb-1 block text-xs text-slate-500">{label}</span>
+      <span className="mb-1 block text-xs text-muted">{label}</span>
       {children}
     </label>
   );
@@ -26,16 +27,15 @@ export function ReadOnly({
 }) {
   return (
     <div className="mb-2 flex justify-between">
-      <span className="text-slate-500">{label}</span>
-      <span className="font-medium" data-testid={testId}>
+      <span className="text-muted">{label}</span>
+      <span className="text-right font-medium tabular-nums" data-testid={testId}>
         {value}
       </span>
     </div>
   );
 }
 
-export const inputClass =
-  'w-full rounded border border-slate-300 px-2 py-1 focus:border-sky-500 focus:outline-none';
+export const inputClass = 'w-full rounded border border-border px-2 py-1 focus:border-primary';
 
 /**
  * A text/number input that edits locally and commits on blur or Enter (one undo step per edit).
@@ -57,6 +57,8 @@ export function CommitInput(props: {
       className={inputClass}
       value={text}
       inputMode={props.inputMode ?? 'text'}
+      autoComplete="off"
+      spellCheck={false}
       placeholder={props.placeholder}
       data-testid={props.testId}
       onChange={(e) => setText(e.target.value)}
@@ -69,7 +71,7 @@ export function CommitInput(props: {
   );
 }
 
-const toCm = (m: number) => (m * 100).toLocaleString('de-DE', { maximumFractionDigits: 2 });
+const toCm = (m: number) => formatNumber(m * 100, 0, 2, false);
 
 /** A length field edited in centimetres; commits metres. Empty or invalid input snaps back. */
 export function CmField(props: {

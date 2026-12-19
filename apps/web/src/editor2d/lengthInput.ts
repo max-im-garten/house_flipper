@@ -1,3 +1,4 @@
+import { formatNumber, withUnit } from '../format/numbers';
 /**
  * Parses a length typed while drawing. Accepts metres with "." or "," as decimal separator
  * ("5.24", "5,24") and an optional unit suffix ("524 cm", "5240mm", "5.24 m").
@@ -15,10 +16,10 @@ export function parseLength_m(text: string): number | undefined {
 
 /** Formats metres for display in German notation, e.g. 5.24 → "5,24 m". */
 export function formatLength(m: number, digits = 2): string {
-  return `${m.toLocaleString('de-DE', { minimumFractionDigits: digits, maximumFractionDigits: digits })} m`;
+  return withUnit(formatNumber(m, digits), 'm');
 }
 
 /** Formats an area in m², e.g. 73.56 → "73,56 m²". */
 export function formatArea(m2: number): string {
-  return `${m2.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} m²`;
+  return withUnit(formatNumber(m2, 2), 'm²');
 }
