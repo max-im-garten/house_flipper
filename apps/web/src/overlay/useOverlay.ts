@@ -2,7 +2,7 @@ import type { Catalogue } from '@hf/materials-db';
 import type { Project } from '@hf/model';
 import { useDeferredValue, useMemo } from 'react';
 import { selectCatalogue, useCatalogueStore } from '../constructions/catalogueStore';
-import { selectProject, useProjectStore } from '../state/projectStore';
+import { useDisplayedProject } from '../state/displayedProject';
 import { useUiStore } from '../state/uiStore';
 import type { OverlayMetric } from './metricScales';
 import { NO_OVERLAY, overlayData, type OverlayData } from './overlayData';
@@ -20,10 +20,10 @@ function cached(metric: OverlayMetric, project: Project, catalogue: Catalogue): 
   return data;
 }
 
-/** Overlay colours of the existing building for the chosen metric (deferred while editing). */
+/** Overlay colours of the displayed building (Bestand or with measures), deferred while editing. */
 export function useOverlay(): OverlayData {
   const metric = useUiStore((s) => s.overlayMetric);
-  const project = useDeferredValue(useProjectStore(selectProject));
+  const project = useDeferredValue(useDisplayedProject());
   const catalogue = useCatalogueStore(selectCatalogue);
   return useMemo(() => cached(metric, project, catalogue), [metric, project, catalogue]);
 }

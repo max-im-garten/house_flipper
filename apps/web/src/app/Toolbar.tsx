@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { selectCanRedo, selectCanUndo, useProjectStore } from '../state/projectStore';
 import { FileButtons } from './FileButtons';
+import { PlanViewToggle } from './PlanViewToggle';
 
 const btn = 'rounded px-3 py-1 text-sm hover:bg-slate-200 disabled:opacity-40';
 
@@ -28,6 +29,9 @@ export function Toolbar() {
       >
         ↷ {t('edit.redo')}
       </button>
+      <div className="ml-4">
+        <PlanViewToggle />
+      </div>
       <div className="ml-auto">
         <FileButtons />
       </div>

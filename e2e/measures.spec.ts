@@ -33,7 +33,18 @@ test('plans wall insulation as a measure and shows its effect against the Bestan
   await expect(page.getByTestId('measures-comparison')).toBeVisible();
   await expect(page.getByTestId('energy-class-after')).toBeVisible();
 
+  // Clicking the measure shows the building with it: thicker walls in the plan, highlighted
   await page.getByTestId('panel-tab-measures').click();
+  const wallBox = async () => (await page.getByTestId('wall').last().boundingBox())!; // exterior walls are drawn last;
+  const before = await wallBox();
+  await page.getByTestId('measure-show').click();
+  await expect(page.getByTestId('plan-view-measures')).toHaveAttribute('aria-pressed', 'true');
+  await expect
+    .poll(async () => (await wallBox()).width * (await wallBox()).height)
+    .not.toBe(before.width * before.height);
+  await page.getByTestId('plan-view-existing').click();
+  await expect.poll(async () => (await wallBox()).width).toBe(before.width);
+
   await page.getByTestId('measure-enabled').click();
   await expect(page.getByTestId('measures-comparison')).toHaveCount(0);
 });

@@ -12,6 +12,9 @@ interface Props {
   readonly fillOf?: ((wallId: string) => string) | undefined;
 }
 
+/** Selection outline while the heatmap fill is shown. */
+const OUTLINE = { stroke: '#f59e0b', strokeWidth: 3 } as const;
+
 /** Walls as filled outlines. Each polygon carries data-wall-id for hit testing. */
 export function WallLayer({ storey, viewport, selectedIds, interactive, fillOf }: Props) {
   const outlines = useWallOutlines(storey);
@@ -35,7 +38,8 @@ export function WallLayer({ storey, viewport, selectedIds, interactive, fillOf }
             points={points}
             data-wall-id={wall.id}
             data-testid="wall"
-            style={fillOf && !selectedIds.has(wall.id) ? { fill: fillOf(wall.id) } : undefined}
+            style={fillOf ? { fill: fillOf(wall.id) } : undefined}
+            {...(fillOf && selectedIds.has(wall.id) ? OUTLINE : {})}
             className={`${color} ${interactive ? 'cursor-pointer hover:fill-amber-400' : ''}`}
           />
         );

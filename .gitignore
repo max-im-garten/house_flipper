@@ -13,3 +13,6 @@ apps/desktop/src-tauri/gen/
 
 # Claude Code agent worktrees
 .claude/
+
+# Agent skill installs (tooling, not project code)
+.agents/

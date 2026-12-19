@@ -491,7 +491,8 @@
     "enabled": "Maßnahme berücksichtigen",
     "targets": "{{count}} Bauteile",
     "delete": "Maßnahme löschen",
-    "editConstruction": "Konstruktion bearbeiten"
+    "editConstruction": "Konstruktion bearbeiten",
+    "show": "Im Modell zeigen (Ansicht „Mit Maßnahmen“)"
   },
   "constructions": {
     "title": "Konstruktionen im Projekt",
@@ -521,5 +522,9 @@
     "mould": "Schimmelrisiko (fRsi < 0,70)",
     "notApplicable": "nicht zutreffend (z. B. Innenwand)",
     "planOnly": "Räume eingefärbt im Grundriss (W/m² Wohnfläche)."
+  },
+  "planView": {
+    "existing": "Bestand",
+    "measures": "Mit Maßnahmen"
   }
 }

@@ -2,7 +2,8 @@ import type { Vec2 } from '@hf/model';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useShallow } from 'zustand/react/shallow';
-import { selectActiveStorey, selectStoreyBelow, useProjectStore } from '../state/projectStore';
+import { useDisplayedStorey } from '../state/displayedProject';
+import { selectStoreyBelow, useProjectStore } from '../state/projectStore';
 import { CornerLayer } from './layers/CornerLayer';
 import { DrawingLayer } from './layers/DrawingLayer';
 import { GridLayer } from './layers/GridLayer';
@@ -29,8 +30,8 @@ export function Editor2D() {
   const svgRef = useRef<SVGSVGElement>(null);
   const cursorRef = useRef<Vec2 | null>(null);
   const { width, height } = useElementSize(containerRef);
-  const storey = useProjectStore(selectActiveStorey);
-  const underlay = useProjectStore(selectStoreyBelow);
+  const storey = useDisplayedStorey(useProjectStore((s) => s.activeStoreyId));
+  const underlay = useDisplayedStorey(useProjectStore((s) => selectStoreyBelow(s)?.id));
   const { tool, wallKind, selection, drawing } = useProjectStore(
     useShallow((s) => ({
       tool: s.tool,

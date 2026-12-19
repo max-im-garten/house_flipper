@@ -1,9 +1,36 @@
-import { removeMeasure, updateMeasure, type Measure } from '@hf/model';
+import { removeMeasure, updateMeasure, type Construction, type Measure } from '@hf/model';
 import { useTranslation } from 'react-i18next';
 import { ConstructionEditor } from '../constructions/ConstructionPanel';
 import { showConstruction } from '../constructions/showConstruction';
 import { fmtDec } from '../energy/energyFormat';
 import { selectProject, useProjectStore } from '../state/projectStore';
+import { useUiStore } from '../state/uiStore';
+
+/** Shows the building with measures and highlights the measure's elements. */
+function show(m: Measure): void {
+  useProjectStore.getState().setElementSelection(m.targets);
+  useUiStore.getState().setPlanView('measures');
+}
+
+/** The measure's new construction, editable in place or in the "Konstruktionen" tab. */
+function MeasureConstruction({ construction }: { readonly construction: Construction }) {
+  const { t } = useTranslation();
+  return (
+    <details className="mt-1 ml-6" open={construction.layers.length === 0}>
+      <summary className="cursor-pointer text-xs text-sky-700">
+        {t('measures.editConstruction')}
+      </summary>
+      <button
+        type="button"
+        className="mb-1 text-xs text-sky-700 hover:underline"
+        onClick={() => showConstruction(construction.id)}
+      >
+        {t('constructions.openInTab')}
+      </button>
+      <ConstructionEditor construction={construction} isDefault={false} />
+    </details>
+  );
+}
 
 function MeasureItem({ m }: { readonly m: Measure }) {
   const { t } = useTranslation();
@@ -27,7 +54,15 @@ function MeasureItem({ m }: { readonly m: Measure }) {
           onChange={() => apply((p) => updateMeasure(p, m.id, { enabled: !m.enabled }))}
         />
         <div className="min-w-0 flex-1">
-          <span className="block font-medium">{m.name}</span>
+          <button
+            type="button"
+            className="block text-left font-medium hover:text-sky-700"
+            title={t('measures.show')}
+            data-testid="measure-show"
+            onClick={() => show(m)}
+          >
+            {m.name}
+          </button>
           <span className="block text-xs text-slate-500">
             {t('measures.targets', { count: m.targets.length })} → {what}
           </span>
@@ -41,21 +76,7 @@ function MeasureItem({ m }: { readonly m: Measure }) {
           ×
         </button>
       </div>
-      {construction && (
-        <details className="mt-1 ml-6" open={construction.layers.length === 0}>
-          <summary className="cursor-pointer text-xs text-sky-700">
-            {t('measures.editConstruction')}
-          </summary>
-          <button
-            type="button"
-            className="mb-1 text-xs text-sky-700 hover:underline"
-            onClick={() => showConstruction(construction.id)}
-          >
-            {t('constructions.openInTab')}
-          </button>
-          <ConstructionEditor construction={construction} isDefault={false} />
-        </details>
-      )}
+      {construction && <MeasureConstruction construction={construction} />}
     </li>
   );
 }

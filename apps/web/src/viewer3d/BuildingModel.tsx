@@ -8,6 +8,7 @@ import { storeyModel, type StoreyModel } from './buildingMeshes';
 import type { Storey, WallId } from '@hf/model';
 import { colourMaterial, MATERIALS } from './materials';
 import { useHighlight } from '../state/useHighlight';
+import { useDisplayedProject } from '../state/displayedProject';
 import { useUiStore } from '../state/uiStore';
 import { NEUTRAL } from '../overlay/metricScales';
 import { useOverlay } from '../overlay/useOverlay';
@@ -45,13 +46,13 @@ function Part(props: {
   );
 }
 
-/** Material of an element: selection first, then the overlay colour, else its own material. */
+/** Material of an element: the overlay colour if the heatmap is on, else selection or its own. */
 function usePaint(storeyId: string) {
   const overlay = useOverlay();
   const active = overlay.metric !== 'none';
   const paint = (element: string, base: Material, selected: boolean): Material => {
-    if (selected) return MATERIALS.selected;
-    if (!active) return base;
+    // With the heatmap on, its colours win: the selection stays visible as an outline in 2D.
+    if (!active) return selected ? MATERIALS.selected : base;
     return colourMaterial(overlay.elementColours.get(`${storeyId}:${element}`) ?? NEUTRAL);
   };
   const hoverKey = (element: string) => (active ? `${storeyId}:${element}` : undefined);
@@ -157,13 +158,13 @@ function wallMaterial(model: StoreyModel, wallId: WallId): Material {
 
 /** All visible storeys. Plan coordinates are z up; the group rotates them into three's y-up world. */
 export function BuildingModel() {
-  const { storeys, activeStoreyId, scope } = useProjectStore(
+  const { activeStoreyId, scope } = useProjectStore(
     useShallow((s) => ({
-      storeys: s.history.present.storeys,
       activeStoreyId: s.activeStoreyId,
       scope: s.view3dScope,
     })),
   );
+  const storeys = useDisplayedProject().storeys;
   const activeIndex = storeys.findIndex((s) => s.id === activeStoreyId);
   const visible = scope === 'all' ? storeys : storeys.slice(0, activeIndex + 1);
   return (

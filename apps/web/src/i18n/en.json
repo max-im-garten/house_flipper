@@ -491,7 +491,8 @@
     "enabled": "Include this measure",
     "targets": "{{count}} elements",
     "delete": "Delete measure",
-    "editConstruction": "Edit construction"
+    "editConstruction": "Edit construction",
+    "show": "Show in the model (\"With measures\" view)"
   },
   "constructions": {
     "title": "Constructions in the project",
@@ -521,5 +522,9 @@
     "mould": "Mould risk (fRsi < 0.70)",
     "notApplicable": "not applicable (e.g. interior wall)",
     "planOnly": "Rooms are coloured in the plan (W/m² floor area)."
+  },
+  "planView": {
+    "existing": "Existing",
+    "measures": "With measures"
   }
 }
