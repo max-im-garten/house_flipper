@@ -45,7 +45,7 @@ used: only an excerpt for climate zones 1-4 is freely available (https://www.bos
 2. **Official DIN/TS 12831-1:2020-04 values per postcode** (8199 reference areas, Tab. NA.1/electronic annex) are
    licensed. The design temperatures are third-party derived values for 42 large towns, not the norm table, and the
    postcode lookup is coarse (two digits). Hills, coasts and the Alps can deviate by several K (south of Munich, Black Forest).
-   The `DESIGN_TEMPERATURE_SOURCE` string must be shown with the value. The 20 degree-plus height correction of
+   The `DESIGN_TEMPERATURE_SOURCE` string must be shown with the value. The height correction of
    DIN/TS 12831-1 (0.01 K/m beyond 200 m from the reference height) is not applied.
 3. **Postcode to TRY region** is the region of the matched town, not an official mapping.
 4. **Edition check:** the Potsdam table is verified against DIN V 18599-10:2011 (horizontal row, temperatures) and reproduced via
