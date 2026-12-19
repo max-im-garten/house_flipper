@@ -1,0 +1,16 @@
+{
+  "name": "@hf/climate",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Sourced climate data (monthly temperature, irradiation, design outdoor temperature) for the energy balance and heat load (pure TS)",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}
