@@ -28,7 +28,7 @@ Each stage ends with a runnable app on `main`. **AT** = automated tests (CI), **
 
 ### Stage 3: Materials DB + layer constructions + U-values
 
-- SQLite schema, seed of generic materials plus about 100 curated products, product search with filters, the layer stack editor, U-value per ISO 6946 (including inhomogeneous layers), Glaser condensation analysis, thermal bridge surcharge, user-defined products.
+- Material catalogue (in-memory from seed CSVs, see ADR 2026-12-19), seed of generic materials plus curated products, product search with filters, the layer stack editor, U-value per ISO 6946 (including inhomogeneous layers), Glaser condensation analysis, thermal bridge surcharge, user-defined products.
 - **AT:** U-values for reference walls and roofs from DIN/textbook examples (±1 %); Glaser example from DIN 4108-3; a seed-integrity test (every material has λ, ρ, c, μ and a source).
 - **HF:** enter your real wall, roof and floor constructions. Can you find the products? Compare 2–3 U-values with ubakus.de or the manufacturer's data sheet and report the differences.
 

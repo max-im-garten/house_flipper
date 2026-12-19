@@ -1,7 +1,23 @@
 # Status
 
-**Current stage:** 2, 3D view + openings (in HF review; stage 1 done, tagged `v0.1.0`)
-**Last updated:** 2026-12-18
+**Current stage:** 3, materials + constructions + U-values. Implemented on `stage/3-materials` and waiting for the HF gate (`docs/feedback/stage-3.md`). Stage 2 is in HF review too. Stage 1 is done and tagged `v0.1.0`.
+**Last updated:** 2026-12-19
+
+## Done (stage 3, branch `stage/3-materials`, branched from `stage/2-3d`)
+
+- `packages/materials-db`: catalogue parsed from the seed CSVs (132 generic materials, 46 products, 23 windows, 42 sources). Query API: text (umlaut-tolerant), category, origin, λ range. Missing c and a few clear μ values are filled from DIN EN ISO 10456 group values and marked. μ pairs are stored as {min, max}; Glaser uses max. A seed-integrity test lists every remaining gap.
+- Model schema v3: constructions (layers inside → outside, inhomogeneous part, air-layer ventilation), defaults per element kind, overrides for walls, floor slabs, top ceiling and roof. Window product and manual U on openings. Migration 2 → 3.
+- `packages/physics`: U-value per DIN EN ISO 6946:2018 (surface resistances by direction, air layers Table 8, unventilated/slightly/well ventilated, upper/lower limit), flat-rate ΔU_WB, Glaser per DIN 4108-3:2018 Annex A (p_sat per ISO 13788, condensation planes, evaporation, 1.0/0.5 kg/m² limits).
+- Web: construction panel in the wall, roof and storey inspectors. Default vs own construction, layer editor (add/remove/reorder, thickness, inhomogeneous share, ventilation), material picker with filters, live U-value, U incl. ΔU_WB, Glaser verdict, cross-section with temperature line, wall-thickness hint. Window product and manual U-value in the opening inspector. Own products in IndexedDB with JSON export/import. The demo house has constructions for all element kinds and window products.
+- Tests: 218 unit tests, 13 Playwright E2E (3 new: wall construction flow, λ filter + own product, demo U-values).
+
+## Open / next
+
+- [ ] Stage 3 HF gate: `docs/feedback/stage-3.md` (includes a U-value comparison with ubakus.de).
+- [ ] Stage 2 HF gate: `docs/feedback/stage-2.md`. Then merge stage 2 → main, tag `v0.2.0`, then stage 3 after its gate (`v0.3.0`).
+- [ ] **Verify against the standards.** This session had no web access to the standards. Check these values against the real documents: Glaser climate and limits (DIN 4108-3:2018 Annex A / §5.2), ISO 6946 Table 8 air-layer values, ΔU_WB options, and the generic ISO 10456 c/μ fill-ins (`packages/materials-db/src/genericDefaults.ts`). The unit-test references are written-out hand calculations, not worked examples from the standards.
+- Not done yet: wood moisture check in Glaser (§5.2.1), ISO 6946 Annex F corrections (fasteners, air gaps), tapered layers, ISO 13370 ground floors, thermal bridge option per project (fixed at 0.10 for now), door products, U-value colouring in 3D, default constructions by building age (Bundesanzeiger Tabelle 2).
+- Seed gaps: ρ for most insulation and many products, c for XPS/PUR/stone wool and several products, μ for some products (list in `seedIntegrity.test.ts`). Needed by stage 5 (transient simulation).
 
 ## Done (stage 2, branch `stage/2-3d`)
 
@@ -15,9 +31,12 @@
 
 - [ ] Stage 2 HF gate: see `docs/feedback/stage-2.md`. After it passes, merge to `main` and tag `v0.2.0`.
 - [ ] Still open from stage 1 HF: compare room areas with the real floor plan; file save/open round trip.
-- Stage 3: materials DB + layer constructions + U-values. Seed data is ready on branch `agent/materials-seed` (132 materials, 46 products, 23 windows, 42 sources). Gaps: c missing for many masonry/plaster rows, no VIP/laminate/PE foil data, some ISO 10456 values only from search excerpts (marked), μ sometimes a range string ("5/10"). Idea: default U-values by building age from Bundesanzeiger Tabelle 2.
 
 ## Known issues
+
+- Stage 3: the layer editor sits in the narrow right panel (widened to 24 rem). A dialog may suit long constructions better (asking in HF).
+- Stage 3: several Glaser condensation planes are each evaporated independently, which is an approximation. Insulation counts as non-capillary for the 0.5 kg/m² limit, which is on the safe side for wood fibre and cellulose.
+- Stage 3: wall `thickness_m` and the construction's layer total are independent. The inspector shows a hint and a button to apply the layer total.
 
 - Door swing direction depends on the direction the wall was drawn in; there's no flip option yet.
 - Roofs cover the bounding rectangle of the largest footprint; L-shaped plans get one big roof.
