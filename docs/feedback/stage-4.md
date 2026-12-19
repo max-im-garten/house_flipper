@@ -30,3 +30,19 @@ Files from stage 3 open as before. They are migrated to schema v4 and get the de
 ## Results
 
 _Pending._
+
+## HF 4b: reference line, room tool, Bauteile tab (2026-12-19)
+
+Restart `pnpm dev` first, then open http://localhost:5173 and load the demo house.
+
+1. Exterior walls now grow outward: the drawn line is the inner face. The ground floor is 10 × 8 m inside. _Expected:_ the room areas look right as inner areas; a drawn 10 × 8 room shows 80,00 m² (intended change).
+2. Select an exterior wall and add a layer to its construction. _Expected:_ the wall thickness updates by itself (no button), and the rooms don't shrink.
+3. Select an interior wall. _Expected:_ it shows "Seite A: room · Seite B: room"; "Seiten tauschen" swaps them.
+4. Press **R** (Raum), type `4,5 x 3,2` in the left panel, and click into empty space. _Expected:_ a preview follows the mouse; after the click there is a room with 14,40 m², already selected so you can name it; Ctrl+Z removes it in one step.
+5. Open the **Bauteile** tab and click "Vergleich merken". Tick "Außenwände" on the ground floor, choose "+ Neue Konstruktion als Kopie", and add 14 cm EPS. _Expected:_ the walls are orange in 2D and 3D, and the summary shows green deltas (≈ −12 % final energy, class E → D).
+6. In 2D with **V**, Shift-click two walls (also works in 3D). _Expected:_ both are selected in the list; Esc clears the selection.
+7. Tick "Fenster" and enter U = 0,8. _Expected:_ all window rows show 0,80, and the summary improves.
+
+Report: anything that looks wrong or is confusing, especially the list labels (direction · length) and the copy workflow.
+
+Results: _pending_

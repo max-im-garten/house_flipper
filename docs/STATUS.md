@@ -3,6 +3,31 @@
 **Current stage:** 4, energy balance + heating system (stages 2 and 3 done, tagged `v0.2.0` and `v0.3.0`). Branch `stage/4-energy`, waiting for the HF gate (`docs/feedback/stage-4.md`).
 **Last updated:** 2026-12-19
 
+## Session 2026-12-19 (late): stage 4 follow-up
+
+Done and pushed on `stage/4-energy`:
+
+- tools in the left panel
+- reference line (schema v5; walls grow outward, thickness follows the construction)
+- room tool (R)
+- per-element losses and metrics
+- "Bauteile" tab: multi-selection, bulk construction/window, pinned comparison
+
+HF request: `docs/feedback/stage-4.md`, section "HF 4b".
+
+Next: **F heatmap overlay**. Already in place:
+
+- pure `apps/web/src/overlay/metricScales.ts` and `overlayData.ts` (tested)
+- `uiStore.overlayMetric` / `hoveredElement`
+
+Still to do for F:
+
+- `OverlayPicker` + `OverlayLegend`
+- 3D materials per colour (`viewer3d/materials.ts`, including clipping)
+- 2D wall and room fills
+- `e2e/overlay.spec.ts`
+- ADR, then STATUS
+
 ## Done (stage 4, branch `stage/4-energy`)
 
 - Schema v4: `project.energy` (postcode, design temperature override, construction year, ventilation + n50 + heat recovery, heating system, thermal bridge option, prices) and room target temperature. Migration 3 → 4.
