@@ -1,6 +1,7 @@
 import { produce, type Draft } from 'immer';
 import { describe, expect, it } from 'vitest';
 import { PROJECT_SCHEMA_VERSION } from './types';
+import { DEFAULT_ENERGY_SETTINGS } from './energyTypes';
 import { parseProject, serializeProject, type ParseErrorCode } from './serialization';
 import { addStoreyOnTop, createProject, updateStorey } from './projectOps';
 import { addRoomMeta } from './roomOps';
@@ -139,8 +140,14 @@ describe('project serialization', () => {
     }
   });
 
+  it('migrates version 3 files (no energy settings) to the defaults', () => {
+    const { energy, ...v3 } = sampleProject();
+    const result = parseProject(envelope({ ...v3, schemaVersion: 3 }, 3));
+    expect(result.ok && result.project.energy).toEqual(DEFAULT_ENERGY_SETTINGS);
+  });
+
   it('migrates version 2 files (no constructions) to version 3', () => {
-    const { constructions, defaultConstructions, ...v2 } = sampleProject();
+    const { constructions, defaultConstructions, energy, ...v2 } = sampleProject();
     const result = parseProject(envelope({ ...v2, schemaVersion: 2 }, 2));
     expect(result.ok && result.project.constructions).toEqual({});
     expect(result.ok && result.project.defaultConstructions).toEqual({});

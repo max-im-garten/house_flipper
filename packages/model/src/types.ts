@@ -1,3 +1,4 @@
+import type { EnergySettings } from './energyTypes';
 import type { Construction, ConstructionId, ElementKind } from './constructionTypes';
 import type { Id } from './ids';
 import type { Vec2 } from './vec2';
@@ -47,6 +48,8 @@ export interface RoomMeta {
   readonly anchor: Vec2;
   readonly name: string;
   readonly use: RoomUse;
+  /** Design indoor temperature; without it the default for the room use applies. */
+  readonly targetTemp_C?: number;
 }
 
 export type OpeningKind = 'window' | 'door';
@@ -108,7 +111,7 @@ export interface Storey {
   readonly ceilingConstructionId?: ConstructionId;
 }
 
-export const PROJECT_SCHEMA_VERSION = 3;
+export const PROJECT_SCHEMA_VERSION = 4;
 
 export interface Project {
   readonly schemaVersion: typeof PROJECT_SCHEMA_VERSION;
@@ -118,6 +121,7 @@ export interface Project {
   readonly constructions: Readonly<Record<ConstructionId, Construction>>;
   /** Construction used by elements without their own. */
   readonly defaultConstructions: Readonly<Partial<Record<ElementKind, ConstructionId>>>;
+  readonly energy: EnergySettings;
 }
 
 export const DEFAULT_WALL_THICKNESS_M: Readonly<Record<WallKind, number>> = {

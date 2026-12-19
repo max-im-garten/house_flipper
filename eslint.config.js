@@ -7,7 +7,16 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 /** Pure packages: no UI, no DOM, no 3D engine. See CLAUDE.md "Layering". */
-const PURE_PACKAGES = ['model', 'geometry', 'physics', 'materials-db', 'heating', 'advisor'];
+const PURE_PACKAGES = [
+  'model',
+  'geometry',
+  'physics',
+  'materials-db',
+  'climate',
+  'heating',
+  'energy',
+  'advisor',
+];
 const FORBIDDEN_IN_PURE = ['react', 'react-dom', 'three', '@react-three/*', '@tauri-apps/*'];
 
 export default tseslint.config(

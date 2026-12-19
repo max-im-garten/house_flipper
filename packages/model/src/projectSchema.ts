@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { energySchema } from './energySchema';
 import { PROJECT_SCHEMA_VERSION, type Project } from './types';
 
 const finite = z.number().finite();
@@ -33,6 +34,7 @@ const room = z.object({
   anchor: z.object(point),
   name: z.string(),
   use: roomUse,
+  targetTemp_C: finite.min(-10).max(40).optional(),
 });
 
 const opening = z.object({
@@ -101,6 +103,7 @@ export const projectSchema = z.object({
   storeys: z.array(storey).min(1),
   constructions: z.record(z.string(), construction),
   defaultConstructions: z.partialRecord(elementKind, z.string().min(1)),
+  energy: energySchema,
 });
 
 export type RawProject = z.infer<typeof projectSchema>;

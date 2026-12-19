@@ -11,3 +11,5 @@ export * from './storeyCopy';
 export * from './openingOps';
 export * from './constructionTypes';
 export * from './constructionOps';
+export * from './energyTypes';
+export * from './energyOps';

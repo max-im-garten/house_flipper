@@ -1,5 +1,6 @@
 import { produce } from 'immer';
 import { newId } from './ids';
+import { DEFAULT_ENERGY_SETTINGS } from './energyTypes';
 import { PROJECT_SCHEMA_VERSION, type Project, type Storey, type StoreyId } from './types';
 
 export const DEFAULT_STOREY_HEIGHT_M = 2.75;
@@ -30,6 +31,7 @@ export function createProject(name: string, firstStoreyName: string): Project {
     storeys: [createStorey(firstStoreyName, 0)],
     constructions: {},
     defaultConstructions: {},
+    energy: DEFAULT_ENERGY_SETTINGS,
   };
 }
 

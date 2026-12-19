@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { DEFAULT_ENERGY_SETTINGS } from './energyTypes';
 import { asProject, findIntegrityProblem, projectSchema } from './projectSchema';
 import { PROJECT_SCHEMA_VERSION, type Project } from './types';
 
@@ -29,7 +30,8 @@ const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'obj
 /**
  * Schema history. 1 → 2: storeys gained `openings` and `roof`. 2 → 3: project gained
  * `constructions` and `defaultConstructions` (element references are optional, so old elements
- * simply use the defaults).
+ * simply use the defaults). 3 → 4: project gained `energy` (site, ventilation, heating system),
+ * filled with the defaults.
  */
 export const migrations: Migrations = {
   1: (raw) => {
@@ -43,6 +45,7 @@ export const migrations: Migrations = {
   },
   2: (raw) =>
     isRecord(raw) ? { constructions: {}, defaultConstructions: {}, ...raw, schemaVersion: 3 } : raw,
+  3: (raw) => (isRecord(raw) ? { energy: DEFAULT_ENERGY_SETTINGS, ...raw, schemaVersion: 4 } : raw),
 };
 
 export interface ParseOptions {
