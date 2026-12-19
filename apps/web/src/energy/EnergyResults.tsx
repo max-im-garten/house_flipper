@@ -1,0 +1,133 @@
+import type { EnergyAnalysis } from '@hf/energy';
+import { useTranslation } from 'react-i18next';
+import { ReadOnly } from '../inspector/fields';
+import { EfficiencyScale } from './EfficiencyScale';
+import { fmtDec, fmtInt } from './energyFormat';
+import { RoomLoadTable } from './RoomLoadTable';
+
+/** A label followed by its formula symbol, e.g. "Nutzfläche A_N". */
+function Quantity(props: { readonly text: string; readonly main: string; readonly sub?: string }) {
+  return (
+    <>
+      {props.text}{' '}
+      <span className="italic">
+        {props.main}
+        {props.sub && <sub>{props.sub}</sub>}
+      </span>
+    </>
+  );
+}
+
+const kWh = (n: number) => `${fmtInt(n)} kWh/a`;
+
+/** Annual figures with the local climate: what the bills should roughly show. */
+function AnnualFigures({ a }: { readonly a: EnergyAnalysis }) {
+  const { t } = useTranslation();
+  const { heat, hotWater_kWh, system } = a.local;
+  const perM2 = (n: number) => fmtInt(n / a.netFloorArea_m2);
+  return (
+    <>
+      <ReadOnly
+        label={t('energy.result.heatingDemand')}
+        value={`${kWh(heat.Q_h_kWh_a)} · ${perM2(heat.Q_h_kWh_a)} kWh/m²`}
+        testId="energy-qh"
+      />
+      <ReadOnly label={t('energy.result.hotWater')} value={kWh(hotWater_kWh)} />
+      {system.finalEnergy.map((c) => (
+        <ReadOnly
+          key={c.carrier}
+          label={`${t('energy.result.finalEnergy')} ${t(`energy.carrier.${c.carrier}`)}`}
+          value={kWh(c.kWh)}
+          testId={`energy-final-${c.carrier}`}
+        />
+      ))}
+      {system.seasonalPerformanceFactor !== undefined && (
+        <ReadOnly
+          label={t('energy.result.spf')}
+          value={fmtDec(system.seasonalPerformanceFactor, 1)}
+        />
+      )}
+      <ReadOnly label={t('energy.result.primaryEnergy')} value={kWh(system.primaryEnergy_kWh)} />
+      <ReadOnly label={t('energy.result.co2')} value={`${fmtInt(system.co2_kg)} kg/a`} />
+      <ReadOnly
+        label={t('energy.result.costs')}
+        value={`${fmtInt(system.costs_EUR)} €/a`}
+        testId="energy-costs"
+      />
+    </>
+  );
+}
+
+function BuildingFigures({ a }: { readonly a: EnergyAnalysis }) {
+  const { t } = useTranslation();
+  const heat = a.reference.heat;
+  return (
+    <>
+      <ReadOnly
+        label={<Quantity text={t('energy.result.volume')} main="V" sub="e" />}
+        value={`${fmtInt(a.heatedVolume_m3)} m³`}
+      />
+      <ReadOnly
+        label={<Quantity text={t('energy.result.floorArea')} main="A" sub="N" />}
+        value={`${fmtInt(a.netFloorArea_m2)} m²`}
+      />
+      <ReadOnly
+        label={<Quantity text={t('energy.result.envelope')} main="A" />}
+        value={`${fmtInt(heat.envelopeArea_m2)} m²`}
+      />
+      <ReadOnly
+        label={<Quantity text={t('energy.result.compactness')} main="A/V" sub="e" />}
+        value={`${fmtDec(heat.A_V_ratio_1_m, 2)} 1/m`}
+      />
+      <ReadOnly
+        label={<Quantity text={t('energy.result.transmission')} main="H′" sub="T" />}
+        value={`${fmtDec(heat.H_T_prime_W_m2K, 2)} W/(m²K)`}
+        testId="energy-ht"
+      />
+      <ReadOnly
+        label={<Quantity text={t('energy.result.ventilationLoss')} main="H" sub="V" />}
+        value={`${fmtInt(heat.H_V_W_K)} W/K`}
+      />
+    </>
+  );
+}
+
+/** The results dashboard of the energy tab. */
+export function EnergyResults({ analysis: a }: { readonly analysis: EnergyAnalysis }) {
+  const { t } = useTranslation();
+  const ref = a.reference;
+  return (
+    <div data-testid="energy-results">
+      <h3 className="mb-2 font-semibold">{t('energy.result.annual')}</h3>
+      <p className="mb-2 text-xs text-slate-500">
+        {t('energy.result.localClimate', { region: a.site.region.name })}
+      </p>
+      <AnnualFigures a={a} />
+      <h3 className="mt-4 mb-2 font-semibold">{t('energy.result.rating')}</h3>
+      <EfficiencyScale
+        value={a.efficiencyClass}
+        finalEnergy_kWh_m2a={ref.system.finalEnergyTotal_kWh / a.netFloorArea_m2}
+      />
+      <BuildingFigures a={a} />
+      <h3 className="mt-4 mb-2 font-semibold">{t('energy.rooms.title')}</h3>
+      {a.heatLoad ? (
+        <>
+          <ReadOnly
+            label={t('energy.rooms.total')}
+            value={`${fmtDec(a.heatLoad.total_W / 1000, 1)} kW`}
+            testId="energy-heat-load"
+          />
+          <p className="mb-2 text-xs text-slate-500">
+            {t('energy.rooms.basis', {
+              theta: fmtDec(a.heatLoad.designOutdoorTemp_C, 1),
+              n50: fmtDec(a.heatLoad.n50_per_h, 1),
+            })}
+          </p>
+          <RoomLoadTable load={a.heatLoad} />
+        </>
+      ) : (
+        <p className="mb-2 text-xs text-slate-500">{t('energy.rooms.needsPostcode')}</p>
+      )}
+    </div>
+  );
+}

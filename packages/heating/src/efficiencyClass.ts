@@ -1,7 +1,7 @@
 export type EfficiencyClass = 'A+' | 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
 
 /** Upper bounds (inclusive) of the classes A+ … G, GEG 2024 Anlage 10 (Wohngebäude, Endenergie). */
-const UPPER_BOUNDS: readonly (readonly [EfficiencyClass, number])[] = [
+export const EFFICIENCY_CLASS_UPPER_BOUNDS: readonly (readonly [EfficiencyClass, number])[] = [
   ['A+', 30],
   ['A', 50],
   ['B', 75],
@@ -17,7 +17,7 @@ const UPPER_BOUNDS: readonly (readonly [EfficiencyClass, number])[] = [
  * [kWh/(m²·a)] per m² Gebäudenutzfläche. Above 250 kWh/(m²·a) the class is H.
  */
 export function efficiencyClass(finalEnergy_kWh_m2a: number): EfficiencyClass {
-  for (const [cls, upper] of UPPER_BOUNDS) {
+  for (const [cls, upper] of EFFICIENCY_CLASS_UPPER_BOUNDS) {
     if (finalEnergy_kWh_m2a <= upper) return cls;
   }
   return 'H';

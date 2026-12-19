@@ -47,7 +47,8 @@
     "use": "Use",
     "netArea": "Net area",
     "grossArea": "Area (wall axes)",
-    "netPerimeter": "Perimeter (net)"
+    "netPerimeter": "Perimeter (net)",
+    "targetTemp": "Target temperature"
   },
   "roomUse": {
     "living": "Living",
@@ -276,5 +277,135 @@
   "slab": {
     "floor": "Floor of this storey",
     "ceiling": "Ceiling to the attic"
+  },
+  "energy": {
+    "title": "Energy balance",
+    "empty": "Draw the exterior walls of a storey first – then heating demand, heat load and efficiency class appear here.",
+    "site": {
+      "title": "Location",
+      "postcode": "Postcode",
+      "matched": "Climate: {{location}}, {{region}}",
+      "fallback": "No valid postcode: {{region}}, no design outdoor temperature",
+      "designTemp": "Design outdoor temperature",
+      "noDesignTemp": "enter postcode",
+      "constructionYear": "Year of construction"
+    },
+    "envelope": {
+      "title": "Ventilation and envelope",
+      "ventilation": "Ventilation",
+      "heatRecovery": "Heat recovery",
+      "n50": "Airtightness n50 (measured)",
+      "n50Default": "default {{value}}",
+      "thermalBridge": "Thermal bridges"
+    },
+    "ventilationKind": {
+      "window": "Window ventilation",
+      "exhaustAir": "Exhaust air system",
+      "balanced": "Balanced ventilation"
+    },
+    "thermalBridge": {
+      "default": "No evidence",
+      "beiblatt2CategoryA": "DIN 4108 Suppl. 2, cat. A",
+      "beiblatt2CategoryB": "DIN 4108 Suppl. 2, cat. B",
+      "internalInsulation": "Internal insulation",
+      "none": "Calculated separately / none"
+    },
+    "heating": {
+      "title": "Heating and hot water",
+      "generator": "Heat generator",
+      "installYear": "Generator installed in",
+      "emitters": "Emitters",
+      "flowTemp": "Flow",
+      "returnTemp": "Return",
+      "insideEnvelope": "Pipes inside the insulated envelope",
+      "balanced": "Hydraulically balanced",
+      "hotWater": "Hot water",
+      "circulation": "Circulation loop",
+      "solarThermal": "Solar thermal for hot water"
+    },
+    "generator": {
+      "gasCondensing": "Gas condensing boiler",
+      "gasLowTemperature": "Gas low-temperature boiler",
+      "oilCondensing": "Oil condensing boiler",
+      "oilLowTemperature": "Oil low-temperature boiler",
+      "heatPumpAir": "Air-to-water heat pump",
+      "heatPumpBrine": "Ground-source heat pump",
+      "heatPumpWater": "Water-to-water heat pump",
+      "pelletBoiler": "Pellet boiler",
+      "logWoodBoiler": "Log wood boiler",
+      "districtHeating": "District heating",
+      "electricDirect": "Direct electric heating"
+    },
+    "emitter": {
+      "radiators": "Radiators",
+      "underfloor": "Underfloor heating",
+      "mixed": "Radiators and underfloor heating"
+    },
+    "hotWater": {
+      "central": "Central, via the heating",
+      "electricInstantaneous": "Electric instantaneous heaters"
+    },
+    "prices": {
+      "title": "Energy prices",
+      "help": "Leave empty for average prices. Enter the prices from your bill to compare the costs."
+    },
+    "carrier": {
+      "gas": "Natural gas",
+      "oil": "Heating oil",
+      "lpg": "LPG",
+      "electricity": "Electricity",
+      "wood": "Wood",
+      "districtHeating": "District heating"
+    },
+    "surface": {
+      "wall": "Walls",
+      "window": "Windows",
+      "door": "Doors",
+      "roof": "Roof",
+      "floor": "Floor",
+      "ceiling": "Ceiling"
+    },
+    "missing": {
+      "title": "Left out because the U-value is unknown:",
+      "help": "Assign a construction to these parts (a product or U-value to windows) – otherwise the results are too low."
+    },
+    "result": {
+      "annual": "Annual consumption (estimate)",
+      "localClimate": "With the local climate ({{region}}) – comparable with your bills of an average year.",
+      "heatingDemand": "Heating demand",
+      "hotWater": "Hot water",
+      "finalEnergy": "Final energy",
+      "spf": "Seasonal performance factor",
+      "primaryEnergy": "Primary energy",
+      "co2": "CO₂ emissions",
+      "costs": "Energy costs",
+      "rating": "Rating",
+      "class": "Efficiency class",
+      "classBasis": "{{value}} kWh/(m²·a) final energy, reference climate",
+      "volume": "Heated volume",
+      "floorArea": "Usable floor area",
+      "envelope": "Envelope area",
+      "compactness": "Compactness",
+      "transmission": "Envelope heat loss",
+      "ventilationLoss": "Ventilation heat loss"
+    },
+    "rooms": {
+      "title": "Heat load",
+      "total": "Building heat load",
+      "basis": "Design outdoor temperature {{theta}} °C, n50 = {{n50}} 1/h",
+      "needsPostcode": "The heat load needs a postcode or a design outdoor temperature.",
+      "room": "Room",
+      "load": "Heat load",
+      "negative": "Negative values: the room is heated through interior walls and ceilings by warmer neighbouring rooms."
+    },
+    "sources": {
+      "title": "Method and data sources",
+      "method": "Monthly balance per DIN V 4108-6 (envelope by external dimensions, A_N = 0.32·Vₑ), room heat load simplified per DIN EN 12831-1 (internal dimensions), efficiency class per GEG 2024 Annex 10 with the Potsdam reference climate.",
+      "system": "Building services simplified per DIN V 4701-10 / DIN V 18599; primary-energy and CO₂ factors per GEG 2024 Annex 4 and 9; average prices for orientation."
+    }
+  },
+  "panel": {
+    "selection": "Selection",
+    "energy": "Energy"
   }
 }

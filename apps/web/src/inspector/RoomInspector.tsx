@@ -1,7 +1,16 @@
 import type { DetectedRoom } from '@hf/geometry';
-import { addRoomMeta, updateRoomMeta, type RoomMeta, type RoomUse, type Storey } from '@hf/model';
+import {
+  addRoomMeta,
+  setRoomTargetTemp,
+  updateRoomMeta,
+  type RoomMeta,
+  type RoomUse,
+  type Storey,
+} from '@hf/model';
+import { DESIGN_INDOOR_TEMP_C } from '@hf/physics';
 import { useTranslation } from 'react-i18next';
 import { formatArea, formatLength } from '../editor2d/lengthInput';
+import { OptionalNumberField } from '../energy/energyFields';
 import { useProjectStore } from '../state/projectStore';
 import { CommitInput, Field, inputClass, ReadOnly } from './fields';
 
@@ -74,6 +83,20 @@ export function RoomInspector({
           ))}
         </select>
       </Field>
+      {meta && (
+        <OptionalNumberField
+          label={t('room.targetTemp')}
+          unit="°C"
+          value={meta.targetTemp_C}
+          placeholder={String(DESIGN_INDOOR_TEMP_C[meta.use])}
+          min={5}
+          max={30}
+          testId="room-target-temp"
+          onCommit={(v) =>
+            useProjectStore.getState().applyToStorey((s) => setRoomTargetTemp(s, meta.id, v))
+          }
+        />
+      )}
       <ReadOnly
         label={t('room.netArea')}
         value={formatArea(room.netArea_m2)}

@@ -20,7 +20,7 @@ export function ReadOnly({
   value,
   testId,
 }: {
-  readonly label: string;
+  readonly label: ReactNode;
   readonly value: string;
   readonly testId?: string;
 }) {
@@ -45,6 +45,7 @@ export function CommitInput(props: {
   readonly value: string;
   readonly onCommit: (value: string) => void;
   readonly inputMode?: 'decimal' | 'text';
+  readonly placeholder?: string;
   readonly testId?: string;
 }) {
   const [text, setText] = useState(props.value);
@@ -56,6 +57,7 @@ export function CommitInput(props: {
       className={inputClass}
       value={text}
       inputMode={props.inputMode ?? 'text'}
+      placeholder={props.placeholder}
       data-testid={props.testId}
       onChange={(e) => setText(e.target.value)}
       onBlur={commit}

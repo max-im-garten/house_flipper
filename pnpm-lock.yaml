@@ -65,12 +65,18 @@ importers:
 
   apps/web:
     dependencies:
+      '@hf/climate':
+        specifier: workspace:*
+        version: link:../../packages/climate
       '@hf/energy':
         specifier: workspace:*
         version: link:../../packages/energy
       '@hf/geometry':
         specifier: workspace:*
         version: link:../../packages/geometry
+      '@hf/heating':
+        specifier: workspace:*
+        version: link:../../packages/heating
       '@hf/materials-db':
         specifier: workspace:*
         version: link:../../packages/materials-db

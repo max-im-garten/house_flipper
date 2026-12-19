@@ -1,0 +1,42 @@
+import { DESIGN_TEMPERATURE_SOURCE } from '@hf/climate';
+import { useTranslation } from 'react-i18next';
+import { EnergyResults } from './EnergyResults';
+import { EnvelopeSettings } from './EnvelopeSettings';
+import { HeatingSettings } from './HeatingSettings';
+import { MissingWarning } from './MissingWarning';
+import { PriceSettings } from './PriceSettings';
+import { SiteSettings } from './SiteSettings';
+import { useEnergyAnalysis } from './useEnergyAnalysis';
+
+/** Energy tab: building-wide inputs and the energy balance results. */
+export function EnergyPanel() {
+  const { t } = useTranslation();
+  const analysis = useEnergyAnalysis();
+  const hasBuilding = analysis.heatedVolume_m3 > 0;
+  return (
+    <div data-testid="energy-panel">
+      <h2 className="mb-3 font-semibold">{t('energy.title')}</h2>
+      {hasBuilding ? (
+        <>
+          <MissingWarning missing={analysis.missing} />
+          <EnergyResults analysis={analysis} />
+        </>
+      ) : (
+        <p className="mb-3 text-slate-500" data-testid="energy-empty">
+          {t('energy.empty')}
+        </p>
+      )}
+      <SiteSettings site={analysis.site} />
+      <EnvelopeSettings />
+      <HeatingSettings />
+      <PriceSettings />
+      <details className="mt-4 text-xs text-slate-500">
+        <summary className="cursor-pointer">{t('energy.sources.title')}</summary>
+        <p className="mt-1">{t('energy.sources.method')}</p>
+        <p className="mt-1">{analysis.site.region.source}</p>
+        <p className="mt-1">{DESIGN_TEMPERATURE_SOURCE}</p>
+        <p className="mt-1">{t('energy.sources.system')}</p>
+      </details>
+    </div>
+  );
+}

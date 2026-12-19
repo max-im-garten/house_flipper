@@ -8,10 +8,13 @@
 | `apps/desktop`          | Tauri 2 shell around the `apps/web` build; native file access later | —            |
 | `packages/model`        | Domain types, IDs, model operations, commands                       | —            |
 | `packages/geometry`     | Polygons, room detection, wall/slab/pane meshes, roof geometry      | model        |
-| `packages/physics`      | U-value, Glaser, heat load, energy balance, RC solver               | model        |
+| `packages/physics`      | U-value, Glaser, room heat load, monthly balance, RC solver         | model        |
 | `packages/materials-db` | Material/product/window catalogue from the seed CSVs, query API     | —            |
+| `packages/climate`      | Monthly climate per TRY region, postcode → region + design temp     | model        |
+| `packages/heating`      | Generator/distribution/DHW losses, heat pump SPF, PE/CO₂, class     | model        |
+| `packages/energy`       | Orchestrator: model + catalogue → U-values, balance, loads, system  | all packages |
 
-Planned (created in their stage): `heating` (stage 4), `advisor` (stage 6).
+Planned (created in their stage): `advisor` (stage 6).
 
 ## Data flow
 
@@ -22,9 +25,17 @@ user input (2D editor / 3D / inspector)
   model (single source of truth, undo/redo)
         │
         ├──► geometry ──► 3D meshes (viewer3d)
-        ├──► physics (Web Worker) ──► results panel, heat map
+        ├──► energy.analyseBuilding ──► energy tab (results dashboard)
+        │      ├─ geometry: building envelope (external dims) + room envelopes (internal dims)
+        │      ├─ materials-db + physics: U-value per surface (constructions, windows)
+        │      ├─ climate: postcode → local region, design temperature; reference climate
+        │      ├─ physics: monthly balance (local + reference climate), room heat loads
+        │      └─ heating: final/primary energy, CO₂, costs, efficiency class
         └──► persistence (.hfp JSON, IndexedDB / file)
 ```
+
+The energy analysis runs on the main thread (a few ms per run, deferred with
+`useDeferredValue`); it moves into the simulation Web Worker in stage 5.
 
 ## Conventions
 
@@ -42,10 +53,12 @@ src/editor2d/     2D editor: Editor2D, layers/ (grid, underlay, rooms, walls, op
 src/viewer3d/     3D view (react-three-fiber, render on demand): BuildingModel (per-storey meshes
                   from @hf/geometry, memoized per storey object), CameraFit, section clipping,
                   SceneProbe (mesh counts on the canvas for E2E)
-src/inspector/    Right panel: wall, opening, room and storey properties (incl. roof)
+src/inspector/    Right panel with tabs "Auswahl" / "Energie": wall, opening, room and storey properties
+src/energy/       Energy tab: site, envelope, heating and price settings; results dashboard
+                  (annual figures, efficiency class scale, room heat loads, missing U-values)
 src/constructions/ Layer-stack editor, material picker, cross-section, U-value/Glaser result,
-                  user products (IndexedDB, JSON export/import), catalogue store; pure adapter
-                  catalogue + construction → @hf/physics (thermalLayers, constructionResult)
+                  user products (IndexedDB, JSON export/import), catalogue store (the pure
+                  catalogue + construction → physics adapter lives in @hf/energy)
 src/demo/         Demo house built with model operations (toolbar "Demo-Haus laden")
 src/persistence/  .hfp file save/open, IndexedDB autosave
 src/i18n/         de/en strings (identical keys, checked by a test)

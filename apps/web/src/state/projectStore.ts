@@ -34,6 +34,9 @@ export type SectionView = 'temperature' | 'glaser';
 /** Which storeys the 3D view shows: all, up to the active one, or a horizontal section through it. */
 export type View3DScope = 'all' | 'upToActive' | 'section';
 
+/** Right-hand panel: properties of the selection, or the building's energy balance. */
+export type PanelTab = 'selection' | 'energy';
+
 export type Selection =
   | { readonly kind: 'wall'; readonly id: WallId }
   | { readonly kind: 'corner'; readonly id: CornerId }
@@ -60,6 +63,8 @@ interface ProjectState {
   readonly view3dScope: View3DScope;
   readonly sectionView: SectionView;
   readonly setSectionView: (view: SectionView) => void;
+  readonly panelTab: PanelTab;
+  readonly setPanelTab: (tab: PanelTab) => void;
   /** Incremented whenever the whole project is replaced, so views can re-frame it. */
   readonly projectEpoch: number;
   readonly setViewMode: (mode: ViewMode) => void;
@@ -106,6 +111,8 @@ export const useProjectStore = create<ProjectState>()((set, get) => ({
   view3dScope: 'all',
   sectionView: 'temperature',
   setSectionView: (sectionView) => set({ sectionView }),
+  panelTab: 'selection',
+  setPanelTab: (panelTab) => set({ panelTab }),
   projectEpoch: 0,
   setViewMode: (viewMode) => set({ viewMode }),
   setView3DScope: (view3dScope) => set({ view3dScope }),
@@ -115,7 +122,7 @@ export const useProjectStore = create<ProjectState>()((set, get) => ({
   redo: () => set((s) => withValidStorey({ history: redo(s.history), selection: null }, s)),
   setTool: (tool) => set({ tool, selection: null, drawing: IDLE_DRAWING }),
   setWallKind: (wallKind) => set({ wallKind }),
-  select: (selection) => set({ selection }),
+  select: (selection) => set(selection ? { selection, panelTab: 'selection' } : { selection }),
   setDrawing: (drawing) => set({ drawing }),
   setActiveStorey: (activeStoreyId) =>
     set({ activeStoreyId, selection: null, drawing: IDLE_DRAWING }),

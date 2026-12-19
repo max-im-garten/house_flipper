@@ -7,6 +7,7 @@ import {
   DEFAULT_ROOF,
   DEFAULT_WALL_THICKNESS_M,
   setRoof,
+  updateEnergySettings,
   updateStorey,
   type OpeningKind,
   type Project,
@@ -116,6 +117,9 @@ function buildStorey(storey: Storey, plan: StoreyPlan, t: Translate): Storey {
 }
 
 /** A typical German detached house: ground floor plus converted attic with a gable roof. */
+/** Potsdam (the GEG reference climate), built in the 1990s. */
+const DEMO_SITE = { postcode: '14467', constructionYear: 1995 } as const;
+
 export function buildDemoHouse(t: Translate): Project {
   const base = createProject(t('demo.projectName'), t('defaults.groundFloor'));
   const ground = base.storeys[0];
@@ -126,5 +130,6 @@ export function buildDemoHouse(t: Translate): Project {
   const house = updateStorey(added.project, added.storeyId, (attic) =>
     setRoof(buildStorey(copyExteriorWalls(groundBuilt, attic), ATTIC, t), ATTIC_ROOF),
   );
-  return withDemoConstructions(house, (kind) => t(`elementKind.${kind}`));
+  const built = withDemoConstructions(house, (kind) => t(`elementKind.${kind}`));
+  return updateEnergySettings(built, DEMO_SITE);
 }

@@ -47,7 +47,8 @@
     "use": "Nutzung",
     "netArea": "Nettofläche",
     "grossArea": "Fläche (Wandachsen)",
-    "netPerimeter": "Umfang (netto)"
+    "netPerimeter": "Umfang (netto)",
+    "targetTemp": "Solltemperatur"
   },
   "roomUse": {
     "living": "Wohnen",
@@ -276,5 +277,135 @@
   "slab": {
     "floor": "Fußboden dieses Geschosses",
     "ceiling": "Decke zum Dachboden"
+  },
+  "energy": {
+    "title": "Energiebilanz",
+    "empty": "Zeichne zuerst die Außenwände eines Geschosses – dann erscheinen hier Heizwärmebedarf, Heizlast und Effizienzklasse.",
+    "site": {
+      "title": "Standort",
+      "postcode": "Postleitzahl",
+      "matched": "Klima: {{location}}, {{region}}",
+      "fallback": "Ohne gültige PLZ: {{region}}, keine Norm-Außentemperatur",
+      "designTemp": "Norm-Außentemperatur",
+      "noDesignTemp": "PLZ eingeben",
+      "constructionYear": "Baujahr"
+    },
+    "envelope": {
+      "title": "Lüftung und Gebäudehülle",
+      "ventilation": "Lüftung",
+      "heatRecovery": "Wärmerückgewinnung",
+      "n50": "Luftdichtheit n50 (gemessen)",
+      "n50Default": "Standard {{value}}",
+      "thermalBridge": "Wärmebrücken"
+    },
+    "ventilationKind": {
+      "window": "Fensterlüftung",
+      "exhaustAir": "Abluftanlage",
+      "balanced": "Zu-/Abluftanlage"
+    },
+    "thermalBridge": {
+      "default": "Ohne Nachweis",
+      "beiblatt2CategoryA": "DIN 4108 Bbl. 2, Kat. A",
+      "beiblatt2CategoryB": "DIN 4108 Bbl. 2, Kat. B",
+      "internalInsulation": "Innendämmung",
+      "none": "Einzeln berechnet / keine"
+    },
+    "heating": {
+      "title": "Heizung und Warmwasser",
+      "generator": "Wärmeerzeuger",
+      "installYear": "Baujahr Wärmeerzeuger",
+      "emitters": "Heizflächen",
+      "flowTemp": "Vorlauf",
+      "returnTemp": "Rücklauf",
+      "insideEnvelope": "Leitungen innerhalb der gedämmten Hülle",
+      "balanced": "Hydraulisch abgeglichen",
+      "hotWater": "Warmwasser",
+      "circulation": "Zirkulationsleitung",
+      "solarThermal": "Solarthermie für Warmwasser"
+    },
+    "generator": {
+      "gasCondensing": "Gas-Brennwertkessel",
+      "gasLowTemperature": "Gas-Niedertemperaturkessel",
+      "oilCondensing": "Öl-Brennwertkessel",
+      "oilLowTemperature": "Öl-Niedertemperaturkessel",
+      "heatPumpAir": "Wärmepumpe Luft/Wasser",
+      "heatPumpBrine": "Wärmepumpe Sole/Wasser",
+      "heatPumpWater": "Wärmepumpe Wasser/Wasser",
+      "pelletBoiler": "Pelletkessel",
+      "logWoodBoiler": "Scheitholzkessel",
+      "districtHeating": "Fernwärme",
+      "electricDirect": "Elektro-Direktheizung"
+    },
+    "emitter": {
+      "radiators": "Heizkörper",
+      "underfloor": "Fußbodenheizung",
+      "mixed": "Heizkörper und Fußbodenheizung"
+    },
+    "hotWater": {
+      "central": "Zentral über die Heizung",
+      "electricInstantaneous": "Elektrische Durchlauferhitzer"
+    },
+    "prices": {
+      "title": "Energiepreise",
+      "help": "Leer lassen für Durchschnittspreise. Trage die Preise aus deiner Abrechnung ein, um die Kosten zu vergleichen."
+    },
+    "carrier": {
+      "gas": "Erdgas",
+      "oil": "Heizöl",
+      "lpg": "Flüssiggas",
+      "electricity": "Strom",
+      "wood": "Holz",
+      "districtHeating": "Fernwärme"
+    },
+    "surface": {
+      "wall": "Wände",
+      "window": "Fenster",
+      "door": "Türen",
+      "roof": "Dach",
+      "floor": "Boden",
+      "ceiling": "Decke"
+    },
+    "missing": {
+      "title": "Ohne U-Wert nicht berücksichtigt:",
+      "help": "Weise diesen Bauteilen eine Konstruktion (Fenstern ein Produkt oder einen U-Wert) zu – sonst sind die Ergebnisse zu niedrig."
+    },
+    "result": {
+      "annual": "Jahresverbrauch (geschätzt)",
+      "localClimate": "Mit dem Klima am Standort ({{region}}) – vergleichbar mit deinen Abrechnungen eines durchschnittlichen Jahres.",
+      "heatingDemand": "Heizwärmebedarf",
+      "hotWater": "Warmwasser",
+      "finalEnergy": "Endenergie",
+      "spf": "Jahresarbeitszahl",
+      "primaryEnergy": "Primärenergie",
+      "co2": "CO₂-Emissionen",
+      "costs": "Energiekosten",
+      "rating": "Bewertung",
+      "class": "Effizienzklasse",
+      "classBasis": "{{value}} kWh/(m²·a) Endenergie, Referenzklima",
+      "volume": "Beheiztes Volumen",
+      "floorArea": "Gebäudenutzfläche",
+      "envelope": "Hüllfläche",
+      "compactness": "Kompaktheit",
+      "transmission": "Wärmeverlust der Hülle",
+      "ventilationLoss": "Lüftungswärmeverlust"
+    },
+    "rooms": {
+      "title": "Heizlast",
+      "total": "Gebäudeheizlast",
+      "basis": "Norm-Außentemperatur {{theta}} °C, n50 = {{n50}} 1/h",
+      "needsPostcode": "Für die Heizlast braucht es eine Postleitzahl oder eine Norm-Außentemperatur.",
+      "room": "Raum",
+      "load": "Heizlast",
+      "negative": "Negative Werte: Der Raum wird über Innenwände und Decken von wärmeren Nachbarräumen mitbeheizt."
+    },
+    "sources": {
+      "title": "Methode und Datenquellen",
+      "method": "Monatsbilanz nach DIN V 4108-6 (Hülle mit Außenmaßen, A_N = 0,32·Vₑ), Raumheizlast vereinfacht nach DIN EN 12831-1 (Innenmaße), Effizienzklasse nach GEG 2024 Anlage 10 mit Referenzklima Potsdam.",
+      "system": "Anlagentechnik vereinfacht nach DIN V 4701-10 / DIN V 18599; Primärenergie- und CO₂-Faktoren nach GEG 2024 Anlage 4 und 9; Durchschnittspreise als Orientierung."
+    }
+  },
+  "panel": {
+    "selection": "Auswahl",
+    "energy": "Energie"
   }
 }

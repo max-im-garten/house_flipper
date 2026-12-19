@@ -33,3 +33,17 @@ export function removeRoomMeta(storey: Storey, id: RoomMetaId): Storey {
     delete s.rooms[id];
   });
 }
+
+/** Sets the room's design indoor temperature; undefined returns to the default for its use. */
+export function setRoomTargetTemp(
+  storey: Storey,
+  id: RoomMetaId,
+  targetTemp_C: number | undefined,
+): Storey {
+  return produce(storey, (s) => {
+    const room = s.rooms[id];
+    if (!room) return;
+    if (targetTemp_C === undefined) delete room.targetTemp_C;
+    else room.targetTemp_C = targetTemp_C;
+  });
+}

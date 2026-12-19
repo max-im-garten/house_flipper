@@ -2,7 +2,7 @@ import { detectRooms } from '@hf/geometry';
 import { parseProject, serializeProject } from '@hf/model';
 import { seedCatalogue } from '@hf/materials-db';
 import { describe, expect, it } from 'vitest';
-import { computeConstruction } from '@hf/energy';
+import { analyseBuilding, computeConstruction } from '@hf/energy';
 import { buildDemoHouse } from './demoHouse';
 
 const house = buildDemoHouse((key) => key);
@@ -63,5 +63,14 @@ describe('buildDemoHouse', () => {
     expect(windows.every((w) => seedCatalogue().window(w.windowId ?? '')?.Uw_W_m2K === 1.5)).toBe(
       true,
     );
+  });
+
+  it('has a complete energy model: every envelope part has a U-value', () => {
+    const a = analyseBuilding(house, seedCatalogue());
+    expect(a.missing).toEqual([]);
+    expect(a.heatLoad?.rooms).toHaveLength(7);
+    const perM2 = a.local.heat.Q_h_kWh_a / a.netFloorArea_m2;
+    expect(perM2).toBeGreaterThan(40);
+    expect(perM2).toBeLessThan(250);
   });
 });
