@@ -1,6 +1,6 @@
 # Status
 
-**Current stage:** 3, materials + constructions + U-values. Implemented on `stage/3-materials` and waiting for the HF gate (`docs/feedback/stage-3.md`). Stage 2 is in HF review too. Stage 1 is done and tagged `v0.1.0`.
+**Current stage:** 4, energy balance + heating system (stages 2 and 3 done, tagged `v0.2.0` and `v0.3.0`)
 **Last updated:** 2026-12-19
 
 ## Done (stage 3, branch `stage/3-materials`, branched from `stage/2-3d`)
@@ -13,8 +13,8 @@
 
 ## Open / next
 
-- [ ] Stage 3 HF gate: `docs/feedback/stage-3.md` (includes a U-value comparison with ubakus.de).
-- [ ] Stage 2 HF gate: `docs/feedback/stage-2.md`. Then merge stage 2 → main, tag `v0.2.0`, then stage 3 after its gate (`v0.3.0`).
+- [ ] Stage 4: climate by postcode, heat load (EN 12831), monthly balance, H_T′, heating system, final/primary energy, dashboard (branch `stage/4-energy`).
+- [ ] U-value comparison with ubakus.de (stage 3 HF step 10) still to be reported.
 - [ ] **Verify against the standards.** This session had no web access to the standards. Check these values against the real documents: Glaser climate and limits (DIN 4108-3:2018 Annex A / §5.2), ISO 6946 Table 8 air-layer values, ΔU_WB options, and the generic ISO 10456 c/μ fill-ins (`packages/materials-db/src/genericDefaults.ts`). The unit-test references are written-out hand calculations, not worked examples from the standards.
 - Not done yet: wood moisture check in Glaser (§5.2.1), ISO 6946 Annex F corrections (fasteners, air gaps), tapered layers, ISO 13370 ground floors, thermal bridge option per project (fixed at 0.10 for now), door products, U-value colouring in 3D, default constructions by building age (Bundesanzeiger Tabelle 2).
 - [ ] Still open from stage 1 HF: compare room areas with the real floor plan; file save/open round trip.

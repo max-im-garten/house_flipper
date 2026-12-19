@@ -41,4 +41,6 @@ Start: `conda activate house_flipper && pnpm dev`, open http://localhost:5173 (C
 
 ## Results
 
-_Pending._
+### 2026-12-19
+
+- User: "tests look good!" — HF gate **passed**, no issues reported.

@@ -44,4 +44,6 @@ Open project files from stage 2 load as before. They are migrated to schema v3 a
 
 ## Results
 
-_Pending._
+### 2026-12-19
+
+- User: "tests look good!" — HF gate **passed**, no issues reported. The ubakus.de comparison numbers (step 10) were not reported; they will be collected with the Stage 4 bill comparison.
