@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { fmtDec } from '../energy/energyFormat';
 import { useProjectStore } from '../state/projectStore';
 import { useUiStore } from '../state/uiStore';
+import { notifyUndoable } from '../ui/toastStore';
 import { useCatalogueStore } from './catalogueStore';
 import { duplicateConstruction } from './constructionCommands';
 import { ConstructionEditor } from './ConstructionPanel';
@@ -42,7 +43,10 @@ function Actions(props: { readonly c: Construction; readonly isDefault: boolean 
         type="button"
         className="text-red-700 hover:underline"
         data-testid="construction-delete"
-        onClick={() => apply((p) => removeConstruction(p, c.id))}
+        onClick={() => {
+          apply((p) => removeConstruction(p, c.id));
+          notifyUndoable(t('deleted.construction', { name: c.name }));
+        }}
       >
         {t('constructions.delete')}
       </button>

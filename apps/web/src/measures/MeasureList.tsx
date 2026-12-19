@@ -5,6 +5,7 @@ import { showConstruction } from '../constructions/showConstruction';
 import { fmtDec } from '../energy/energyFormat';
 import { selectProject, useProjectStore } from '../state/projectStore';
 import { useUiStore } from '../state/uiStore';
+import { notifyUndoable } from '../ui/toastStore';
 
 /** Shows the building with measures and highlights the measure's elements. */
 function show(m: Measure): void {
@@ -71,7 +72,10 @@ function MeasureItem({ m }: { readonly m: Measure }) {
           type="button"
           className="text-slate-400 hover:text-red-600"
           title={t('measures.delete')}
-          onClick={() => apply((p) => removeMeasure(p, m.id))}
+          onClick={() => {
+            apply((p) => removeMeasure(p, m.id));
+            notifyUndoable(t('deleted.measure', { name: m.name }));
+          }}
         >
           ×
         </button>

@@ -2,7 +2,8 @@
   "app": {
     "title": "House Flipper",
     "disclaimer": "Results are estimates and do not replace a certified energy consultation.",
-    "resizePanel": "Resize panel (drag, double-click to reset)"
+    "resizePanel": "Resize panel (drag, double-click to reset)",
+    "dismiss": "Dismiss message"
   },
   "defaults": {
     "projectName": "My house",
@@ -137,7 +138,7 @@
   },
   "demo": {
     "load": "Load demo house",
-    "loaded": "Demo house loaded – undo with Ctrl+Z",
+    "loaded": "Demo house loaded",
     "projectName": "Demo house",
     "attic": "Attic",
     "room": {
@@ -526,5 +527,12 @@
   "planView": {
     "existing": "Existing",
     "measures": "With measures"
+  },
+  "deleted": {
+    "wall": "Wall deleted",
+    "opening": "Window/door deleted",
+    "room": "Room name deleted",
+    "construction": "Construction \"{{name}}\" deleted",
+    "measure": "Measure \"{{name}}\" deleted"
   }
 }

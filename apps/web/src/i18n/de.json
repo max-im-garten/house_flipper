@@ -2,7 +2,8 @@
   "app": {
     "title": "House Flipper",
     "disclaimer": "Ergebnisse sind Orientierungswerte und ersetzen keine Energieberatung.",
-    "resizePanel": "Panelbreite ändern (ziehen, Doppelklick setzt zurück)"
+    "resizePanel": "Panelbreite ändern (ziehen, Doppelklick setzt zurück)",
+    "dismiss": "Meldung schließen"
   },
   "defaults": {
     "projectName": "Mein Haus",
@@ -137,7 +138,7 @@
   },
   "demo": {
     "load": "Demo-Haus laden",
-    "loaded": "Demo-Haus geladen – Rückgängig mit Strg+Z",
+    "loaded": "Demo-Haus geladen",
     "projectName": "Demo-Haus",
     "attic": "Dachgeschoss",
     "room": {
@@ -526,5 +527,12 @@
   "planView": {
     "existing": "Bestand",
     "measures": "Mit Maßnahmen"
+  },
+  "deleted": {
+    "wall": "Wand gelöscht",
+    "opening": "Fenster/Tür gelöscht",
+    "room": "Raumname gelöscht",
+    "construction": "Konstruktion „{{name}}“ gelöscht",
+    "measure": "Maßnahme „{{name}}“ gelöscht"
   }
 }

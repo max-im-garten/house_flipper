@@ -10,6 +10,7 @@ import { LeftPanel } from './LeftPanel';
 import { Toolbar } from './Toolbar';
 import { useGlobalShortcuts } from './useGlobalShortcuts';
 import { useRestoreAutosave } from './useRestoreAutosave';
+import { Toaster } from '../ui/Toaster';
 
 export function App() {
   const { t } = useTranslation();
@@ -44,6 +45,7 @@ export function App() {
         )}
         <Inspector />
       </div>
+      <Toaster />
     </div>
   );
 }

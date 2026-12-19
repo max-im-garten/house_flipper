@@ -1,18 +1,17 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { buildDemoHouse } from '../demo/demoHouse';
 import { openProjectFile, saveProjectFile } from '../persistence/fileIO';
 import { useProjectStore } from '../state/projectStore';
+import { notify, notifyUndoable } from '../ui/toastStore';
 
-/** Load the demo house, open / save .hfp project files. Messages are shown inline via i18n. */
+/** Load the demo house, open / save .hfp project files. Results are shown as toasts. */
 export function FileButtons() {
   const { t } = useTranslation();
-  const [message, setMessage] = useState<string | null>(null);
 
   const save = async () => {
     const project = useProjectStore.getState().history.present;
     const result = await saveProjectFile(project, project.name);
-    setMessage(result === 'saved' ? t('file.saved') : null);
+    if (result === 'saved') notify(t('file.saved'));
   };
 
   const open = async () => {
@@ -20,24 +19,19 @@ export function FileButtons() {
     if (result === 'cancelled') return;
     if (result.ok) {
       useProjectStore.getState().loadProject(result.project);
-      setMessage(t('file.opened'));
+      notify(t('file.opened'));
     } else {
-      setMessage(t(`file.error.${result.error.code}`));
+      notify(t(`file.error.${result.error.code}`), 'error');
     }
   };
 
   const loadDemo = () => {
     useProjectStore.getState().replaceProject(buildDemoHouse((key) => t(key)));
-    setMessage(t('demo.loaded'));
+    notifyUndoable(t('demo.loaded'));
   };
 
   return (
     <div className="flex items-center gap-2">
-      {message && (
-        <span className="text-xs text-slate-500" data-testid="file-message">
-          {message}
-        </span>
-      )}
       <button
         type="button"
         className="rounded px-3 py-1 text-sm hover:bg-slate-200"

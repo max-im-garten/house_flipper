@@ -1,6 +1,8 @@
 import { removeOpening, removeRoomMeta, removeWall, type Vec2 } from '@hf/model';
 import { useEffect, useRef } from 'react';
+import { i18n } from '../i18n/setup';
 import { useProjectStore } from '../state/projectStore';
+import { notifyUndoable } from '../ui/toastStore';
 import { wallCancel, wallConfirmTyped, wallType } from './wallTool';
 
 const isTextInput = (t: EventTarget | null): boolean =>
@@ -16,6 +18,7 @@ function deleteSelection(): void {
     applyToStorey((s) => removeRoomMeta(s, id));
   } else return;
   select(null);
+  notifyUndoable(i18n.t(`deleted.${selection.kind}`));
 }
 
 /**
