@@ -46,6 +46,9 @@ export const migrations: Migrations = {
   2: (raw) =>
     isRecord(raw) ? { constructions: {}, defaultConstructions: {}, ...raw, schemaVersion: 3 } : raw,
   3: (raw) => (isRecord(raw) ? { energy: DEFAULT_ENERGY_SETTINGS, ...raw, schemaVersion: 4 } : raw),
+  // v5: walls get side widths (derived on load) and constructions a reference line; old centre
+  // lines are reinterpreted as reference lines (user decision 2026-12-19).
+  4: (raw) => (isRecord(raw) ? { ...raw, schemaVersion: 5 } : raw),
 };
 
 export interface ParseOptions {

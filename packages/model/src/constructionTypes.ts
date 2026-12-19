@@ -43,4 +43,9 @@ export interface Construction {
   readonly name: string;
   readonly kind: ElementKind;
   readonly layers: readonly Layer[];
+  /**
+   * Walls only: position of the drawn line in the layer stack, in half-layer steps
+   * (2 = between layers 1 and 2, 1.5 = middle of layer 1). Default: see `referenceIndexOf`.
+   */
+  readonly referenceIndex?: number;
 }

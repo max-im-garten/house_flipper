@@ -152,7 +152,7 @@ function removeOrphanCorners(s: DraftStorey): void {
 export function updateWall(
   storey: Storey,
   wallId: WallId,
-  patch: Partial<Pick<Wall, 'thickness_m' | 'kind'>>,
+  patch: Partial<Pick<Wall, 'thickness_m' | 'kind' | 'flipSides'>>,
 ): Storey {
   return produce(storey, (s) => {
     const wall = s.walls[wallId];

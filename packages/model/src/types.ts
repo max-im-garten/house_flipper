@@ -17,7 +17,11 @@ export interface Corner extends Vec2 {
 /** TODO(stage-4): party walls, walls against unheated space or ground. */
 export type WallKind = 'exterior' | 'interior';
 
-/** A straight wall along its centre line between two corners. */
+/**
+ * A straight wall between two corners. The drawn line is the construction's reference line
+ * (Bezugslinie): exterior walls by default on their inner face. `left_m` is the part of the
+ * thickness left of the line (looking from start to end); without it the wall is centred.
+ */
 export interface Wall {
   readonly id: WallId;
   readonly startId: CornerId;
@@ -26,6 +30,10 @@ export interface Wall {
   readonly kind: WallKind;
   /** Own construction; without it the project default for the wall kind applies. */
   readonly constructionId?: ConstructionId;
+  /** Derived by the wall layout sync from the construction and the room side. */
+  readonly left_m?: number;
+  /** Interior walls: side A (first layer) faces right of the line instead of left. */
+  readonly flipSides?: boolean;
 }
 
 export type RoomUse =
@@ -111,7 +119,7 @@ export interface Storey {
   readonly ceilingConstructionId?: ConstructionId;
 }
 
-export const PROJECT_SCHEMA_VERSION = 4;
+export const PROJECT_SCHEMA_VERSION = 5;
 
 export interface Project {
   readonly schemaVersion: typeof PROJECT_SCHEMA_VERSION;

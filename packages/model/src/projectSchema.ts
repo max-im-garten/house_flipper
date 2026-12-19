@@ -27,6 +27,8 @@ const wall = z.object({
   thickness_m: positive,
   kind: z.enum(['exterior', 'interior']),
   constructionId: z.string().min(1).optional(),
+  left_m: finite.min(0).optional(),
+  flipSides: z.boolean().optional(),
 });
 
 const room = z.object({
@@ -95,6 +97,7 @@ const construction = z.object({
   name: z.string(),
   kind: elementKind,
   layers: z.array(layer),
+  referenceIndex: finite.min(0).optional(),
 });
 
 export const projectSchema = z.object({

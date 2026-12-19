@@ -18,13 +18,14 @@ export function addConstruction(
 export function updateConstruction(
   project: Project,
   id: ConstructionId,
-  patch: Partial<Pick<Construction, 'name' | 'layers'>>,
+  patch: Partial<Pick<Construction, 'name' | 'layers' | 'referenceIndex'>>,
 ): Project {
   return produce(project, (p) => {
     const c = p.constructions[id];
     if (!c) return;
     if (patch.name !== undefined) c.name = patch.name;
     if (patch.layers !== undefined) c.layers = [...patch.layers];
+    if (patch.referenceIndex !== undefined) c.referenceIndex = patch.referenceIndex;
   });
 }
 
