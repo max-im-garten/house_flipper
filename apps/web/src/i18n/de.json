@@ -13,7 +13,8 @@
     "select": "Auswahl",
     "wall": "Wand",
     "window": "Fenster",
-    "door": "Tür"
+    "door": "Tür",
+    "title": "Werkzeuge"
   },
   "wallKind": {
     "exterior": "Außenwand",

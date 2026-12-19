@@ -13,7 +13,8 @@
     "select": "Select",
     "wall": "Wall",
     "window": "Window",
-    "door": "Door"
+    "door": "Door",
+    "title": "Tools"
   },
   "wallKind": {
     "exterior": "Exterior wall",

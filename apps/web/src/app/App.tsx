@@ -6,7 +6,7 @@ import { Inspector } from '../inspector/Inspector';
 import { Viewer3D } from '../viewer3d/Viewer3D';
 import { ViewModeToggle } from './ViewModeToggle';
 import { useProjectStore } from '../state/projectStore';
-import { StoreyTabs } from './StoreyTabs';
+import { LeftPanel } from './LeftPanel';
 import { Toolbar } from './Toolbar';
 import { useGlobalShortcuts } from './useGlobalShortcuts';
 import { useRestoreAutosave } from './useRestoreAutosave';
@@ -31,7 +31,7 @@ export function App() {
       </header>
       <Toolbar />
       <div className="flex min-h-0 flex-1">
-        <StoreyTabs />
+        <LeftPanel />
         {ready && viewMode !== '3d' && (
           <main className="min-w-0 flex-1">
             <Editor2D />

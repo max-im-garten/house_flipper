@@ -14,7 +14,7 @@ export function StoreyTabs() {
     })),
   );
   return (
-    <nav className="flex w-44 shrink-0 flex-col gap-1 border-r border-slate-300 bg-slate-50 p-2 text-sm">
+    <div className="flex flex-col gap-1">
       <span className="px-1 text-xs text-slate-500">{t('storey.list')}</span>
       <AddStorey />
       {[...storeys].reverse().map((s) => (
@@ -27,7 +27,7 @@ export function StoreyTabs() {
           {s.name}
         </button>
       ))}
-    </nav>
+    </div>
   );
 }
 
