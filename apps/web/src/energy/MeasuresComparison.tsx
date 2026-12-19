@@ -21,7 +21,7 @@ function Row(props: {
 }) {
   return (
     <tr className="border-t border-slate-100 align-top">
-      <td className="py-0.5 text-slate-500">{props.label}</td>
+      <td className="py-0.5 text-muted">{props.label}</td>
       <td className="text-right">{props.before}</td>
       <td className="text-right font-semibold">
         {props.after}
@@ -41,7 +41,7 @@ export function MeasuresComparison(props: {
   const a: EnergySummary = summarise(props.after);
   return (
     <table className="mb-3 w-full text-sm" data-testid="measures-comparison">
-      <thead className="text-xs text-slate-500">
+      <thead className="text-xs text-muted">
         <tr>
           <th />
           <th className="text-right font-normal">{t('measures.before')}</th>

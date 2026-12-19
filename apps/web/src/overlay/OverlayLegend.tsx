@@ -48,7 +48,7 @@ function RampBar({ scale }: { readonly scale: RampScale }) {
           </span>
         ))}
       </div>
-      <span className="text-[10px] text-slate-500">{scale.unit}</span>
+      <span className="text-[10px] text-muted">{scale.unit}</span>
     </div>
   );
 }
@@ -95,7 +95,7 @@ export function OverlayLegend({ data }: { readonly data: OverlayData }) {
       {metric === 'surfaceTemp' && <Swatch colour={STATUS.critical} label={t('overlay.mould')} />}
       <Swatch colour={NEUTRAL} label={t('overlay.notApplicable')} />
       {metric === 'roomLoad' && (
-        <p className="mt-1 text-slate-500">
+        <p className="mt-1 text-muted">
           {data.roomColours.size > 0 ? t('overlay.planOnly') : t('energy.rooms.needsPostcode')}
         </p>
       )}

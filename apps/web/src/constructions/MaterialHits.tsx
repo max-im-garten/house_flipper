@@ -12,7 +12,7 @@ export function MaterialHits(props: {
   const { t } = useTranslation();
   return (
     <>
-      <p className="mt-1 text-xs text-slate-500">{t('picker.hits', { n: props.hits.length })}</p>
+      <p className="mt-1 text-xs text-muted">{t('picker.hits', { n: props.hits.length })}</p>
       <ul className="max-h-60 overflow-y-auto">
         {props.hits.slice(0, MAX_HITS).map((m) => (
           <li key={m.id}>
@@ -23,7 +23,7 @@ export function MaterialHits(props: {
               onClick={() => props.onPick(m)}
             >
               <span className="block">{m.name_de}</span>
-              <span className="block text-xs text-slate-500">
+              <span className="block text-xs text-muted">
                 {t(`materialKind.${m.kind}`)} ·{' '}
                 {m.lambda_W_mK !== undefined
                   ? t('picker.lambda', { v: fmt(m.lambda_W_mK, 3) })

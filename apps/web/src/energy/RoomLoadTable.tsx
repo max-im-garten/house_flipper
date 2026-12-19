@@ -11,7 +11,7 @@ export function RoomLoadTable({ load }: { readonly load: HeatLoadResult }) {
   return (
     <>
       <table className="mb-3 w-full text-xs" data-testid="energy-room-loads">
-        <thead className="text-slate-500">
+        <thead className="text-muted">
           <tr>
             <th className="text-left font-normal">{t('energy.rooms.room')}</th>
             <th className="text-right font-normal">θ [°C]</th>
@@ -46,7 +46,7 @@ export function RoomLoadTable({ load }: { readonly load: HeatLoadResult }) {
         })}
       </table>
       {heatedByNeighbours && (
-        <p className="mb-3 text-xs text-slate-500">{t('energy.rooms.negative')}</p>
+        <p className="mb-3 text-xs text-muted">{t('energy.rooms.negative')}</p>
       )}
     </>
   );

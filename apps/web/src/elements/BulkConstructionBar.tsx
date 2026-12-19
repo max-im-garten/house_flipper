@@ -52,7 +52,7 @@ export function BulkConstructionBar(props: {
       />
       {sharedConstruction ? (
         <>
-          <p className="mb-2 text-xs text-slate-500">
+          <p className="mb-2 text-xs text-muted">
             {t('elements.sharedHint', {
               count: props.usage.get(sharedConstruction.id)?.length ?? 0,
             })}
@@ -64,7 +64,7 @@ export function BulkConstructionBar(props: {
         </>
       ) : (
         effective.size > 1 && (
-          <p className="text-xs text-slate-500">{t('elements.differentConstructions')}</p>
+          <p className="text-xs text-muted">{t('elements.differentConstructions')}</p>
         )
       )}
     </>

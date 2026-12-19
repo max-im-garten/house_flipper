@@ -31,12 +31,12 @@ export function ProjectConstructions({
               >
                 <span className="min-w-0 flex-1 truncate">
                   {c.name}
-                  <span className="ml-1 text-xs text-slate-500">
+                  <span className="ml-1 text-xs text-muted">
                     {t(`elementKind.${c.kind}`)}
                     {defaults.has(c.id) && ` · ${t('elements.default')}`}
                   </span>
                 </span>
-                <span className="text-xs text-slate-500">
+                <span className="text-xs text-muted">
                   {users.length > 0
                     ? t('elements.usage', { count: users.length })
                     : t('elements.unused')}

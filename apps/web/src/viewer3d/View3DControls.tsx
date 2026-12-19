@@ -14,6 +14,7 @@ export function View3DControls() {
         <button
           key={s}
           type="button"
+          aria-pressed={scope === s}
           onClick={() => setScope(s)}
           className={`rounded px-2 py-1 ${scope === s ? 'bg-slate-800 text-white' : 'hover:bg-slate-200'}`}
         >

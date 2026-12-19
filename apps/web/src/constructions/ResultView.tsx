@@ -36,7 +36,7 @@ export function ResultView({ result }: { readonly result: ConstructionResult }) 
       {u.relativeError > 0 && (
         <ReadOnly label={t('result.error')} value={`${fmt(u.relativeError * 100, 1)}\u00A0%`} />
       )}
-      <p className="mt-2 text-xs text-slate-500">{t('result.glaser')}</p>
+      <p className="mt-2 text-xs text-muted">{t('result.glaser')}</p>
       {glaser ? (
         <p className={`text-sm ${VERDICT_CLASS[glaser.verdict]}`} data-testid="glaser-verdict">
           {t(`result.${glaser.verdict}`, {
@@ -46,9 +46,9 @@ export function ResultView({ result }: { readonly result: ConstructionResult }) 
           })}
         </p>
       ) : (
-        <p className="text-xs text-slate-500">{t('result.notRequired')}</p>
+        <p className="text-xs text-muted">{t('result.notRequired')}</p>
       )}
-      <p className="mt-2 text-xs text-slate-400">{t('result.estimate')}</p>
+      <p className="mt-2 text-xs text-muted">{t('result.estimate')}</p>
     </div>
   );
 }

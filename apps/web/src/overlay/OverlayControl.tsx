@@ -16,7 +16,7 @@ export function OverlayControl({ position }: { readonly position: string }) {
       data-testid="overlay-control"
     >
       <label className="flex items-center gap-1">
-        <span className="text-slate-500">{t('overlay.title')}</span>
+        <span className="text-muted">{t('overlay.title')}</span>
         <select
           className="rounded border border-slate-300 px-1 py-0.5"
           value={metric}

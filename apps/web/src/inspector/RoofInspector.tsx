@@ -79,7 +79,7 @@ function RoofFields({
       {roof.type !== 'flat' && (
         <RidgeDirection roof={roof} onChange={(ridgeAngle_deg) => onChange({ ridgeAngle_deg })} />
       )}
-      <p className="text-xs text-slate-500">{t('roof.help')}</p>
+      <p className="text-xs text-muted">{t('roof.help')}</p>
     </>
   );
 }

@@ -53,8 +53,8 @@ export function EfficiencyScale(props: ClassValue & { readonly after?: ClassValu
   return (
     <div className="mb-3">
       <div className="mb-1 flex items-baseline justify-between">
-        <span className="text-slate-500">{t('energy.result.class')}</span>
-        <span className="text-xs text-slate-500">
+        <span className="text-muted">{t('energy.result.class')}</span>
+        <span className="text-xs text-muted">
           {t('energy.result.classBasis', { value: fmtInt(props.finalEnergy_kWh_m2a) })}
         </span>
       </div>

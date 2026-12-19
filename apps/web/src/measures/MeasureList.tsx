@@ -64,13 +64,13 @@ function MeasureItem({ m }: { readonly m: Measure }) {
           >
             {m.name}
           </button>
-          <span className="block text-xs text-slate-500">
+          <span className="block text-xs text-muted">
             {t('measures.targets', { count: m.targets.length })} → {what}
           </span>
         </div>
         <button
           type="button"
-          className="text-slate-400 hover:text-red-600"
+          className="text-muted hover:text-red-600"
           title={t('measures.delete')}
           onClick={() => {
             apply((p) => removeMeasure(p, m.id));
@@ -89,8 +89,7 @@ function MeasureItem({ m }: { readonly m: Measure }) {
 export function MeasureList() {
   const { t } = useTranslation();
   const measures = useProjectStore((s) => s.history.present.measures);
-  if (measures.length === 0)
-    return <p className="mb-3 text-xs text-slate-500">{t('measures.none')}</p>;
+  if (measures.length === 0) return <p className="mb-3 text-xs text-muted">{t('measures.none')}</p>;
   return (
     <ul className="mb-4 text-sm" data-testid="measure-list">
       {measures.map((m) => (

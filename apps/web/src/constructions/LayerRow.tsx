@@ -104,7 +104,7 @@ export function IconButton(props: {
   return (
     <button
       type="button"
-      className="rounded px-1 text-slate-500 hover:bg-slate-100 disabled:opacity-30"
+      className="rounded px-1 text-muted hover:bg-slate-100 disabled:opacity-30"
       title={props.label}
       aria-label={props.label}
       disabled={props.disabled ?? false}

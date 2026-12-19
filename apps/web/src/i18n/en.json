@@ -28,7 +28,8 @@
     "redo": "Redo"
   },
   "editor": {
-    "fit": "Fit plan"
+    "fit": "Fit plan",
+    "canvasLabel": "Floor plan editor: draw with the mouse, type lengths on the keyboard"
   },
   "hint": {
     "select": "Click a wall or room to edit · drag corners · Del deletes · Space+drag pans",
@@ -534,5 +535,10 @@
     "room": "Room name deleted",
     "construction": "Construction \"{{name}}\" deleted",
     "measure": "Measure \"{{name}}\" deleted"
+  },
+  "section": {
+    "glaserLabel": "Glaser diagram: vapour pressure and saturation pressure across the element",
+    "temperatureLabel": "Temperature profile and dew point across the element",
+    "crossSectionLabel": "Cross-section of the layers"
   }
 }

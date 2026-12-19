@@ -26,7 +26,7 @@ export function StoreyInspector({
       <ReadOnly label={t('storey.rooms')} value={String(rooms.length)} testId="room-count" />
       <ReadOnly label={t('storey.walls')} value={String(Object.keys(storey.walls).length)} />
       <ReadOnly label={t('storey.netArea')} value={formatArea(net)} testId="storey-net-area" />
-      <p className="mt-4 text-xs text-slate-500">{t('storey.help')}</p>
+      <p className="mt-4 text-xs text-muted">{t('storey.help')}</p>
       <RoofInspector storey={storey} />
       <h3 className="mt-6 border-t border-slate-200 pt-4 font-semibold">{t('slab.floor')}</h3>
       <ConstructionPanel elementRef={{ type: 'floor', storeyId: storey.id }} />

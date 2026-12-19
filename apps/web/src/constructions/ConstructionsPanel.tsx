@@ -45,7 +45,7 @@ export function ConstructionsPanel() {
   return (
     <div data-testid="constructions-panel">
       <h2 className="mb-1 font-semibold">{t('constructions.title')}</h2>
-      <p className="mb-3 text-xs text-slate-500">{t('constructions.hint')}</p>
+      <p className="mb-3 text-xs text-muted">{t('constructions.hint')}</p>
       {ELEMENT_KINDS.map((kind) => {
         const list = all.filter((c) => c.kind === kind);
         return (

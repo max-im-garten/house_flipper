@@ -18,7 +18,7 @@ export function SectionLegend(props: {
   const { t } = useTranslation();
   const k = (key: string) => t(`construction.section.${key}`);
   return (
-    <figcaption className="mt-1 space-y-1 text-xs text-slate-500" data-testid="section-legend">
+    <figcaption className="mt-1 space-y-1 text-xs text-muted" data-testid="section-legend">
       <div className="flex flex-wrap gap-x-3 gap-y-1">
         {props.view === 'temperature' ? (
           <>

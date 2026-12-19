@@ -10,7 +10,7 @@ export function RoomSizeInput() {
   const valid = parseRoomSize(text) !== undefined;
   return (
     <label className="mt-1 ml-2 block border-l-2 border-slate-300 pl-1">
-      <span className="block text-xs text-slate-500">{t('tool.roomSize')}</span>
+      <span className="block text-xs text-muted">{t('tool.roomSize')}</span>
       <input
         className={`w-full rounded border px-1.5 py-0.5 text-sm ${valid ? 'border-slate-300' : 'border-red-400'}`}
         value={text}

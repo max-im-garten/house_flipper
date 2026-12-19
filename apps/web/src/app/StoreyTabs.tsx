@@ -15,12 +15,13 @@ export function StoreyTabs() {
   );
   return (
     <div className="flex flex-col gap-1">
-      <span className="px-1 text-xs text-slate-500">{t('storey.list')}</span>
+      <span className="px-1 text-xs text-muted">{t('storey.list')}</span>
       <AddStorey />
       {[...storeys].reverse().map((s) => (
         <button
           key={s.id}
           type="button"
+          aria-pressed={s.id === activeStoreyId}
           onClick={() => setActiveStorey(s.id)}
           className={`rounded px-2 py-1 text-left ${s.id === activeStoreyId ? 'bg-slate-800 text-white' : 'hover:bg-slate-200'}`}
         >

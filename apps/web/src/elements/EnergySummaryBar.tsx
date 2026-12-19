@@ -48,7 +48,7 @@ function Figure(props: {
 }) {
   return (
     <div className="min-w-0">
-      <span className="block text-xs text-slate-500">{props.label}</span>
+      <span className="block text-xs text-muted">{props.label}</span>
       <span className="block font-semibold" data-testid={props.testId}>
         {props.value}
       </span>

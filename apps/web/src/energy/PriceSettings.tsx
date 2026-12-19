@@ -29,7 +29,7 @@ export function PriceSettings() {
           />
         );
       })}
-      <p className="text-xs text-slate-500">{t('energy.prices.help')}</p>
+      <p className="text-xs text-muted">{t('energy.prices.help')}</p>
     </Section>
   );
 }

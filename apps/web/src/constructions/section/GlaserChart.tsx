@@ -34,6 +34,8 @@ export function GlaserChart(props: {
   const pSat = ifs.map((f) => f.pSat_Pa);
   return (
     <svg
+      role="img"
+      aria-label={t('section.glaserLabel')}
       viewBox={`0 0 ${CHART.width} ${CHART.height}`}
       className="w-full"
       data-testid="glaser-chart"

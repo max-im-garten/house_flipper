@@ -29,7 +29,7 @@ export function CrossSection(props: {
       : undefined;
   return (
     <figure className="mb-3" data-testid="cross-section">
-      <figcaption className="mb-1 flex items-center justify-between text-xs text-slate-500">
+      <figcaption className="mb-1 flex items-center justify-between text-xs text-muted">
         <span>{t('construction.inside')}</span>
         {glaser ? (
           <span className="flex rounded border border-slate-300" role="group">
@@ -65,9 +65,12 @@ export function CrossSection(props: {
 
 /** Elements without a Glaser check (ground contact, between heated rooms): layers only. */
 function LayersOnly(props: { readonly layers: readonly Layer[]; readonly catalogue: Catalogue }) {
+  const { t } = useTranslation();
   const xs = boundaryXs(props.layers.map((l) => l.thickness_m));
   return (
     <svg
+      role="img"
+      aria-label={t('section.crossSectionLabel')}
       viewBox={`${CHART.x0} ${CHART.y0} ${CHART.x1 - CHART.x0} ${CHART.y1 - CHART.y0}`}
       preserveAspectRatio="none"
       className="h-14 w-full"

@@ -29,12 +29,13 @@ export function ToolPanel() {
   );
   return (
     <div className="flex flex-col gap-1" role="toolbar" aria-orientation="vertical">
-      <span className="px-1 text-xs text-slate-500">{t('tool.title')}</span>
+      <span className="px-1 text-xs text-muted">{t('tool.title')}</span>
       {TOOLS.map(({ tool: k, key }) => (
         <div key={k}>
           <button
             type="button"
             className={btn(tool === k)}
+            aria-pressed={tool === k}
             onClick={() => setTool(k)}
             title={`${t(`tool.${k}`)} (${key})`}
           >
@@ -48,6 +49,7 @@ export function ToolPanel() {
                   key={kind}
                   type="button"
                   className={`rounded px-1.5 py-0.5 text-xs ${wallKind === kind ? 'bg-slate-700 text-white' : 'hover:bg-slate-200'}`}
+                  aria-pressed={wallKind === kind}
                   onClick={() => setWallKind(kind)}
                 >
                   {t(`wallKind.${kind}`)}

@@ -28,7 +28,8 @@
     "redo": "Wiederholen"
   },
   "editor": {
-    "fit": "Grundriss einpassen"
+    "fit": "Grundriss einpassen",
+    "canvasLabel": "Grundriss-Editor: zeichnen mit der Maus, Längen per Tastatur eingeben"
   },
   "hint": {
     "select": "Wand oder Raum anklicken zum Bearbeiten · Ecken ziehen · Entf löscht · Leertaste+Ziehen verschiebt die Ansicht",
@@ -534,5 +535,10 @@
     "room": "Raumname gelöscht",
     "construction": "Konstruktion „{{name}}“ gelöscht",
     "measure": "Maßnahme „{{name}}“ gelöscht"
+  },
+  "section": {
+    "glaserLabel": "Glaser-Diagramm: Dampfdruck und Sättigungsdampfdruck über die Bauteildicke",
+    "temperatureLabel": "Temperaturverlauf und Taupunkt über die Bauteildicke",
+    "crossSectionLabel": "Querschnitt der Schichten"
   }
 }

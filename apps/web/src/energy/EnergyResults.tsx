@@ -105,7 +105,7 @@ export function EnergyResults(props: {
   return (
     <div data-testid="energy-results">
       <h3 className="mb-2 font-semibold">{t('energy.result.annual')}</h3>
-      <p className="mb-2 text-xs text-slate-500">
+      <p className="mb-2 text-xs text-muted">
         {t('energy.result.localClimate', { region: a.site.region.name })}
       </p>
       <AnnualFigures a={a} />
@@ -124,7 +124,7 @@ export function EnergyResults(props: {
             value={`${fmtDec(a.heatLoad.total_W / 1000, 1)}\u00A0kW`}
             testId="energy-heat-load"
           />
-          <p className="mb-2 text-xs text-slate-500">
+          <p className="mb-2 text-xs text-muted">
             {t('energy.rooms.basis', {
               theta: fmtDec(a.heatLoad.designOutdoorTemp_C, 1),
               n50: fmtDec(a.heatLoad.n50_per_h, 1),
@@ -133,7 +133,7 @@ export function EnergyResults(props: {
           <RoomLoadTable load={a.heatLoad} />
         </>
       ) : (
-        <p className="mb-2 text-xs text-slate-500">{t('energy.rooms.needsPostcode')}</p>
+        <p className="mb-2 text-xs text-muted">{t('energy.rooms.needsPostcode')}</p>
       )}
     </div>
   );

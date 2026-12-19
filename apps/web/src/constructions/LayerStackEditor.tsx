@@ -44,11 +44,11 @@ export function LayerStackEditor(props: {
     ) : null;
   return (
     <div data-testid="layer-stack">
-      <p className="mb-1 flex justify-between text-xs text-slate-500">
+      <p className="mb-1 flex justify-between text-xs text-muted">
         <span>{t('construction.order', props.sideLabels)}</span>
         <span>↑ {props.sideLabels.a}</span>
       </p>
-      {n === 0 && <p className="mb-2 text-xs text-slate-500">{t('construction.empty')}</p>}
+      {n === 0 && <p className="mb-2 text-xs text-muted">{t('construction.empty')}</p>}
       <ol>
         {layers.map((layer, i) => (
           <Fragment key={`${i}-${layer.materialId}`}>
@@ -67,7 +67,7 @@ export function LayerStackEditor(props: {
         ))}
         {n > 0 && reference(n)}
       </ol>
-      <p className="mb-2 text-right text-xs text-slate-500">↓ {props.sideLabels.b}</p>
+      <p className="mb-2 text-right text-xs text-muted">↓ {props.sideLabels.b}</p>
       <AddLayer
         onAdd={(m) => {
           const thickness_m =

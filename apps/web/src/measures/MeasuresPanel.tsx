@@ -37,7 +37,7 @@ export function MeasuresPanel() {
       {rows.length > 0 ? (
         <NewMeasureForm rows={rows} />
       ) : (
-        <p className="mb-3 text-xs text-slate-500">{t('measures.hint')}</p>
+        <p className="mb-3 text-xs text-muted">{t('measures.hint')}</p>
       )}
       <details open={rows.length === 0}>
         <summary className="mb-2 cursor-pointer text-sm font-semibold">

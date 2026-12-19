@@ -17,7 +17,7 @@ export function PanelTabs() {
           role="tab"
           aria-selected={tab === k}
           data-testid={`panel-tab-${k}`}
-          className={`-mb-px border-b-2 px-2 py-1 ${tab === k ? 'border-sky-600 font-semibold' : 'border-transparent text-slate-500 hover:text-slate-800'}`}
+          className={`-mb-px border-b-2 px-2 py-1 ${tab === k ? 'border-sky-600 font-semibold' : 'border-transparent text-muted hover:text-slate-800'}`}
           onClick={() => setTab(k)}
         >
           {t(`panel.${k}`)}

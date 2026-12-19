@@ -59,6 +59,8 @@ export function TemperatureChart(props: {
   const dews = props.glaser.p_Pa.map(dewPoint_C);
   return (
     <svg
+      role="img"
+      aria-label={t('section.temperatureLabel')}
       viewBox={`0 0 ${CHART.width} ${CHART.height}`}
       className="w-full"
       data-testid="temperature-chart"

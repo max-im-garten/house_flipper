@@ -13,6 +13,7 @@ export function ViewModeToggle() {
         <button
           key={m}
           type="button"
+          aria-pressed={mode === m}
           onClick={() => setMode(m)}
           className={`px-3 py-1 ${mode === m ? 'bg-slate-800 text-white' : 'hover:bg-slate-100'}`}
         >

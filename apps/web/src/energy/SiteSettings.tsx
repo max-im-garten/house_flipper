@@ -21,7 +21,7 @@ export function SiteSettings({ site }: { readonly site: SiteClimate }) {
           onCommit={(text) => apply((p) => updateEnergySettings(p, { postcode: text.trim() }))}
         />
       </Field>
-      <p className="-mt-2 mb-3 text-xs text-slate-500" data-testid="energy-climate">
+      <p className="-mt-2 mb-3 text-xs text-muted" data-testid="energy-climate">
         {site.matchedBy === 'postcode'
           ? t('energy.site.matched', { location: site.location, region: site.region.name })
           : t('energy.site.fallback', { region: site.region.name })}

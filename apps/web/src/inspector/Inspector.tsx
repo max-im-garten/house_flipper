@@ -49,7 +49,7 @@ export function Inspector() {
             {!wall && !room && !opening && <StoreyInspector storey={storey} rooms={rooms} />}
           </>
         )}
-        <p className="mt-6 text-xs text-slate-400">{t('app.disclaimer')}</p>
+        <p className="mt-6 text-xs text-muted">{t('app.disclaimer')}</p>
       </aside>
     </div>
   );

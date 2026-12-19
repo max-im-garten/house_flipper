@@ -82,12 +82,10 @@ export function ConstructionItem(props: {
         <span className="min-w-0 flex-1 truncate font-medium">
           {c.name}
           {props.isDefault && (
-            <span className="ml-1 text-xs font-normal text-slate-500">
-              · {t('elements.default')}
-            </span>
+            <span className="ml-1 text-xs font-normal text-muted">· {t('elements.default')}</span>
           )}
         </span>
-        <span className="text-xs text-slate-500">{usage.join(' · ') || t('elements.unused')}</span>
+        <span className="text-xs text-muted">{usage.join(' · ') || t('elements.unused')}</span>
         <span className="w-16 text-right text-xs tabular-nums">
           {U === undefined ? '–' : `U ${fmtDec(U, 2)}`}
         </span>

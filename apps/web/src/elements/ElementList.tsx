@@ -54,7 +54,7 @@ function Row({ row, selected }: { readonly row: ElementRow; readonly selected: b
       >
         <span className="block truncate">{label}</span>
         {detail && (
-          <span className="block truncate text-xs text-slate-500">
+          <span className="block truncate text-xs text-muted">
             {detail}
             {c?.isDefault && c.id && ` · ${t('elements.default')}`}
           </span>
@@ -117,7 +117,7 @@ export function ElementList(props: {
   const { t } = useTranslation();
   return (
     <div className="text-sm" data-testid="element-list">
-      <div className="mb-1 flex justify-end gap-2 px-1 text-xs text-slate-500">
+      <div className="mb-1 flex justify-end gap-2 px-1 text-xs text-muted">
         <span className="w-10 text-right">U</span>
         <span className="w-12 text-right">H W/K</span>
       </div>
@@ -130,7 +130,7 @@ export function ElementList(props: {
           </div>
         );
       })}
-      {props.groups.length === 0 && <p className="text-slate-500">{t('elements.hint')}</p>}
+      {props.groups.length === 0 && <p className="text-muted">{t('elements.hint')}</p>}
     </div>
   );
 }

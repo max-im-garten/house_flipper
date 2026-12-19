@@ -113,6 +113,14 @@ function EditorOverlay({
   );
 }
 
+const pointerHandlers = (p: ReturnType<typeof usePointerTools>) => ({
+  onPointerDown: p.onPointerDown,
+  onPointerMove: p.onPointerMove,
+  onPointerUp: p.onPointerUp,
+  onPointerLeave: p.onPointerLeave,
+  onContextMenu: (e: React.MouseEvent) => e.preventDefault(),
+});
+
 type CanvasProps = Parameters<typeof usePointerTools>[0] & {
   readonly svgRef: React.RefObject<SVGSVGElement | null>;
   readonly width: number;
@@ -125,6 +133,7 @@ type CanvasProps = Parameters<typeof usePointerTools>[0] & {
 
 function EditorCanvas(props: CanvasProps) {
   const { svgRef, width, height, underlay, rooms, vp, tool, wallKind, selection, drawing } = props;
+  const { t } = useTranslation();
   const pointer = usePointerTools(props);
   const roomPreview = useRoomPreview(pointer.cursor?.point ?? null);
   const storey = pointer.shownStorey;
@@ -134,14 +143,12 @@ function EditorCanvas(props: CanvasProps) {
   return (
     <svg
       ref={svgRef}
+      role="application"
+      aria-label={t('editor.canvasLabel')}
       width={width}
       height={height}
       className={tool === 'select' ? 'cursor-default' : 'cursor-crosshair'}
-      onPointerDown={pointer.onPointerDown}
-      onPointerMove={pointer.onPointerMove}
-      onPointerUp={pointer.onPointerUp}
-      onPointerLeave={pointer.onPointerLeave}
-      onContextMenu={(e) => e.preventDefault()}
+      {...pointerHandlers(pointer)}
     >
       <GridLayer viewport={vp.viewport} width={width} height={height} />
       {underlay && <UnderlayLayer storey={underlay} viewport={vp.viewport} />}

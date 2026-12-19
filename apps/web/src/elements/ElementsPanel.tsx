@@ -28,7 +28,7 @@ export function ElementsPanel() {
       {selectedRows.length > 0 ? (
         <SelectionActions rows={selectedRows} usage={usage} />
       ) : (
-        <p className="mb-3 text-xs text-slate-500">{t('elements.hint')}</p>
+        <p className="mb-3 text-xs text-muted">{t('elements.hint')}</p>
       )}
       <ElementList groups={groups} selected={selected} />
       <ProjectConstructions usage={usage} />

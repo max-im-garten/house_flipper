@@ -30,7 +30,7 @@ export function EnergyPanel() {
           <EnergyResults analysis={analysis} after={withMeasures} />
         </>
       ) : (
-        <p className="mb-3 text-slate-500" data-testid="energy-empty">
+        <p className="mb-3 text-muted" data-testid="energy-empty">
           {t('energy.empty')}
         </p>
       )}
@@ -38,7 +38,7 @@ export function EnergyPanel() {
       <EnvelopeSettings />
       <HeatingSettings />
       <PriceSettings />
-      <details className="mt-4 text-xs text-slate-500">
+      <details className="mt-4 text-xs text-muted">
         <summary className="cursor-pointer">{t('energy.sources.title')}</summary>
         <p className="mt-1">{t('energy.sources.method')}</p>
         <p className="mt-1">{analysis.site.region.source}</p>
