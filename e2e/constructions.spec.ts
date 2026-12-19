@@ -89,3 +89,15 @@ test('demo house shows U-values out of the box', async ({ page }) => {
   await expect(page.getByTestId('u-value').first()).toContainText('W/m²K');
   await expect(page.getByTestId('glaser-verdict').first()).toHaveText('Kein Tauwasser im Bauteil');
 });
+
+test('the cross-section switches between temperature and Glaser view', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Demo-Haus laden' }).click();
+  await page.getByRole('button', { name: 'Dachgeschoss' }).click();
+  const section = page.getByTestId('cross-section').first();
+  await expect(section.getByTestId('temperature-chart')).toBeVisible();
+  await expect(section.getByTestId('surface-temperature-inside')).toContainText('°C');
+  await section.getByRole('button', { name: 'Glaser-Diagramm' }).click();
+  await expect(section.getByTestId('glaser-chart')).toBeVisible();
+  await expect(section.getByTestId('temperature-chart')).toHaveCount(0);
+});

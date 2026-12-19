@@ -11,7 +11,7 @@ Open project files from stage 2 load as before. They are migrated to schema v3 a
 1. Click "Demo-Haus laden". Nothing selected, ground floor active: the right panel shows "Fußboden dieses Geschosses" with a construction ("Bodenplatte/Kellerdecke").
    - Expected: U-value about 0,575 W/m²K. Glaser says it is not needed (ground contact).
 2. Click "Dachgeschoss". Scroll to the roof's "Aufbau".
-   - Expected: gypsum board, pro clima DB+, 18 cm Glaswolle 035 marked inhomogeneous (12 % softwood rafters), wood-fibre board. U ≈ 0,178 W/m²K, about 3 % deviation between upper and lower limit, "Kein Tauwasser im Bauteil". The cross-section shows the layers and a red temperature line.
+   - Expected: gypsum board, pro clima DB+, 18 cm Glaswolle 035 marked inhomogeneous (12 % softwood rafters), wood-fibre board. U ≈ 0,178 W/m²K, about 3 % deviation between upper and lower limit, "Kein Tauwasser im Bauteil". The cross-section shows the layers in pale colours with the winter temperature as a line from red (warm, inside) to blue (cold, outside) and the dew point as a dashed teal line below it. Hovering over a layer boundary shows both values. The switch "Glaser-Diagramm" shows the same check as the classic diagram over s_d (saturation pressure and vapour pressure).
 3. Back on the ground floor, press `V` and click an exterior wall away from the windows.
    - Expected: "Standard für Außenwand: Außenwand", 3 layers (plaster, 33,5 cm Hochlochziegel W 700, light render), U ≈ 0,610 W/m²K, no condensation, no thickness hint (36,5 cm both).
 4. Click a window.
@@ -28,6 +28,10 @@ Open project files from stage 2 load as before. They are migrated to schema v3 a
 8. Click "Eigenes Produkt anlegen", enter a product from a real data sheet (name, λ, μ, source), and save.
    - Expected: it becomes the layer's material. It appears under "Eigenes Produkt" in the storey panel (nothing selected), survives a page reload, and can be exported to a file and imported again.
 
+2b. Try a case with condensation: on the exterior wall, add a layer "Bitumen" (it goes to the outside).
+
+- Expected: the dew-point line rises until it touches the temperature line; red dots and "Tauwasser" mark where. Undo with Ctrl+Z.
+
 **C. Your house: compare with ubakus.de or a data sheet**
 
 9. Enter your real exterior wall, roof (or top ceiling) and ground floor. Can you find the products? Which ones are missing?
@@ -36,7 +40,7 @@ Open project files from stage 2 load as before. They are migrated to schema v3 a
     - Report our Glaser result next to ubakus' "Tauwasser" result (condensate amount, dries out yes/no).
 11. Optional: the demo roof and wall from steps 2–3 in ubakus (λ: Gipsplatte 0,25, Glaswolle 0,036, Holz 0,13, Holzfaserplatte 0,042; Gipsputz 0,43, Hochlochziegel W 0,24, Leichtputz 0,38).
 
-**Report back:** pass or fail for each step, the U-value comparisons from step 10 (with the construction), products you were missing, and anything that felt clumsy. The layer editor in the narrow right panel is a first version, so say if a wider dialog would be better.
+**Report back:** pass or fail for each step, the U-value comparisons from step 10 (with the construction), products you were missing, and anything that felt clumsy. The right panel can be widened by dragging its left edge; say if the layer editor still needs more room.
 
 ## Results
 

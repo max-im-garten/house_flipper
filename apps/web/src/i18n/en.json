@@ -175,7 +175,25 @@
     "total": "Total thickness",
     "wallMismatch": "Wall thickness in plan: {{wall}} – construction: {{layers}}",
     "applyThickness": "Apply wall thickness",
-    "sectionTitle": "Cross-section"
+    "sectionTitle": "Cross-section",
+    "section": {
+      "view": {
+        "temperature": "Temperature",
+        "glaser": "Glaser diagram"
+      },
+      "legendTemperature": "Temperature",
+      "legendDewPoint": "Dew point",
+      "legendPSat": "Saturation pressure p_sat",
+      "legendP": "Vapour pressure p",
+      "legendCondensation": "Condensate",
+      "explainTemperature": "Winter design case per DIN 4108-3: inside 20 °C / 50 %, outside −5 °C / 80 %. If the dew point stays below the temperature everywhere, no condensate forms; where the lines touch, it does.",
+      "explainGlaser": "Glaser method (DIN 4108-3 Annex A), condensation period. Layers drawn by their diffusion resistance s_d. Where the vapour pressure p touches the saturation pressure p_sat, condensate forms.",
+      "boundaryTitle": "{{theta}} °C, dew point {{dew}} °C",
+      "glaserBoundaryTitle": "s_d = {{sd}} m: p_sat {{pSat}} Pa, p {{p}} Pa",
+      "condensateAt": "Condensate: {{amount}} g/m² in the condensation period",
+      "sdAxis": "s_d → (total {{sd}} m)",
+      "pressureAxis": "p in Pa ↑"
+    }
   },
   "ventilation": {
     "unventilated": "still",

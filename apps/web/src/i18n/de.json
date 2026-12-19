@@ -175,7 +175,25 @@
     "total": "Gesamtdicke",
     "wallMismatch": "Wanddicke im Grundriss: {{wall}} – Aufbau: {{layers}}",
     "applyThickness": "Wanddicke übernehmen",
-    "sectionTitle": "Querschnitt"
+    "sectionTitle": "Querschnitt",
+    "section": {
+      "view": {
+        "temperature": "Temperatur",
+        "glaser": "Glaser-Diagramm"
+      },
+      "legendTemperature": "Temperatur",
+      "legendDewPoint": "Taupunkt",
+      "legendPSat": "Sättigungsdampfdruck p_sat",
+      "legendP": "Wasserdampfdruck p",
+      "legendCondensation": "Tauwasser",
+      "explainTemperature": "Winter-Bemessungsfall nach DIN 4108-3: innen 20 °C / 50 %, außen −5 °C / 80 %. Liegt der Taupunkt überall unter der Temperatur, fällt kein Tauwasser aus; berühren sich die Linien, bildet sich dort Tauwasser.",
+      "explainGlaser": "Glaser-Verfahren (DIN 4108-3 Anhang A), Tauperiode. Schichten nach ihrem Diffusionswiderstand s_d gezeichnet. Wo der Dampfdruck p den Sättigungsdampfdruck p_sat berührt, fällt Tauwasser aus.",
+      "boundaryTitle": "{{theta}} °C, Taupunkt {{dew}} °C",
+      "glaserBoundaryTitle": "s_d = {{sd}} m: p_sat {{pSat}} Pa, p {{p}} Pa",
+      "condensateAt": "Tauwasser: {{amount}} g/m² in der Tauperiode",
+      "sdAxis": "s_d → (gesamt {{sd}} m)",
+      "pressureAxis": "p in Pa ↑"
+    }
   },
   "ventilation": {
     "unventilated": "ruhend",

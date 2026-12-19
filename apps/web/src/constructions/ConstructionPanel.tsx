@@ -13,7 +13,7 @@ import {
   type ElementRef,
 } from './constructionCommands';
 import { computeConstruction } from './constructionResult';
-import { CrossSection } from './CrossSection';
+import { CrossSection } from './section/CrossSection';
 import { LayerStackEditor } from './LayerStackEditor';
 import { ResultView } from './ResultView';
 

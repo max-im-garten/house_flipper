@@ -8,7 +8,7 @@
 - `packages/materials-db`: catalogue parsed from the seed CSVs (132 generic materials, 46 products, 23 windows, 42 sources). Query API: text (umlaut-tolerant), category, origin, λ range. Missing c and a few clear μ values are filled from DIN EN ISO 10456 group values and marked. μ pairs are stored as {min, max}; Glaser uses max. A seed-integrity test lists every remaining gap.
 - Model schema v3: constructions (layers inside → outside, inhomogeneous part, air-layer ventilation), defaults per element kind, overrides for walls, floor slabs, top ceiling and roof. Window product and manual U on openings. Migration 2 → 3.
 - `packages/physics`: U-value per DIN EN ISO 6946:2018 (surface resistances by direction, air layers Table 8, unventilated/slightly/well ventilated, upper/lower limit), flat-rate ΔU_WB, Glaser per DIN 4108-3:2018 Annex A (p_sat per ISO 13788, condensation planes, evaporation, 1.0/0.5 kg/m² limits).
-- Web: construction panel in the wall, roof and storey inspectors. Default vs own construction, layer editor (add/remove/reorder, thickness, inhomogeneous share, ventilation), material picker with filters, live U-value, U incl. ΔU_WB, Glaser verdict, cross-section with temperature line, wall-thickness hint. Window product and manual U-value in the opening inspector. Own products in IndexedDB with JSON export/import. The demo house has constructions for all element kinds and window products.
+- Web: construction panel in the wall, roof and storey inspectors. Default vs own construction, layer editor (add/remove/reorder, thickness, inhomogeneous share, ventilation), material picker with filters, live U-value, U incl. ΔU_WB, Glaser verdict, cross-section with temperature (red → blue) and dew point over the thickness, switchable to the Glaser diagram over s_d, wall-thickness hint. Window product and manual U-value in the opening inspector. Own products in IndexedDB with JSON export/import. The demo house has constructions for all element kinds and window products.
 - Tests: 218 unit tests, 13 Playwright E2E (3 new: wall construction flow, λ filter + own product, demo U-values).
 
 ## Open / next
@@ -30,7 +30,8 @@
 
 ## Known issues
 
-- Stage 3: the layer editor sits in the narrow right panel (widened to 24 rem). A dialog may suit long constructions better (asking in HF).
+- Stage 3: the right panel is resizable by dragging its left edge (width remembered); a separate dialog for long constructions only if HF asks for it.
+- The Glaser diagram over s_d squeezes all other layers when a vapour-tight layer (s_d 1500 m) is present; a log or broken axis would help.
 - Stage 3: several Glaser condensation planes are each evaporated independently, which is an approximation. Insulation counts as non-capillary for the 0.5 kg/m² limit, which is on the safe side for wood fibre and cellulose.
 - Stage 3: wall `thickness_m` and the construction's layer total are independent. The inspector shows a hint and a button to apply the layer total.
 

@@ -28,6 +28,9 @@ export type Tool = 'select' | 'wall' | 'window' | 'door';
 
 export type ViewMode = '2d' | '3d' | 'split';
 
+/** Cross-section chart: temperature and dew point over thickness, or the Glaser diagram over sd. */
+export type SectionView = 'temperature' | 'glaser';
+
 /** Which storeys the 3D view shows: all, up to the active one, or a horizontal section through it. */
 export type View3DScope = 'all' | 'upToActive' | 'section';
 
@@ -55,6 +58,8 @@ interface ProjectState {
   readonly drawing: Drawing;
   readonly viewMode: ViewMode;
   readonly view3dScope: View3DScope;
+  readonly sectionView: SectionView;
+  readonly setSectionView: (view: SectionView) => void;
   /** Incremented whenever the whole project is replaced, so views can re-frame it. */
   readonly projectEpoch: number;
   readonly setViewMode: (mode: ViewMode) => void;
@@ -99,6 +104,8 @@ export const useProjectStore = create<ProjectState>()((set, get) => ({
   drawing: IDLE_DRAWING,
   viewMode: 'split',
   view3dScope: 'all',
+  sectionView: 'temperature',
+  setSectionView: (sectionView) => set({ sectionView }),
   projectEpoch: 0,
   setViewMode: (viewMode) => set({ viewMode }),
   setView3DScope: (view3dScope) => set({ view3dScope }),
