@@ -15,6 +15,7 @@ import {
   type Vec2,
   type WallKind,
 } from '@hf/model';
+import { withDemoConstructions, withDemoWindows } from './demoConstructions';
 import { placeOpeningAt, type OpeningSize } from './placeOpeningAt';
 
 /** Translates an i18n key; injected so the builder stays free of the i18n setup. */
@@ -111,7 +112,7 @@ function buildStorey(storey: Storey, plan: StoreyPlan, t: Translate): Storey {
   }
   for (const r of plan.rooms) s = addRoomMeta(s, r.at, t(r.nameKey), r.use).storey;
   for (const o of plan.openings) s = placeOpeningAt(s, o.at, o.kind, o.size);
-  return s;
+  return withDemoWindows(s);
 }
 
 /** A typical German detached house: ground floor plus converted attic with a gable roof. */
@@ -122,7 +123,8 @@ export function buildDemoHouse(t: Translate): Project {
   const groundBuilt = buildStorey(ground, GROUND_FLOOR, t);
   const withGround = updateStorey(base, ground.id, () => groundBuilt);
   const added = addStoreyOnTop(withGround, t('demo.attic'));
-  return updateStorey(added.project, added.storeyId, (attic) =>
+  const house = updateStorey(added.project, added.storeyId, (attic) =>
     setRoof(buildStorey(copyExteriorWalls(groundBuilt, attic), ATTIC, t), ATTIC_ROOF),
   );
+  return withDemoConstructions(house, (kind) => t(`elementKind.${kind}`));
 }

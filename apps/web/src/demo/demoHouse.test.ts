@@ -1,6 +1,8 @@
 import { detectRooms } from '@hf/geometry';
 import { parseProject, serializeProject } from '@hf/model';
+import { seedCatalogue } from '@hf/materials-db';
 import { describe, expect, it } from 'vitest';
+import { computeConstruction } from '../constructions/constructionResult';
 import { buildDemoHouse } from './demoHouse';
 
 const house = buildDemoHouse((key) => key);
@@ -35,5 +37,31 @@ describe('buildDemoHouse', () => {
   it('survives a save/open round trip', () => {
     const result = parseProject(serializeProject(house));
     expect(result.ok && result.project).toEqual(house);
+  });
+
+  it('has plausible default constructions that compute out of the box', () => {
+    const cat = seedCatalogue();
+    const u = (kind: keyof typeof house.defaultConstructions) => {
+      const id = house.defaultConstructions[kind];
+      const c = id ? house.constructions[id] : undefined;
+      return c ? computeConstruction(c, cat) : undefined;
+    };
+    expect(u('exteriorWall')?.u?.U_W_m2K).toBeCloseTo(0.61, 2);
+    expect(u('roof')?.u?.U_W_m2K).toBeGreaterThan(0.15);
+    expect(u('roof')?.u?.U_W_m2K).toBeLessThan(0.22);
+    expect(u('exteriorWall')?.glaser?.verdict).toBe('noCondensation');
+    expect(u('roof')?.glaser?.verdict).toBe('noCondensation');
+    for (const kind of ['interiorWall', 'groundFloor', 'intermediateFloor'] as const) {
+      expect(u(kind)?.problems).toEqual([]);
+    }
+  });
+
+  it('gives every window a catalogue product', () => {
+    const windows = house.storeys
+      .flatMap((s) => Object.values(s.openings))
+      .filter((o) => o.kind === 'window');
+    expect(windows.every((w) => seedCatalogue().window(w.windowId ?? '')?.Uw_W_m2K === 1.5)).toBe(
+      true,
+    );
   });
 });
