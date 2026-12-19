@@ -31,6 +31,10 @@ export interface DetectedRoom {
 /** Faces at or below this centre-line area are the unbounded face of a component. */
 const MIN_ROOM_AREA_M2 = 1e-9;
 
+/** Room key from its boundary wall IDs (see DetectedRoom.key). */
+export const roomKeyOf = (wallIds: readonly WallId[]): string =>
+  [...new Set(wallIds)].sort().join('|');
+
 const ccw = (points: readonly Vec2[]): Vec2[] =>
   signedArea_m2(points) < 0 ? [...points].reverse() : [...points];
 
@@ -89,7 +93,7 @@ function buildRoom(storey: Storey, face: Face, islands: readonly Island[]): Dete
   const sum = (polys: readonly (readonly Vec2[])[]): number =>
     polys.reduce((s, p) => s + area_m2(p), 0);
   return {
-    key: [...new Set(wallIds)].sort().join('|'),
+    key: roomKeyOf(wallIds),
     wallIds,
     centerline: [...face.points],
     inner,
