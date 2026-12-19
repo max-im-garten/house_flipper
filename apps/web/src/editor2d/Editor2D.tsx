@@ -8,12 +8,14 @@ import { DrawingLayer } from './layers/DrawingLayer';
 import { GridLayer } from './layers/GridLayer';
 import { OpeningLayer } from './layers/OpeningLayer';
 import { RoomLayer } from './layers/RoomLayer';
+import { RoomPreview } from './layers/RoomPreview';
 import { UnderlayLayer } from './layers/UnderlayLayer';
 import { WallLayer } from './layers/WallLayer';
 import { useEditorKeys } from './useEditorKeys';
 import { useFitOnLoad } from './useFitOnLoad';
 import { useElementSize } from './useElementSize';
 import { usePointerTools } from './usePointerTools';
+import { useRoomPreview } from './roomTool';
 import { useRooms } from './useRooms';
 import { useViewport } from './useViewport';
 
@@ -117,6 +119,7 @@ type CanvasProps = Parameters<typeof usePointerTools>[0] & {
 function EditorCanvas(props: CanvasProps) {
   const { svgRef, width, height, underlay, rooms, vp, tool, wallKind, selection, drawing } = props;
   const pointer = usePointerTools(props);
+  const roomPreview = useRoomPreview(pointer.cursor?.point ?? null);
   const storey = pointer.shownStorey;
   return (
     <svg
@@ -155,6 +158,7 @@ function EditorCanvas(props: CanvasProps) {
         }
       />
       {tool === 'select' && <CornerLayer storey={storey} viewport={vp.viewport} />}
+      {roomPreview && <RoomPreview viewport={vp.viewport} plan={roomPreview} />}
       <DrawingLayer
         viewport={vp.viewport}
         cursor={pointer.cursor}

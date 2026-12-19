@@ -7,6 +7,7 @@ import { snapPoint, type SnapResult } from './snapping';
 import { useDrag } from './useDrag';
 import type { ViewportControls } from './useViewport';
 import { toWorld } from './viewport';
+import { placeRoom } from './roomTool';
 import { wallCancel, wallClick } from './wallTool';
 
 const SNAP_RADIUS_PX = 10;
@@ -66,6 +67,7 @@ export function usePointerTools({ storey, underlay, rooms, vp, spaceDown, cursor
     if (e.button !== 0) return;
     const tool = useProjectStore.getState().tool;
     if (tool === 'wall') return wallClick(snapAt(world));
+    if (tool === 'room') return placeRoom(snapAt(world).point);
     if (isOpeningTool(tool)) {
       const target = wallTargetAt(storey, world, tolerance_m);
       if (target) placeOpening(tool, target);
@@ -80,7 +82,7 @@ export function usePointerTools({ storey, underlay, rooms, vp, spaceDown, cursor
     const world = toWorld(vp.viewport, screen);
     if (drag.active) return setCursor(drag.move(world));
     const tool = useProjectStore.getState().tool;
-    const snap = tool === 'wall' ? snapAt(world) : null;
+    const snap = tool === 'wall' || tool === 'room' ? snapAt(world) : null;
     setCursor(snap);
     setHover(isOpeningTool(tool) ? (wallTargetAt(storey, world, tolerance_m) ?? null) : null);
     cursorRef.current = snap?.point ?? null;

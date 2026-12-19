@@ -22,6 +22,7 @@ export function useGlobalShortcuts(): void {
       } else if (!e.ctrlKey && !e.metaKey && !e.altKey && s.drawing.from === null) {
         if (key === 'v') s.setTool('select');
         if (key === 'w') s.setTool('wall');
+        if (key === 'r') s.setTool('room');
         if (key === 'f') s.setTool('window');
         if (key === 't') s.setTool('door');
       }

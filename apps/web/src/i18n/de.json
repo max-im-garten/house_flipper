@@ -14,7 +14,9 @@
     "wall": "Wand",
     "window": "Fenster",
     "door": "Tür",
-    "title": "Werkzeuge"
+    "title": "Werkzeuge",
+    "room": "Raum",
+    "roomSize": "Innenmaß B × T (m)"
   },
   "wallKind": {
     "exterior": "Außenwand",
@@ -32,7 +34,8 @@
     "wall": "Klicken, um eine Wand zu beginnen",
     "wallDrawing": "Klicken setzt die nächste Ecke · Länge tippen (z. B. 5,24 oder 250cm) + Enter · Klick auf Ecke/Wand oder Esc beendet",
     "window": "Auf eine Wand klicken, um ein Fenster zu setzen (Standard 1,01 × 1,385 m, Brüstung 90 cm)",
-    "door": "Auf eine Wand klicken, um eine Tür zu setzen (Standard 0,885 × 2,01 m)"
+    "door": "Auf eine Wand klicken, um eine Tür zu setzen (Standard 0,885 × 2,01 m)",
+    "room": "Innenmaß links eingeben, dann klicken: die Ecke unten links des Raums (auf vorhandenen Wänden wird deren Innenseite verwendet)."
   },
   "wall": {
     "title": "Wand",

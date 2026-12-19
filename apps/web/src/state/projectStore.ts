@@ -25,7 +25,7 @@ import { syncWallLayout } from '@hf/geometry';
 import { create } from 'zustand';
 import { i18n } from '../i18n/setup';
 
-export type Tool = 'select' | 'wall' | 'window' | 'door';
+export type Tool = 'select' | 'wall' | 'room' | 'window' | 'door';
 
 export type ViewMode = '2d' | '3d' | 'split';
 

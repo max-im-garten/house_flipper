@@ -34,7 +34,7 @@ test('draws a 10 × 8 m house and detects one room with the correct net area', a
   await openEditor2D(page);
   await drawRectangle(page, '10', '8');
   await expect(page.getByTestId('room-count')).toHaveText('1');
-  // (10 − 0.365) × (8 − 0.365) = 73.56 m²
+  // The drawn lines are the inner faces of exterior walls: 10 × 8 = 80 m²
   await expect(page.getByTestId('room-area')).toHaveText('80,00 m²');
 });
 

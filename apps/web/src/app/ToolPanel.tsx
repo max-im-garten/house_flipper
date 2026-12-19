@@ -2,10 +2,12 @@ import type { WallKind } from '@hf/model';
 import { useTranslation } from 'react-i18next';
 import { useShallow } from 'zustand/react/shallow';
 import { useProjectStore, type Tool } from '../state/projectStore';
+import { RoomSizeInput } from './RoomSizeInput';
 
 const TOOLS: readonly { tool: Tool; key: string }[] = [
   { tool: 'select', key: 'V' },
   { tool: 'wall', key: 'W' },
+  { tool: 'room', key: 'R' },
   { tool: 'window', key: 'F' },
   { tool: 'door', key: 'T' },
 ];
@@ -38,7 +40,8 @@ export function ToolPanel() {
           >
             {t(`tool.${k}`)} <span className="text-xs opacity-60">{key}</span>
           </button>
-          {k === 'wall' && tool === 'wall' && (
+          {k === 'room' && tool === 'room' && <RoomSizeInput />}
+          {(k === 'wall' || k === 'room') && tool === k && (
             <div className="mt-1 ml-2 flex gap-1 border-l-2 border-slate-300 pl-1">
               {KINDS.map((kind) => (
                 <button
