@@ -1,6 +1,7 @@
 import type { EnergyAnalysis } from '@hf/energy';
 import { useTranslation } from 'react-i18next';
 import { ReadOnly } from '../inspector/fields';
+import { classValue } from './classValue';
 import { EfficiencyScale } from './EfficiencyScale';
 import { fmtDec, fmtInt } from './energyFormat';
 import { RoomLoadTable } from './RoomLoadTable';
@@ -93,7 +94,12 @@ function BuildingFigures({ a }: { readonly a: EnergyAnalysis }) {
 }
 
 /** The results dashboard of the energy tab. */
-export function EnergyResults({ analysis: a }: { readonly analysis: EnergyAnalysis }) {
+export function EnergyResults(props: {
+  readonly analysis: EnergyAnalysis;
+  /** Analysis after the enabled measures, if any. */
+  readonly after?: EnergyAnalysis | undefined;
+}) {
+  const a = props.analysis;
   const { t } = useTranslation();
   const ref = a.reference;
   return (
@@ -107,6 +113,7 @@ export function EnergyResults({ analysis: a }: { readonly analysis: EnergyAnalys
       <EfficiencyScale
         value={a.efficiencyClass}
         finalEnergy_kWh_m2a={ref.system.finalEnergyTotal_kWh / a.netFloorArea_m2}
+        after={props.after && classValue(props.after)}
       />
       <BuildingFigures a={a} />
       <h3 className="mt-4 mb-2 font-semibold">{t('energy.rooms.title')}</h3>

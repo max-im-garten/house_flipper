@@ -27,7 +27,7 @@ export function EnergyPanel() {
               <MeasuresComparison before={analysis} after={withMeasures} />
             </>
           )}
-          <EnergyResults analysis={analysis} />
+          <EnergyResults analysis={analysis} after={withMeasures} />
         </>
       ) : (
         <p className="mb-3 text-slate-500" data-testid="energy-empty">

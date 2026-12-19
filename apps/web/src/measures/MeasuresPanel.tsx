@@ -2,6 +2,8 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ElementList } from '../elements/ElementList';
 import { elementGroups } from '../elements/elementRows';
+import { EfficiencyScale } from '../energy/EfficiencyScale';
+import { classValue } from '../energy/classValue';
 import { MeasuresComparison } from '../energy/MeasuresComparison';
 import { useEnergyAnalysis, useMeasuresAnalysis } from '../energy/useEnergyAnalysis';
 import { selectionKeys } from '../state/elementSelection';
@@ -25,7 +27,12 @@ export function MeasuresPanel() {
   return (
     <div data-testid="measures-panel">
       <h2 className="mb-2 font-semibold">{t('measures.title')}</h2>
-      {after && before.heatedVolume_m3 > 0 && <MeasuresComparison before={before} after={after} />}
+      {after && before.heatedVolume_m3 > 0 && (
+        <>
+          <EfficiencyScale {...classValue(before)} after={classValue(after)} />
+          <MeasuresComparison before={before} after={after} />
+        </>
+      )}
       <MeasureList />
       {rows.length > 0 ? (
         <NewMeasureForm rows={rows} />

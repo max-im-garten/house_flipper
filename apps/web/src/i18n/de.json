@@ -398,7 +398,8 @@
       "envelope": "Hüllfläche",
       "compactness": "Kompaktheit",
       "transmission": "Wärmeverlust der Hülle",
-      "ventilationLoss": "Lüftungswärmeverlust"
+      "ventilationLoss": "Lüftungswärmeverlust",
+      "classAfter": "▲ mit Maßnahmen: {{value}} ({{kWh}} kWh/m²a)"
     },
     "rooms": {
       "title": "Heizlast",

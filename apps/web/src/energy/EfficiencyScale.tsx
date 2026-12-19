@@ -17,11 +17,38 @@ const COLOUR: Readonly<Record<EfficiencyClass, string>> = {
   H: '#b91c1c',
 };
 
-/** The GEG efficiency class scale A+ … H with the building's class highlighted. */
-export function EfficiencyScale(props: {
+/** Marker row under the scale: the class after the enabled measures. */
+function AfterMarker({ after }: { readonly after: ClassValue }) {
+  const { t } = useTranslation();
+  return (
+    <>
+      <div className="flex gap-0.5 text-center text-xs leading-none text-slate-700" aria-hidden>
+        {CLASSES.map((c) => (
+          <span key={c} className="flex-1">
+            {c === after.value ? '▲' : ''}
+          </span>
+        ))}
+      </div>
+      <p className="mt-0.5 text-right text-xs" data-testid="energy-class-after">
+        {t('energy.result.classAfter', {
+          value: after.value,
+          kWh: fmtInt(after.finalEnergy_kWh_m2a),
+        })}
+      </p>
+    </>
+  );
+}
+
+export interface ClassValue {
   readonly value: EfficiencyClass;
   readonly finalEnergy_kWh_m2a: number;
-}) {
+}
+
+/**
+ * The GEG efficiency class scale A+ … H with the building's class highlighted, and optionally
+ * the class after the planned measures (dashed frame and marker).
+ */
+export function EfficiencyScale(props: ClassValue & { readonly after?: ClassValue | undefined }) {
   const { t } = useTranslation();
   return (
     <div className="mb-3">
@@ -38,10 +65,16 @@ export function EfficiencyScale(props: {
       >
         {CLASSES.map((c) => {
           const active = c === props.value;
+          const after = c === props.after?.value && !active;
+          const look = active
+            ? 'py-1.5 text-base ring-2 ring-slate-900'
+            : after
+              ? 'py-1.5 text-base outline-2 outline-offset-1 outline-slate-900 outline-dashed'
+              : 'py-0.5 text-xs opacity-45';
           return (
             <span
               key={c}
-              className={`flex-1 rounded-sm text-center font-semibold text-white ${active ? 'py-1.5 text-base ring-2 ring-slate-900' : 'py-0.5 text-xs opacity-45'}`}
+              className={`flex-1 rounded-sm text-center font-semibold text-white ${look}`}
               style={{ backgroundColor: COLOUR[c] }}
               data-testid={active ? 'energy-class' : undefined}
             >
@@ -50,6 +83,7 @@ export function EfficiencyScale(props: {
           );
         })}
       </div>
+      {props.after && <AfterMarker after={props.after} />}
     </div>
   );
 }

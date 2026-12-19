@@ -27,8 +27,11 @@ test('plans wall insulation as a measure and shows its effect against the Bestan
   await expect(comparison.getByTestId('summary-delta').first()).toContainText('−');
   await expect(page.getByTestId('room-area')).toHaveText(areas);
 
+  await expect(page.getByTestId('energy-class-after')).toContainText('mit Maßnahmen');
+
   await page.getByTestId('panel-tab-energy').click();
   await expect(page.getByTestId('measures-comparison')).toBeVisible();
+  await expect(page.getByTestId('energy-class-after')).toBeVisible();
 
   await page.getByTestId('panel-tab-measures').click();
   await page.getByTestId('measure-enabled').click();
