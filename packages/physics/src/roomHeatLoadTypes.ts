@@ -1,5 +1,4 @@
 import type { VentilationKind } from '@hf/model';
-// Structurally identical to VentilationKind in @hf/model (not on this branch yet; the main session unifies).
 
 export interface RoomSurface {
   readonly area_m2: number;
