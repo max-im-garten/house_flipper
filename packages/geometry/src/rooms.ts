@@ -10,13 +10,13 @@ export interface DetectedRoom {
   readonly key: string;
   /** Boundary walls in traversal order. */
   readonly wallIds: readonly WallId[];
-  /** Centre-line polygon, counter-clockwise. */
+  /** Polygon of the drawn wall lines, counter-clockwise. */
   readonly centerline: readonly Vec2[];
-  /** Net (clear) floor polygon: centre line offset inward by half the thickness of each wall, CCW. */
+  /** Net (clear) floor polygon: drawn lines offset by each wall's width on the room side, CCW. */
   readonly inner: readonly Vec2[];
-  /** Outer footprint polygons (offset outward by half thickness, CCW) of free-standing parts inside the room. */
+  /** Outer footprint polygons (drawn lines offset outward by the wall widths, CCW) of free-standing parts inside the room. */
   readonly holes: readonly (readonly Vec2[])[];
-  /** Centre-line polygon area minus hole centre-line areas. */
+  /** Area of the drawn-line polygon minus the drawn-line areas of holes. */
   readonly grossArea_m2: number;
   /** Inner area minus hole footprint areas. */
   readonly netArea_m2: number;

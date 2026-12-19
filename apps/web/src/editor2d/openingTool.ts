@@ -7,6 +7,8 @@ import {
   type Storey,
   type Vec2,
   type WallId,
+  wallLeft_m,
+  wallRight_m,
 } from '@hf/model';
 import { useProjectStore } from '../state/projectStore';
 
@@ -24,7 +26,8 @@ export function wallTargetAt(storey: Storey, p: Vec2, tolerance_m: number): Wall
     const b = storey.corners[w.endId];
     if (!a || !b) continue;
     const d = distanceToSegment(p, a, b);
-    if (d > tolerance_m + w.thickness_m / 2 || (best && d >= best.d)) continue;
+    if (d > tolerance_m + Math.max(wallLeft_m(w), wallRight_m(w)) || (best && d >= best.d))
+      continue;
     best = { d, target: { wallId: w.id, center_m: projectOnSegment(p, a, b) * distance(a, b) } };
   }
   return best?.target;

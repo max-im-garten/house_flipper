@@ -1,6 +1,6 @@
 import type { Storey } from '@hf/model';
 import { toScreen, type Viewport } from '../viewport';
-import { wallOutline } from '../wallOutline';
+import { useWallOutlines } from '../wallOutline';
 
 interface Props {
   readonly storey: Storey;
@@ -12,10 +12,11 @@ interface Props {
  * Opaque fill on purpose: translucent outlines would darken where walls overlap at joints.
  */
 export function UnderlayLayer({ storey, viewport }: Props) {
+  const outlines = useWallOutlines(storey);
   return (
     <g className="pointer-events-none" data-testid="underlay">
       {Object.values(storey.walls).map((wall) => {
-        const outline = wallOutline(storey, wall);
+        const outline = outlines.get(wall.id);
         if (!outline) return null;
         const points = outline
           .map((p) => toScreen(viewport, p))

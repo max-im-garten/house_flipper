@@ -7,6 +7,8 @@ import {
   segmentIntersection,
   type Storey,
   type Vec2,
+  wallLeft_m,
+  wallRight_m,
 } from '@hf/model';
 
 /** `underlay` = a corner of the storey below (a guide only: it doesn't connect to anything). */
@@ -69,7 +71,7 @@ function snapToWall(storey: Storey, p: Vec2, opts: SnapOptions): SnapResult | un
     const a = storey.corners[w.startId];
     const b = storey.corners[w.endId];
     if (!a || !b) continue;
-    const reach = opts.tolerance_m + w.thickness_m / 2;
+    const reach = opts.tolerance_m + Math.max(wallLeft_m(w), wallRight_m(w));
     const d = distanceToSegment(p, a, b);
     if (d > reach || (best && d >= best.d)) continue;
     best = { d, point: wallPoint(a, b, p, reach, opts) };

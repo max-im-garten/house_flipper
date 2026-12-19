@@ -1,3 +1,4 @@
+import { syncWallLayout } from '@hf/geometry';
 import {
   addRoomMeta,
   addWall,
@@ -131,5 +132,5 @@ export function buildDemoHouse(t: Translate): Project {
     setRoof(buildStorey(copyExteriorWalls(groundBuilt, attic), ATTIC, t), ATTIC_ROOF),
   );
   const built = withDemoConstructions(house, (kind) => t(`elementKind.${kind}`));
-  return updateEnergySettings(built, DEMO_SITE);
+  return syncWallLayout(updateEnergySettings(built, DEMO_SITE));
 }

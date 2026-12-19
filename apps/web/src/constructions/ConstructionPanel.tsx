@@ -1,4 +1,10 @@
-import { updateConstruction, type Construction, type ConstructionId } from '@hf/model';
+import {
+  hasReferenceLine,
+  stackOf,
+  updateConstruction,
+  type Construction,
+  type ConstructionId,
+} from '@hf/model';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CommitInput, Field, inputClass } from '../inspector/fields';
@@ -20,13 +26,7 @@ import { ResultView } from './ResultView';
 const DEFAULT_VALUE = '';
 
 /** Construction of one element: choose/default/copy, edit layers, see U-value and Glaser. */
-export function ConstructionPanel({
-  elementRef,
-  footer,
-}: {
-  readonly elementRef: ElementRef;
-  readonly footer?: (c: Construction) => React.ReactNode;
-}) {
+export function ConstructionPanel({ elementRef }: { readonly elementRef: ElementRef }) {
   const { t } = useTranslation();
   const project = useProjectStore(selectProject);
   const apply = useProjectStore((s) => s.apply);
@@ -39,7 +39,7 @@ export function ConstructionPanel({
       <h3 className="mb-2 font-semibold">{t('construction.title')}</h3>
       <ConstructionSelect elementRef={elementRef} />
       {c ? (
-        <ConstructionEditor construction={c} isDefault={info.ownId === undefined} footer={footer} />
+        <ConstructionEditor construction={c} isDefault={info.ownId === undefined} />
       ) : (
         <button
           type="button"
@@ -63,10 +63,10 @@ export function ConstructionPanel({
   );
 }
 
-function ConstructionEditor(props: {
+/** Name, result, cross-section and layer stack of one construction (shared by all its users). */
+export function ConstructionEditor(props: {
   readonly construction: Construction;
   readonly isDefault: boolean;
-  readonly footer: ((c: Construction) => React.ReactNode) | undefined;
 }) {
   const { t } = useTranslation();
   const apply = useProjectStore((s) => s.apply);
@@ -87,10 +87,23 @@ function ConstructionEditor(props: {
       </Field>
       <ResultView result={result} />
       <CrossSection layers={c.layers} catalogue={catalogue} glaser={result.glaser} />
-      {props.footer?.(c)}
       <LayerStackEditor
-        layers={c.layers}
-        onChange={(layers) => apply((p) => updateConstruction(p, c.id, { layers }))}
+        stack={stackOf(c)}
+        withReference={hasReferenceLine(c)}
+        sideLabels={
+          c.kind === 'interiorWall'
+            ? { a: t('wall.sideA'), b: t('wall.sideB') }
+            : { a: t('construction.inside'), b: t('construction.outside') }
+        }
+        onChange={({ layers, referenceIndex }) =>
+          apply((p) =>
+            updateConstruction(
+              p,
+              c.id,
+              hasReferenceLine(c) ? { layers, referenceIndex } : { layers },
+            ),
+          )
+        }
       />
     </>
   );

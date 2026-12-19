@@ -1,4 +1,14 @@
-import { dot, length, sub, type Opening, type Storey, type Vec2, type WallId } from '@hf/model';
+import {
+  dot,
+  length,
+  sub,
+  wallLeft_m,
+  wallRight_m,
+  type Opening,
+  type Storey,
+  type Vec2,
+  type WallId,
+} from '@hf/model';
 
 export interface WallMeshOptions {
   /** Wall top height above the storey floor at a plan point (default: storey.height_m everywhere). Used to fit walls under a roof. */
@@ -11,13 +21,15 @@ export interface WallMeshOptions {
 const MIN_HOLE_SIZE_M = 1e-3;
 const MERGE_TOLERANCE = 1e-6;
 
-/** Local frame of a wall: s runs along the centre line from the start corner. */
+/** Local frame of a wall: s runs along the drawn line from the start corner. */
 export interface WallFrame {
   readonly start: Vec2;
   readonly dir: Vec2;
   readonly left: Vec2;
   readonly length_m: number;
-  readonly half_m: number;
+  /** Wall width left and right of the drawn line. */
+  readonly left_m: number;
+  readonly right_m: number;
 }
 
 /** A rectangular hole in s (along the wall) and z (above the storey floor). */
@@ -42,15 +54,20 @@ export function wallFrame(storey: Storey, wallId: WallId): WallFrame | undefined
     dir,
     left: { x: -dir.y, y: dir.x },
     length_m: len,
-    half_m: wall.thickness_m / 2,
+    left_m: wallLeft_m(wall),
+    right_m: wallRight_m(wall),
   };
 }
 
-/** Plan point at s along the centre line, shifted by `side` x half thickness to the left (+1) or right (-1). */
+/**
+ * Plan point at s along the drawn line, on the left face (+1), the right face (−1) or the
+ * middle of the wall body (0).
+ */
 export function framePoint(f: WallFrame, s_m: number, side: -1 | 0 | 1 = 0): Vec2 {
+  const offset_m = side === 1 ? f.left_m : side === -1 ? -f.right_m : (f.left_m - f.right_m) / 2;
   return {
-    x: f.start.x + f.dir.x * s_m + f.left.x * side * f.half_m,
-    y: f.start.y + f.dir.y * s_m + f.left.y * side * f.half_m,
+    x: f.start.x + f.dir.x * s_m + f.left.x * offset_m,
+    y: f.start.y + f.dir.y * s_m + f.left.y * offset_m,
   };
 }
 

@@ -9,7 +9,7 @@ function direction(a: Vec2, b: Vec2): Vec2 {
 }
 
 /**
- * Offsets a face boundary to the left of its walk direction by half the thickness of each edge
+ * Offsets a face boundary to the left of its walk direction by each wall's width on that side
  * (inward for bounded faces, outward for the unbounded face of a component). Consecutive offset
  * lines are intersected (mitre joins). Where they are parallel (collinear continuation, or the
  * tip of a dangling wall) both offset end points are emitted, which yields a flat cap or a
@@ -27,8 +27,8 @@ export function offsetFace(face: Face): Vec2[] {
     const inn = edges[(i - 1 + edges.length) % edges.length] ?? out;
     const dIn = direction(inn.from, inn.to);
     const dOut = direction(out.from, out.to);
-    const hIn = inn.thickness_m / 2;
-    const hOut = out.thickness_m / 2;
+    const hIn = inn.side_m;
+    const hOut = out.side_m;
     const a = { x: out.from.x - dIn.y * hIn, y: out.from.y + dIn.x * hIn };
     const b = { x: out.from.x - dOut.y * hOut, y: out.from.y + dOut.x * hOut };
     const denom = cross(dIn, dOut);

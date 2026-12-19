@@ -12,7 +12,8 @@ type PickerTarget = 'main' | 'part' | null;
 interface LayerRowProps {
   readonly layer: Layer;
   readonly index: number;
-  readonly count: number;
+  readonly canMoveUp: boolean;
+  readonly canMoveDown: boolean;
   readonly onChange: (layer: Layer) => void;
   readonly onMove: (to: number) => void;
   readonly onRemove: () => void;
@@ -80,13 +81,13 @@ function LayerHeader(
       <IconButton
         label={t('construction.moveIn')}
         text="↑"
-        disabled={index === 0}
+        disabled={!props.canMoveUp}
         onClick={() => props.onMove(index - 1)}
       />
       <IconButton
         label={t('construction.moveOut')}
         text="↓"
-        disabled={index === props.count - 1}
+        disabled={!props.canMoveDown}
         onClick={() => props.onMove(index + 1)}
       />
       <IconButton label={t('construction.remove')} text="✕" onClick={props.onRemove} />
@@ -94,7 +95,7 @@ function LayerHeader(
   );
 }
 
-function IconButton(props: {
+export function IconButton(props: {
   readonly label: string;
   readonly text: string;
   readonly disabled?: boolean;

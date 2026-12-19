@@ -32,9 +32,10 @@ test('builds an exterior wall construction and shows U-value and Glaser result',
   await openEditor2D(page);
   const s = await drawHouse(page);
   await page.keyboard.press('v');
-  await page.mouse.click(s.x + 200, s.y);
+  await page.mouse.click(s.x + 200, s.y + 6); // wall body, outside the drawn inner face
   const panel = page.getByTestId('construction-panel');
   await expect(panel).toBeVisible();
+  const roomArea = await page.getByTestId('room-area').textContent();
   await page.getByTestId('create-construction').click();
 
   await addLayer(page, 'Kalkzement', '1,5');
@@ -47,8 +48,10 @@ test('builds an exterior wall construction and shows U-value and Glaser result',
   await expect(page.getByTestId('glaser-verdict')).toHaveText('Kein Tauwasser im Bauteil');
   await expect(page.getByTestId('cross-section').locator('rect')).toHaveCount(4);
 
-  // Layer total 40.5 cm differs from the drawn 36.5 cm wall
-  await expect(page.getByTestId('thickness-hint')).toContainText('40,5 cm');
+  // The wall takes the layer total, and the room keeps its inner size
+  await expect(page.getByTestId('wall-thickness')).toHaveText('40,5 cm');
+  await expect(page.getByTestId('reference-line')).toBeVisible();
+  await expect(page.getByTestId('room-area')).toHaveText(roomArea ?? '');
 
   // Moving a layer changes the order but not the U-value
   await page.getByRole('button', { name: 'Nach innen schieben' }).nth(2).click();
@@ -60,7 +63,7 @@ test('filters products by λ and adds an own product', async ({ page }) => {
   await openEditor2D(page);
   const s = await drawHouse(page);
   await page.keyboard.press('v');
-  await page.mouse.click(s.x + 200, s.y);
+  await page.mouse.click(s.x + 200, s.y + 6); // wall body, outside the drawn inner face
   await page.getByTestId('create-construction').click();
   await page.getByTestId('add-layer').click();
   await page.getByTestId('material-max-lambda').fill('0,025');

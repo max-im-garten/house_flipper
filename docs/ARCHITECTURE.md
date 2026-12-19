@@ -46,7 +46,9 @@ The energy analysis runs on the main thread (a few ms per run, deferred with
 
 ```
 src/app/          App shell: toolbar, storey list, file buttons, global shortcuts, autosave restore
-src/state/        Zustand store: undo history of the Project, active storey, tool, selection, drawing state
+src/state/        Zustand store: undo history of the Project, active storey, tool, selection, drawing state;
+                  every commit runs `syncWallLayout` (@hf/geometry) so wall thickness and side widths
+                  follow the constructions
 src/editor2d/     2D editor: Editor2D, layers/ (grid, underlay, rooms, walls, openings, corners,
                   drawing preview), pure helpers (viewport, snapping, lengthInput, wallOutline,
                   wallTool, openingTool) with tests

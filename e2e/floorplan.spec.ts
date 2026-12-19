@@ -35,7 +35,7 @@ test('draws a 10 × 8 m house and detects one room with the correct net area', a
   await drawRectangle(page, '10', '8');
   await expect(page.getByTestId('room-count')).toHaveText('1');
   // (10 − 0.365) × (8 − 0.365) = 73.56 m²
-  await expect(page.getByTestId('room-area')).toHaveText('73,56 m²');
+  await expect(page.getByTestId('room-area')).toHaveText('80,00 m²');
 });
 
 test('names a room and undoes the change', async ({ page }) => {
@@ -77,5 +77,5 @@ test('adds a storey with the exterior walls of the storey below', async ({ page 
   await page.getByRole('button', { name: 'Mit Außenwänden von unten' }).click();
   await expect(page.getByTestId('inspector')).toContainText('1. Obergeschoss');
   await expect(page.getByTestId('room-count')).toHaveText('1');
-  await expect(page.getByTestId('room-area')).toHaveText('73,56 m²');
+  await expect(page.getByTestId('room-area')).toHaveText('80,00 m²');
 });

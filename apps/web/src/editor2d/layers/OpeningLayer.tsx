@@ -4,6 +4,8 @@ import {
   length,
   scale,
   sub,
+  wallLeft_m,
+  wallRight_m,
   type Opening,
   type OpeningId,
   type OpeningKind,
@@ -22,8 +24,8 @@ interface Props {
 }
 
 interface Frame {
-  readonly a: Vec2; // opening start on the centre line
-  readonly b: Vec2; // opening end on the centre line
+  readonly a: Vec2; // opening start, in the middle of the wall body
+  readonly b: Vec2; // opening end, in the middle of the wall body
   readonly normal: Vec2; // unit normal of the wall
   readonly half_m: number; // half wall thickness
 }
@@ -40,10 +42,12 @@ function frameOf(
   const len = length(d);
   if (len === 0) return undefined;
   const dir = scale(d, 1 / len);
+  const normal = { x: -dir.y, y: dir.x };
+  const body = add(s, scale(normal, (wallLeft_m(wall) - wallRight_m(wall)) / 2));
   return {
-    a: add(s, scale(dir, o.center_m - o.width_m / 2)),
-    b: add(s, scale(dir, o.center_m + o.width_m / 2)),
-    normal: { x: -dir.y, y: dir.x },
+    a: add(body, scale(dir, o.center_m - o.width_m / 2)),
+    b: add(body, scale(dir, o.center_m + o.width_m / 2)),
+    normal,
     half_m: wall.thickness_m / 2,
   };
 }

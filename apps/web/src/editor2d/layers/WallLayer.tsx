@@ -1,6 +1,6 @@
 import type { Storey, Wall, WallId } from '@hf/model';
 import { toScreen, type Viewport } from '../viewport';
-import { wallOutline } from '../wallOutline';
+import { useWallOutlines } from '../wallOutline';
 
 interface Props {
   readonly storey: Storey;
@@ -11,10 +11,11 @@ interface Props {
 
 /** Walls as filled outlines. Each polygon carries data-wall-id for hit testing. */
 export function WallLayer({ storey, viewport, selectedId, interactive }: Props) {
+  const outlines = useWallOutlines(storey);
   return (
     <g>
       {drawOrder(storey).map((wall) => {
-        const outline = wallOutline(storey, wall);
+        const outline = outlines.get(wall.id);
         if (!outline) return null;
         const points = outline
           .map((p) => toScreen(viewport, p))

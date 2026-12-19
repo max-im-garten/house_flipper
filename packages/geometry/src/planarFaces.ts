@@ -1,11 +1,19 @@
-import type { CornerId, Storey, Vec2, WallId } from '@hf/model';
+import {
+  wallLeft_m,
+  wallRight_m,
+  type CornerId,
+  type Storey,
+  type Vec2,
+  type WallId,
+} from '@hf/model';
 
 /** A directed wall side of a face boundary. */
 export interface FaceEdge {
   readonly wallId: WallId;
   readonly from: Vec2;
   readonly to: Vec2;
-  readonly thickness_m: number;
+  /** Width of the wall on this edge's left side, i.e. towards the face. */
+  readonly side_m: number;
 }
 
 /** One face of the planar wall graph, walked with the face on the left of every edge. */
@@ -32,10 +40,11 @@ function buildHalfEdges(storey: Storey): HalfEdge[] {
     const a = storey.corners[wall.startId];
     const b = storey.corners[wall.endId];
     if (!a || !b || (a.x === b.x && a.y === b.y)) continue;
-    const base = { wallId: wall.id, thickness_m: wall.thickness_m };
+    const base = { wallId: wall.id };
     const i = result.length;
     result.push({
       ...base,
+      side_m: wallLeft_m(wall),
       from: a,
       to: b,
       fromId: a.id,
@@ -45,6 +54,7 @@ function buildHalfEdges(storey: Storey): HalfEdge[] {
     });
     result.push({
       ...base,
+      side_m: wallRight_m(wall),
       from: b,
       to: a,
       fromId: b.id,

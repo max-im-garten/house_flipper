@@ -31,7 +31,7 @@ const unit = (e: FaceEdge): Vec2 => {
 /** Edge line moved to the room side (faces keep the room on the left of every edge). */
 function offsetLine(e: FaceEdge): { p: Vec2; d: Vec2 } {
   const d = unit(e);
-  const h = e.thickness_m / 2;
+  const h = e.side_m;
   return { p: { x: e.from.x - d.y * h, y: e.from.y + d.x * h }, d };
 }
 

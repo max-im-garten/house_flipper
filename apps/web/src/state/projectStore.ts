@@ -21,6 +21,7 @@ import {
   type WallId,
   type WallKind,
 } from '@hf/model';
+import { syncWallLayout } from '@hf/geometry';
 import { create } from 'zustand';
 import { i18n } from '../i18n/setup';
 
@@ -100,6 +101,13 @@ function firstStoreyId(project: Project): StoreyId {
 
 const initialProject = newDefaultProject();
 
+/**
+ * Every model change goes through here: wall thicknesses and side widths follow from the
+ * constructions and the room side (same undo step as the change itself).
+ */
+const commitSynced = (history: History<Project>, project: Project): History<Project> =>
+  commit(history, syncWallLayout(project));
+
 export const useProjectStore = create<ProjectState>()((set, get) => ({
   history: createHistory(initialProject),
   activeStoreyId: firstStoreyId(initialProject),
@@ -116,7 +124,7 @@ export const useProjectStore = create<ProjectState>()((set, get) => ({
   projectEpoch: 0,
   setViewMode: (viewMode) => set({ viewMode }),
   setView3DScope: (view3dScope) => set({ view3dScope }),
-  apply: (fn) => set((s) => ({ history: commit(s.history, fn(s.history.present)) })),
+  apply: (fn) => set((s) => ({ history: commitSynced(s.history, fn(s.history.present)) })),
   applyToStorey: (fn) => get().apply((p) => updateStorey(p, get().activeStoreyId, fn)),
   undo: () => set((s) => withValidStorey({ history: undo(s.history), selection: null }, s)),
   redo: () => set((s) => withValidStorey({ history: redo(s.history), selection: null }, s)),
@@ -136,7 +144,7 @@ export const useProjectStore = create<ProjectState>()((set, get) => ({
         ? updateStorey(added.project, added.storeyId, (s) => copyExteriorWalls(top, s))
         : added.project;
     set({
-      history: commit(history, project),
+      history: commitSynced(history, project),
       activeStoreyId: added.storeyId,
       selection: null,
       drawing: IDLE_DRAWING,
@@ -144,7 +152,7 @@ export const useProjectStore = create<ProjectState>()((set, get) => ({
   },
   loadProject: (project) =>
     set((s) => ({
-      history: createHistory(project),
+      history: createHistory(syncWallLayout(project)),
       activeStoreyId: firstStoreyId(project),
       selection: null,
       drawing: IDLE_DRAWING,
@@ -152,7 +160,7 @@ export const useProjectStore = create<ProjectState>()((set, get) => ({
     })),
   replaceProject: (project) =>
     set((s) => ({
-      history: commit(s.history, project),
+      history: commitSynced(s.history, project),
       activeStoreyId: firstStoreyId(project),
       selection: null,
       drawing: IDLE_DRAWING,

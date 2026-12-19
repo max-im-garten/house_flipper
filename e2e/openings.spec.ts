@@ -30,7 +30,8 @@ test('places a window and a door on walls and edits the window', async ({ page }
   await expect(page.getByTestId('opening')).toHaveCount(2);
 
   await page.keyboard.press('v');
-  await page.mouse.click(s.x + 100, s.y);
+  // The wall body lies outside the drawn line (below it on screen for the bottom wall).
+  await page.mouse.click(s.x + 100, s.y + 6);
   await expect(page.getByTestId('inspector')).toContainText('Fenster');
   await page.getByTestId('opening-width_m').fill('150');
   await page.getByTestId('opening-width_m').press('Enter');

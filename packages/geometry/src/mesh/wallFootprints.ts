@@ -3,6 +3,8 @@ import {
   dot,
   length,
   sub,
+  wallLeft_m,
+  wallRight_m,
   type CornerId,
   type Storey,
   type Vec2,
@@ -17,7 +19,9 @@ const PARALLEL_TOLERANCE = 1e-6;
 interface Incident {
   readonly wallId: WallId;
   readonly dir: Vec2;
-  readonly half_m: number;
+  /** Wall width on the left / right of its drawn line, looking away from the corner. */
+  readonly left_m: number;
+  readonly right_m: number;
   readonly angle: number;
 }
 
@@ -31,21 +35,29 @@ const leftNormal = (d: Vec2): Vec2 => ({ x: -d.y, y: d.x });
 
 function incidentWalls(storey: Storey): Map<CornerId, Incident[]> {
   const result = new Map<CornerId, Incident[]>();
-  const add = (cornerId: CornerId, wallId: WallId, half_m: number, to: Vec2, from: Vec2): void => {
+  const add = (
+    cornerId: CornerId,
+    wallId: WallId,
+    sides: { left_m: number; right_m: number },
+    to: Vec2,
+    from: Vec2,
+  ): void => {
     const v = sub(to, from);
     const len = length(v);
     if (len === 0) return;
     const dir = { x: v.x / len, y: v.y / len };
     const list = result.get(cornerId) ?? [];
-    list.push({ wallId, dir, half_m, angle: Math.atan2(dir.y, dir.x) });
+    list.push({ wallId, dir, ...sides, angle: Math.atan2(dir.y, dir.x) });
     result.set(cornerId, list);
   };
   for (const wall of Object.values(storey.walls)) {
     const a = storey.corners[wall.startId];
     const b = storey.corners[wall.endId];
     if (!a || !b) continue;
-    add(wall.startId, wall.id, wall.thickness_m / 2, b, a);
-    add(wall.endId, wall.id, wall.thickness_m / 2, a, b);
+    const left_m = wallLeft_m(wall);
+    const right_m = wallRight_m(wall);
+    add(wall.startId, wall.id, { left_m, right_m }, b, a);
+    add(wall.endId, wall.id, { left_m: right_m, right_m: left_m }, a, b);
   }
   for (const list of result.values()) list.sort((p, q) => p.angle - q.angle);
   return result;
@@ -54,8 +66,8 @@ function incidentWalls(storey: Storey): Map<CornerId, Incident[]> {
 function squareSides(corner: Vec2, w: Incident): Sides {
   const n = leftNormal(w.dir);
   return {
-    left: { x: corner.x + n.x * w.half_m, y: corner.y + n.y * w.half_m },
-    right: { x: corner.x - n.x * w.half_m, y: corner.y - n.y * w.half_m },
+    left: { x: corner.x + n.x * w.left_m, y: corner.y + n.y * w.left_m },
+    right: { x: corner.x - n.x * w.right_m, y: corner.y - n.y * w.right_m },
   };
 }
 
@@ -67,7 +79,7 @@ function mitre(corner: Vec2, a: Incident, b: Incident): Vec2 | null {
   const q = squareSides(corner, b).right;
   const s = cross(sub(q, p), b.dir) / denom;
   const joint = { x: p.x + a.dir.x * s, y: p.y + a.dir.y * s };
-  const limit = MITRE_LIMIT_FACTOR * 2 * Math.max(a.half_m, b.half_m);
+  const limit = MITRE_LIMIT_FACTOR * Math.max(a.left_m + a.right_m, b.left_m + b.right_m);
   return length(sub(joint, corner)) > limit ? null : joint;
 }
 
@@ -81,8 +93,9 @@ function throughPair(items: readonly Incident[]): Set<number> {
       const b = items[j];
       if (!a || !b) continue;
       const collinear = Math.abs(cross(a.dir, b.dir)) < PARALLEL_TOLERANCE && dot(a.dir, b.dir) < 0;
-      if (!collinear || a.half_m + b.half_m <= bestThickness_m) continue;
-      bestThickness_m = a.half_m + b.half_m;
+      const thickness_m = a.left_m + a.right_m + b.left_m + b.right_m;
+      if (!collinear || thickness_m <= bestThickness_m) continue;
+      bestThickness_m = thickness_m;
       result.clear();
       result.add(i).add(j);
     }

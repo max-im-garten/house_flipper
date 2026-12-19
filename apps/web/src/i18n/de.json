@@ -36,10 +36,14 @@
   },
   "wall": {
     "title": "Wand",
-    "length": "Länge (Achse)",
+    "length": "Länge (Bezugslinie)",
     "kind": "Art",
     "thickness": "Dicke (cm)",
-    "delete": "Wand löschen"
+    "delete": "Wand löschen",
+    "fromConstruction": "aus Konstruktion",
+    "sideA": "Seite A",
+    "sideB": "Seite B",
+    "flipSides": "Seiten tauschen"
   },
   "room": {
     "title": "Raum",
@@ -47,7 +51,7 @@
     "name": "Name",
     "use": "Nutzung",
     "netArea": "Nettofläche",
-    "grossArea": "Fläche (Wandachsen)",
+    "grossArea": "Fläche (gezeichnete Linien)",
     "netPerimeter": "Umfang (netto)",
     "targetTemp": "Solltemperatur"
   },
@@ -160,7 +164,7 @@
     "copy": "Als eigene Konstruktion kopieren",
     "editingDefault": "Du bearbeitest den Standard: Änderungen gelten für alle Bauteile ohne eigene Konstruktion.",
     "name": "Name",
-    "order": "Schichten von innen nach außen",
+    "order": "Schichten von {{a}} nach {{b}}",
     "inside": "innen",
     "outside": "außen",
     "addLayer": "+ Schicht",
@@ -175,8 +179,6 @@
     "chooseMaterial": "Material wählen",
     "ventilation": "Belüftung",
     "total": "Gesamtdicke",
-    "wallMismatch": "Wanddicke im Grundriss: {{wall}} – Aufbau: {{layers}}",
-    "applyThickness": "Wanddicke übernehmen",
     "sectionTitle": "Querschnitt",
     "section": {
       "view": {
@@ -195,7 +197,12 @@
       "condensateAt": "Tauwasser: {{amount}} g/m² in der Tauperiode",
       "sdAxis": "s_d → (gesamt {{sd}} m)",
       "pressureAxis": "p in Pa ↑"
-    }
+    },
+    "reference": "Bezugslinie (gezeichnete Linie)",
+    "referenceInLayer": "Mitte von {{layer}}",
+    "referenceHelp": "Die im Grundriss gezeichnete Linie. Schichten darüber machen die Wand zur Innenseite (Seite A) dicker, Schichten darunter zur Außenseite (Seite B).",
+    "referenceUp": "Bezugslinie nach innen",
+    "referenceDown": "Bezugslinie nach außen"
   },
   "ventilation": {
     "unventilated": "ruhend",

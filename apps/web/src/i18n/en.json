@@ -36,10 +36,14 @@
   },
   "wall": {
     "title": "Wall",
-    "length": "Length (axis)",
+    "length": "Length (reference line)",
     "kind": "Type",
     "thickness": "Thickness (cm)",
-    "delete": "Delete wall"
+    "delete": "Delete wall",
+    "fromConstruction": "from construction",
+    "sideA": "Side A",
+    "sideB": "Side B",
+    "flipSides": "Swap sides"
   },
   "room": {
     "title": "Room",
@@ -47,7 +51,7 @@
     "name": "Name",
     "use": "Use",
     "netArea": "Net area",
-    "grossArea": "Area (wall axes)",
+    "grossArea": "Area (drawn lines)",
     "netPerimeter": "Perimeter (net)",
     "targetTemp": "Target temperature"
   },
@@ -160,7 +164,7 @@
     "copy": "Copy as own construction",
     "editingDefault": "You are editing the default: changes apply to all elements without their own construction.",
     "name": "Name",
-    "order": "Layers from inside to outside",
+    "order": "Layers from {{a}} to {{b}}",
     "inside": "inside",
     "outside": "outside",
     "addLayer": "+ Layer",
@@ -175,8 +179,6 @@
     "chooseMaterial": "Choose material",
     "ventilation": "Ventilation",
     "total": "Total thickness",
-    "wallMismatch": "Wall thickness in plan: {{wall}} – construction: {{layers}}",
-    "applyThickness": "Apply wall thickness",
     "sectionTitle": "Cross-section",
     "section": {
       "view": {
@@ -195,7 +197,12 @@
       "condensateAt": "Condensate: {{amount}} g/m² in the condensation period",
       "sdAxis": "s_d → (total {{sd}} m)",
       "pressureAxis": "p in Pa ↑"
-    }
+    },
+    "reference": "Reference line (drawn line)",
+    "referenceInLayer": "middle of {{layer}}",
+    "referenceHelp": "The line drawn in the floor plan. Layers above it thicken the wall towards the inside (side A), layers below towards the outside (side B).",
+    "referenceUp": "Move reference line inwards",
+    "referenceDown": "Move reference line outwards"
   },
   "ventilation": {
     "unventilated": "still",
