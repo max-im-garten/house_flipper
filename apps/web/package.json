@@ -10,6 +10,7 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
+    "@hf/energy": "workspace:*",
     "@hf/geometry": "workspace:*",
     "@hf/materials-db": "workspace:*",
     "@hf/model": "workspace:*",

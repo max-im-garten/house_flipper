@@ -1,5 +1,5 @@
 import { setOpeningThermal, type Opening } from '@hf/model';
-import { effectiveOpeningU } from './effectiveOpeningU';
+import { effectiveOpeningU } from '@hf/energy';
 import { useTranslation } from 'react-i18next';
 import { CommitInput, Field, inputClass, ReadOnly } from '../inspector/fields';
 import { useProjectStore } from '../state/projectStore';

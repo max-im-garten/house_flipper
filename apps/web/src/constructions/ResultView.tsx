@@ -1,7 +1,7 @@
 import type { GlaserResult } from '@hf/physics';
 import { useTranslation } from 'react-i18next';
 import { ReadOnly } from '../inspector/fields';
-import type { ConstructionResult } from './constructionResult';
+import type { ConstructionResult } from '@hf/energy';
 import { fmt } from './format';
 
 const VERDICT_CLASS: Readonly<Record<GlaserResult['verdict'], string>> = {

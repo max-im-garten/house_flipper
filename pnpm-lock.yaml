@@ -65,6 +65,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@hf/energy':
+        specifier: workspace:*
+        version: link:../../packages/energy
       '@hf/geometry':
         specifier: workspace:*
         version: link:../../packages/geometry
@@ -138,6 +141,25 @@ importers:
       vite:
         specifier: ^8.4.4
         version: 8.4.4(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+
+  packages/energy:
+    dependencies:
+      '@hf/geometry':
+        specifier: workspace:*
+        version: link:../geometry
+      '@hf/materials-db':
+        specifier: workspace:*
+        version: link:../materials-db
+      '@hf/model':
+        specifier: workspace:*
+        version: link:../model
+      '@hf/physics':
+        specifier: workspace:*
+        version: link:../physics
+    devDependencies:
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
 
   packages/geometry:
     dependencies:

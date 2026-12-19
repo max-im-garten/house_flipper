@@ -2,7 +2,7 @@ import { detectRooms } from '@hf/geometry';
 import { parseProject, serializeProject } from '@hf/model';
 import { seedCatalogue } from '@hf/materials-db';
 import { describe, expect, it } from 'vitest';
-import { computeConstruction } from '../constructions/constructionResult';
+import { computeConstruction } from '@hf/energy';
 import { buildDemoHouse } from './demoHouse';
 
 const house = buildDemoHouse((key) => key);

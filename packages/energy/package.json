@@ -1,0 +1,22 @@
+{
+  "name": "@hf/energy",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Ties model, geometry, catalogue, physics, climate and heating into the energy results (pure TS)",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@hf/geometry": "workspace:*",
+    "@hf/materials-db": "workspace:*",
+    "@hf/model": "workspace:*",
+    "@hf/physics": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

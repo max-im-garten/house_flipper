@@ -12,7 +12,7 @@ import {
   elementConstruction,
   type ElementRef,
 } from './constructionCommands';
-import { computeConstruction } from './constructionResult';
+import { computeConstruction } from '@hf/energy';
 import { CrossSection } from './section/CrossSection';
 import { LayerStackEditor } from './LayerStackEditor';
 import { ResultView } from './ResultView';
