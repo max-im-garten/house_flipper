@@ -8,10 +8,12 @@ interface Props {
   /** Selected / multi-selected wall ids. */
   readonly selectedIds: ReadonlySet<string>;
   readonly interactive: boolean;
+  /** Heatmap overlay: fill colour of a wall (undefined = overlay off). */
+  readonly fillOf?: ((wallId: string) => string) | undefined;
 }
 
 /** Walls as filled outlines. Each polygon carries data-wall-id for hit testing. */
-export function WallLayer({ storey, viewport, selectedIds, interactive }: Props) {
+export function WallLayer({ storey, viewport, selectedIds, interactive, fillOf }: Props) {
   const outlines = useWallOutlines(storey);
   return (
     <g>
@@ -33,6 +35,7 @@ export function WallLayer({ storey, viewport, selectedIds, interactive }: Props)
             points={points}
             data-wall-id={wall.id}
             data-testid="wall"
+            style={fillOf && !selectedIds.has(wall.id) ? { fill: fillOf(wall.id) } : undefined}
             className={`${color} ${interactive ? 'cursor-pointer hover:fill-amber-400' : ''}`}
           />
         );

@@ -501,5 +501,24 @@
     "delete": "Delete",
     "inMeasures": "{{count}} measures",
     "openInTab": "Open in the \"Constructions\" tab"
+  },
+  "overlay": {
+    "title": "Heatmap",
+    "metric": {
+      "none": "off",
+      "U": "U-value",
+      "q": "Heat loss q",
+      "surfaceTemp": "Inner surface temperature",
+      "condensate": "Condensation (Glaser)",
+      "roomLoad": "Room heat load"
+    },
+    "status": {
+      "good": "no condensation",
+      "warning": "condensation, dries out",
+      "critical": "condensation not acceptable"
+    },
+    "mould": "Mould risk (fRsi < 0.70)",
+    "notApplicable": "not applicable (e.g. interior wall)",
+    "planOnly": "Rooms are coloured in the plan (W/m² floor area)."
   }
 }

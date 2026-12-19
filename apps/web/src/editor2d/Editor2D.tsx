@@ -12,6 +12,9 @@ import { RoomPreview } from './layers/RoomPreview';
 import { UnderlayLayer } from './layers/UnderlayLayer';
 import { WallLayer } from './layers/WallLayer';
 import { useHighlight } from '../state/useHighlight';
+import { NEUTRAL } from '../overlay/metricScales';
+import { useOverlay } from '../overlay/useOverlay';
+import { OverlayControl } from '../overlay/OverlayControl';
 import { useEditorKeys } from './useEditorKeys';
 import { useFitOnLoad } from './useFitOnLoad';
 import { useElementSize } from './useElementSize';
@@ -36,6 +39,7 @@ export function Editor2D() {
       drawing: s.drawing,
     })),
   );
+  const viewMode = useProjectStore((s) => s.viewMode);
   const vp = useViewport(svgRef);
   const spaceDown = useEditorKeys(cursorRef);
   const rooms = useRooms(storey);
@@ -72,6 +76,7 @@ export function Editor2D() {
           drawing,
         }}
       />
+      {viewMode === '2d' && <OverlayControl position="top-2 right-2" />}
       <EditorOverlay
         hintKey={`hint.${tool}${drawing.from ? 'Drawing' : ''}`}
         onFit={() =>
@@ -123,6 +128,8 @@ function EditorCanvas(props: CanvasProps) {
   const roomPreview = useRoomPreview(pointer.cursor?.point ?? null);
   const storey = pointer.shownStorey;
   const highlight = useHighlight(storey.id);
+  const overlay = useOverlay();
+  const on = overlay.metric !== 'none';
   return (
     <svg
       ref={svgRef}
@@ -142,11 +149,15 @@ function EditorCanvas(props: CanvasProps) {
         rooms={rooms}
         viewport={vp.viewport}
         selectedKey={selection?.kind === 'room' ? selection.key : undefined}
+        fillOf={on ? (key) => overlay.roomColours.get(`${storey.id}:${key}`) : undefined}
       />
       <WallLayer
         storey={storey}
         viewport={vp.viewport}
         selectedIds={highlight.ids}
+        fillOf={
+          on ? (id) => overlay.elementColours.get(`${storey.id}:wall:${id}`) ?? NEUTRAL : undefined
+        }
         interactive={tool === 'select'}
       />
       <OpeningLayer

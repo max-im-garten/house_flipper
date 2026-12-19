@@ -17,6 +17,22 @@ export const MATERIALS = {
   door: new MeshStandardMaterial({ color: '#8a5a33', roughness: 0.8, side: DoubleSide }),
 } as const;
 
+/** Overlay materials, one per colour (created on demand, then reused). */
+const colourMaterials = new Map<string, MeshStandardMaterial>();
+let clipping: Plane[] = [];
+
+export function colourMaterial(hex: string): MeshStandardMaterial {
+  let m = colourMaterials.get(hex);
+  if (!m) {
+    m = new MeshStandardMaterial({ color: hex, roughness: 0.9, side: DoubleSide });
+    m.clippingPlanes = clipping;
+    colourMaterials.set(hex, m);
+  }
+  return m;
+}
+
 export function setClipping(planes: Plane[]): void {
-  for (const m of Object.values(MATERIALS)) m.clippingPlanes = planes;
+  clipping = planes;
+  for (const m of [...Object.values(MATERIALS), ...colourMaterials.values()])
+    m.clippingPlanes = planes;
 }

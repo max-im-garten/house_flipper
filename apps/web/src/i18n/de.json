@@ -501,5 +501,24 @@
     "delete": "Löschen",
     "inMeasures": "{{count}} Maßnahmen",
     "openInTab": "Im Tab „Konstruktionen“ öffnen"
+  },
+  "overlay": {
+    "title": "Heatmap",
+    "metric": {
+      "none": "aus",
+      "U": "U-Wert",
+      "q": "Wärmeverlust q",
+      "surfaceTemp": "Oberflächentemperatur innen",
+      "condensate": "Tauwasser (Glaser)",
+      "roomLoad": "Raumheizlast"
+    },
+    "status": {
+      "good": "kein Tauwasser",
+      "warning": "Tauwasser, trocknet aus",
+      "critical": "Tauwasser unzulässig"
+    },
+    "mould": "Schimmelrisiko (fRsi < 0,70)",
+    "notApplicable": "nicht zutreffend (z. B. Innenwand)",
+    "planOnly": "Räume eingefärbt im Grundriss (W/m² Wohnfläche)."
   }
 }

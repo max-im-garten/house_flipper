@@ -44,6 +44,7 @@ Restart `pnpm dev` first, then open http://localhost:5173 and load the demo hous
 7. Tick "Fenster" and enter U = 0,8. _Expected:_ all window rows show 0,80, and the summary improves.
 
 8. Open the **Konstruktionen** tab. _Expected:_ all constructions grouped by kind, each with its number of elements and measures and its U-value. A click opens the layers; "Kopie anlegen" creates a copy and opens it straight away; "Als Standard" and "Löschen" work, and Ctrl+Z undoes them. In Maßnahmen, "Im Tab „Konstruktionen“ öffnen" jumps there.
+9. **Heatmap:** use the "Heatmap" picker at the bottom left of the 3D view (top right in 2D only). Try U-Wert, Wärmeverlust, Oberflächentemperatur, Tauwasser and Raumheizlast. _Expected:_ the exterior walls, windows, roof and floor are coloured, interior walls are light grey, and rooms are coloured for Raumheizlast. In 3D, hovering an element shows its value in the legend. Darker always means worse. Check that the colours are plausible (e.g. windows darker than walls for U).
 
 Report: anything that looks wrong or is confusing, especially the list labels (direction · length) and the copy workflow.
 

@@ -10,6 +10,7 @@ import { CameraFit } from './CameraFit';
 import { SceneProbe } from './SceneProbe';
 import { setClipping } from './materials';
 import { View3DControls } from './View3DControls';
+import { OverlayControl } from '../overlay/OverlayControl';
 
 /** Height of the horizontal section cut above the active storey's floor (typical plan cut). */
 const SECTION_HEIGHT_M = 1.3;
@@ -53,6 +54,7 @@ export function Viewer3D() {
         <SceneProbe />
       </Canvas>
       <View3DControls />
+      <OverlayControl position="bottom-2 left-2" />
       <button
         type="button"
         onClick={() => setFitRequest((n) => n + 1)}

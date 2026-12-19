@@ -30,7 +30,13 @@ Ideas for later measures work:
 
 Also done: **Konstruktionen** tab (user request): every construction by kind, with usage, U, copy / default / delete and the layer editor; links from the measures.
 
-Next: **F heatmap overlay**. Already in place:
+Also done: **F heatmap overlay**. Ideas for later:
+
+- overlay of the state after the measures
+- hover readout in 2D
+- window colours in the 2D plan
+
+Next: Stage 4 HF (HF 4 + HF 4b in `docs/feedback/stage-4.md`), then merge to main and tag v0.4.0. Already in place:
 
 - pure `apps/web/src/overlay/metricScales.ts` and `overlayData.ts` (tested)
 - `uiStore.overlayMetric` / `hoveredElement`

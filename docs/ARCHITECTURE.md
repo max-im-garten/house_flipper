@@ -62,6 +62,8 @@ src/inspector/    Right panel with tabs "Auswahl" / "Bauteile" / "Maßnahmen" / 
                   properties
 src/elements/     "Bauteile" tab: all elements grouped per storey and kind (elementRows), bulk
                   construction / window assignment of the Bestand (bulkCommands), energy summary
+src/overlay/      Heatmap overlay: metric scales and colours (pure, tested), cached overlay data,
+                  picker + legend; used by the 2D layers and the 3D BuildingModel
 src/measures/     "Maßnahmen" tab: plan measures for selected elements (model `Measure`); the energy
                   tab and summaries compare the Bestand with `applyMeasures(project)`
 src/energy/       Energy tab: site, envelope, heating and price settings; results dashboard
