@@ -8,3 +8,6 @@ export * from './buildingZone';
 export * from './missing';
 export * from './roomLoads';
 export * from './surfaceU';
+export * from './elementKey';
+export * from './elementLosses';
+export * from './elementMetrics';

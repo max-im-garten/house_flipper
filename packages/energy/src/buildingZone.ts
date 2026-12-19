@@ -1,12 +1,13 @@
-import { buildingEnvelope } from '@hf/geometry';
+import { buildingEnvelope, type SurfaceElement, type SurfaceKind } from '@hf/geometry';
 import type { Catalogue } from '@hf/materials-db';
-import { resolveConstruction, type Project, type Storey } from '@hf/model';
+import { resolveConstruction, type Project, type Storey, type StoreyId } from '@hf/model';
 import {
   DEFAULT_AIR_CHANGE_PER_H,
   THERMAL_BRIDGE_SURCHARGE_W_M2K,
   type BuildingZone,
   type EnvelopeElement,
 } from '@hf/physics';
+import { elementKey } from './elementKey';
 import { missingU, type MissingU } from './missing';
 import { surfaceProperties } from './surfaceU';
 
@@ -29,8 +30,18 @@ function heatCapacity(project: Project, cat: Catalogue): 'light' | 'heavy' {
   return heavy ? 'heavy' : 'light';
 }
 
+/** Model element behind a zone element (parallel to `zone.elements`). */
+export interface ZoneElementSource {
+  readonly key: string;
+  readonly storeyId: StoreyId;
+  readonly element: SurfaceElement;
+  readonly kind: SurfaceKind;
+}
+
 export interface ZoneBuild {
   readonly zone: BuildingZone;
+  /** Same order and length as `zone.elements`. */
+  readonly sources: readonly ZoneElementSource[];
   readonly missing: readonly MissingU[];
 }
 
@@ -40,8 +51,10 @@ export function buildingZone(project: Project, cat: Catalogue): ZoneBuild {
   const props = surfaceProperties(project, cat);
   const storeyOf = new Map<string, Storey>(project.storeys.map((s) => [s.id, s]));
   const elements: EnvelopeElement[] = [];
+  const sources: ZoneElementSource[] = [];
   const missing: MissingU[] = [];
-  envelope.surfaces.forEach((s, i) => {
+  const perKey = new Map<string, number>();
+  envelope.surfaces.forEach((s) => {
     const storey = storeyOf.get(s.storeyId);
     const U = storey && props.U(storey, s);
     if (!storey || U === undefined || s.other.type === 'room') {
@@ -49,8 +62,13 @@ export function buildingZone(project: Project, cat: Catalogue): ZoneBuild {
       return;
     }
     const g = props.g(storey, s);
+    const key = elementKey(s.storeyId, s.element);
+    const n = perKey.get(key) ?? 0;
+    perKey.set(key, n + 1);
+    sources.push({ key, storeyId: s.storeyId, element: s.element, kind: s.kind });
     elements.push({
-      id: `${s.storeyId}:${i}`,
+      // Several surfaces can belong to one element (split wall, roof planes): keep ids unique.
+      id: `${key}#${n}`,
       kind: s.kind,
       area_m2: s.area_m2,
       U_W_m2K: U,
@@ -75,5 +93,5 @@ export function buildingZone(project: Project, cat: Catalogue): ZoneBuild {
       ? { heatRecovery: vent.heatRecovery }
       : {}),
   };
-  return { zone, missing };
+  return { zone, sources, missing };
 }
