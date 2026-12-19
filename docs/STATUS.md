@@ -17,6 +17,7 @@
 - [ ] Stage 2 HF gate: `docs/feedback/stage-2.md`. Then merge stage 2 → main, tag `v0.2.0`, then stage 3 after its gate (`v0.3.0`).
 - [ ] **Verify against the standards.** This session had no web access to the standards. Check these values against the real documents: Glaser climate and limits (DIN 4108-3:2018 Annex A / §5.2), ISO 6946 Table 8 air-layer values, ΔU_WB options, and the generic ISO 10456 c/μ fill-ins (`packages/materials-db/src/genericDefaults.ts`). The unit-test references are written-out hand calculations, not worked examples from the standards.
 - Not done yet: wood moisture check in Glaser (§5.2.1), ISO 6946 Annex F corrections (fasteners, air gaps), tapered layers, ISO 13370 ground floors, thermal bridge option per project (fixed at 0.10 for now), door products, U-value colouring in 3D, default constructions by building age (Bundesanzeiger Tabelle 2).
+- [ ] Still open from stage 1 HF: compare room areas with the real floor plan; file save/open round trip.
 - Seed gaps: ρ for most insulation and many products, c for XPS/PUR/stone wool and several products, μ for some products (list in `seedIntegrity.test.ts`). Needed by stage 5 (transient simulation).
 
 ## Done (stage 2, branch `stage/2-3d`)
@@ -26,11 +27,6 @@
 - 3D: walls with mitred corners and real holes, glass and door panes, floor and ceiling slabs, roofs with walls cut to the roof underside (gable walls). Render on demand. Views 2D / 2D | 3D / 3D. Scopes: whole house, up to the active storey, section at 1,3 m. Click in 3D selects a wall or opening and switches the storey. Camera frames the house on load, on "Haus einpassen" and when it grows.
 - "Demo-Haus laden": ground floor 10 × 8 m (Wohnen/Essen, Küche, Flur, WC, 13 openings) plus attic with a 40° gable roof (Schlafen, Kind, Bad). One undo step.
 - Tests: 161 unit tests, 10 Playwright E2E (incl. window in 2D → pane in the 3D scene, demo house load + undo).
-
-## Open / next
-
-- [ ] Stage 2 HF gate: see `docs/feedback/stage-2.md`. After it passes, merge to `main` and tag `v0.2.0`.
-- [ ] Still open from stage 1 HF: compare room areas with the real floor plan; file save/open round trip.
 
 ## Known issues
 
