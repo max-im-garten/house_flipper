@@ -1,3 +1,4 @@
+import type { Measure } from './measureTypes';
 import type { EnergySettings } from './energyTypes';
 import type { Construction, ConstructionId, ElementKind } from './constructionTypes';
 import type { Id } from './ids';
@@ -119,7 +120,7 @@ export interface Storey {
   readonly ceilingConstructionId?: ConstructionId;
 }
 
-export const PROJECT_SCHEMA_VERSION = 5;
+export const PROJECT_SCHEMA_VERSION = 6;
 
 export interface Project {
   readonly schemaVersion: typeof PROJECT_SCHEMA_VERSION;
@@ -130,6 +131,8 @@ export interface Project {
   /** Construction used by elements without their own. */
   readonly defaultConstructions: Readonly<Partial<Record<ElementKind, ConstructionId>>>;
   readonly energy: EnergySettings;
+  /** Planned refurbishment measures; the storeys stay the existing building (Bestand). */
+  readonly measures: readonly Measure[];
 }
 
 export const DEFAULT_WALL_THICKNESS_M: Readonly<Record<WallKind, number>> = {

@@ -29,10 +29,13 @@ export function updateConstruction(
   });
 }
 
-/** Removes a construction and every reference to it (elements fall back to the defaults). */
+/** Removes a construction, every reference to it (elements fall back to the defaults) and the measures that use it. */
 export function removeConstruction(project: Project, id: ConstructionId): Project {
   return produce(project, (p) => {
     delete p.constructions[id];
+    p.measures = p.measures.filter(
+      (m) => m.action.type !== 'construction' || m.action.constructionId !== id,
+    );
     for (const kind of Object.keys(p.defaultConstructions) as ElementKind[]) {
       if (p.defaultConstructions[kind] === id) delete p.defaultConstructions[kind];
     }

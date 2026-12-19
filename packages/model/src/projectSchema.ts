@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { energySchema } from './energySchema';
+import { measure } from './measureSchema';
 import { PROJECT_SCHEMA_VERSION, type Project } from './types';
 
 const finite = z.number().finite();
@@ -107,6 +108,7 @@ export const projectSchema = z.object({
   constructions: z.record(z.string(), construction),
   defaultConstructions: z.partialRecord(elementKind, z.string().min(1)),
   energy: energySchema,
+  measures: z.array(measure),
 });
 
 export type RawProject = z.infer<typeof projectSchema>;

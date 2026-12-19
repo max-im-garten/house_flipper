@@ -49,6 +49,8 @@ export const migrations: Migrations = {
   // v5: walls get side widths (derived on load) and constructions a reference line; old centre
   // lines are reinterpreted as reference lines (user decision 2026-12-19).
   4: (raw) => (isRecord(raw) ? { ...raw, schemaVersion: 5 } : raw),
+  // v6: project gained `measures` (refurbishment plan), empty for old files.
+  5: (raw) => (isRecord(raw) ? { measures: [], ...raw, schemaVersion: 6 } : raw),
 };
 
 export interface ParseOptions {

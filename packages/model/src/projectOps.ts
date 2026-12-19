@@ -32,6 +32,7 @@ export function createProject(name: string, firstStoreyName: string): Project {
     constructions: {},
     defaultConstructions: {},
     energy: DEFAULT_ENERGY_SETTINGS,
+    measures: [],
   };
 }
 
