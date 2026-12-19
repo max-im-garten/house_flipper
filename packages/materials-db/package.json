@@ -1,0 +1,16 @@
+{
+  "name": "@hf/materials-db",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Material, product and window catalogue with a storage-independent query API (pure TS)",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

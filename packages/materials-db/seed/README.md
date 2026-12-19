@@ -76,3 +76,12 @@ unknown/not stated.
   existing construction" defaults.
 - Product data sheets change; each row records the edition date where printed. Dates in 2026 reflect
   the sheet editions available on the access date.
+
+## How the app reads this data
+
+`packages/materials-db` parses these files at runtime (`seedCatalogue()`). μ cells are stored as a
+{min, max} range; Glaser uses `max`. Missing c (and μ for a few clear groups) is filled with
+generic DIN EN ISO 10456:2010 Table 3 group values and marked `iso10456-generic`; see
+`src/genericDefaults.ts`. These generic values were entered from the standard's table as known
+to the implementer, not from a fetched copy - re-verify them when a copy is at hand.
+Remaining gaps are listed in `src/seedIntegrity.test.ts`.

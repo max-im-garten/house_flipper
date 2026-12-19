@@ -2,15 +2,16 @@
 
 ## Package map
 
-| Package             | Role                                                                | May import   |
-| ------------------- | ------------------------------------------------------------------- | ------------ |
-| `apps/web`          | React UI: 2D editor, 3D viewer, inspector, i18n                     | all packages |
-| `apps/desktop`      | Tauri 2 shell around the `apps/web` build; native file access later | —            |
-| `packages/model`    | Domain types, IDs, model operations, commands                       | —            |
-| `packages/geometry` | Polygons, room detection, wall/slab/pane meshes, roof geometry      | model        |
-| `packages/physics`  | U-value, Glaser, heat load, energy balance, RC solver               | model        |
+| Package                 | Role                                                                | May import   |
+| ----------------------- | ------------------------------------------------------------------- | ------------ |
+| `apps/web`              | React UI: 2D editor, 3D viewer, inspector, i18n                     | all packages |
+| `apps/desktop`          | Tauri 2 shell around the `apps/web` build; native file access later | —            |
+| `packages/model`        | Domain types, IDs, model operations, commands                       | —            |
+| `packages/geometry`     | Polygons, room detection, wall/slab/pane meshes, roof geometry      | model        |
+| `packages/physics`      | U-value, Glaser, heat load, energy balance, RC solver               | model        |
+| `packages/materials-db` | Material/product/window catalogue from the seed CSVs, query API     | —            |
 
-Planned (created in their stage): `materials-db` (stage 3), `heating` (stage 4), `advisor` (stage 6).
+Planned (created in their stage): `heating` (stage 4), `advisor` (stage 6).
 
 ## Data flow
 
@@ -61,3 +62,12 @@ three.js `BufferGeometry` and rotates the building group by −90° about x (wor
   roof mesh, plus `heightAt` and `breakParams` so the walls below can be cut to the roof's underside.
 
 All edits go through `apply`/`applyToStorey` in the store, which makes each edit one undo step. Model operations are pure functions from `@hf/model`.
+
+## Materials catalogue
+
+`packages/materials-db/seed/*.csv` are the single source of truth. `seedCatalogue()` parses them
+(Vite/Vitest `?raw` import, own CSV parser), fills unknown c/μ with generic DIN EN ISO 10456
+group values (marked `cOrigin`/`muOrigin = 'iso10456-generic'`) and returns a `Catalogue`
+(`material(id)`, `window(id)`, `searchMaterials({text, category, kind, maxLambda_W_mK, ...})`).
+User products are added with `extendCatalogue`. Callers only see the `Catalogue` interface, so
+the storage can change (e.g. SQLite/WASM) without touching them.
