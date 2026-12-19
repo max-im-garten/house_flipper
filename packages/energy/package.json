@@ -11,7 +11,9 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
+    "@hf/climate": "workspace:*",
     "@hf/geometry": "workspace:*",
+    "@hf/heating": "workspace:*",
     "@hf/materials-db": "workspace:*",
     "@hf/model": "workspace:*",
     "@hf/physics": "workspace:*"

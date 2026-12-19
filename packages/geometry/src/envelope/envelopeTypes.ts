@@ -1,4 +1,4 @@
-import type { OpeningId, StoreyId, WallId } from '@hf/model';
+import type { OpeningId, RoomMetaId, StoreyId, WallId } from '@hf/model';
 
 export type SurfaceKind = 'wall' | 'window' | 'door' | 'roof' | 'floor' | 'ceiling';
 
@@ -33,6 +33,8 @@ export interface Surface {
 export interface RoomEnvelope {
   readonly storeyId: StoreyId;
   readonly roomKey: string;
+  /** The room's name/use/temperature record, if the user created one. */
+  readonly metaId: RoomMetaId | undefined;
   readonly netFloorArea_m2: number;
   readonly volume_m3: number;
   readonly surfaces: readonly Surface[];

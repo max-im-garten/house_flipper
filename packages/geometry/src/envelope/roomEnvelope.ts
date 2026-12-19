@@ -81,6 +81,7 @@ function storeyRooms(storey: Storey, n: Neighbours): RoomEnvelope[] {
     return {
       storeyId: storey.id,
       roomKey: room.key,
+      metaId: room.metaId,
       netFloorArea_m2: room.netArea_m2,
       volume_m3: room.netArea_m2 * averageHeight_m(room.inner, h.clear),
       surfaces: [...walls, ...floorAndCeiling(storey, h, room, n)],

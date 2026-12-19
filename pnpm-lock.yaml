@@ -150,9 +150,15 @@ importers:
 
   packages/energy:
     dependencies:
+      '@hf/climate':
+        specifier: workspace:*
+        version: link:../climate
       '@hf/geometry':
         specifier: workspace:*
         version: link:../geometry
+      '@hf/heating':
+        specifier: workspace:*
+        version: link:../heating
       '@hf/materials-db':
         specifier: workspace:*
         version: link:../materials-db
