@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { PanelResizeHandle } from '../app/PanelResizeHandle';
 import { useResizablePanel } from '../app/useResizablePanel';
+import { ElementsPanel } from '../elements/ElementsPanel';
 import { EnergyPanel } from '../energy/EnergyPanel';
 import { useRooms } from '../editor2d/useRooms';
 import { selectActiveStorey, useProjectStore } from '../state/projectStore';
@@ -32,6 +33,8 @@ export function Inspector() {
         <PanelTabs />
         {tab === 'energy' ? (
           <EnergyPanel />
+        ) : tab === 'elements' ? (
+          <ElementsPanel />
         ) : (
           <>
             {wall && <WallInspector storey={storey} wall={wall} />}

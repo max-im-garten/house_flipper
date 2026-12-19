@@ -13,10 +13,10 @@ import {
   copyAsOwn,
   createConstructionFor,
   elementConstruction,
-  type ElementRef,
 } from './constructionCommands';
+import type { ConstructionRef } from '../state/elementRef';
 
-function setup(): { project: Project; ref: ElementRef; other: ElementRef } {
+function setup(): { project: Project; ref: ConstructionRef; other: ConstructionRef } {
   const base = createProject('Haus', 'EG');
   const id = base.storeys[0]!.id;
   const project = updateStorey(base, id, () => ({ ...storeyWithLoop(rect(8, 6)), id }));
@@ -54,7 +54,7 @@ describe('construction commands', () => {
 
   it('handles floor, ceiling and roof references', () => {
     const { project } = setup();
-    const floor: ElementRef = { type: 'floor', storeyId: project.storeys[0]!.id };
+    const floor: ConstructionRef = { type: 'floor', storeyId: project.storeys[0]!.id };
     const p = createConstructionFor(project, floor, 'BP', brick);
     expect(elementConstruction(p, floor)?.kind).toBe('groundFloor');
     expect(

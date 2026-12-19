@@ -1,16 +1,17 @@
-import type { Storey, Wall, WallId } from '@hf/model';
+import type { Storey, Wall } from '@hf/model';
 import { toScreen, type Viewport } from '../viewport';
 import { useWallOutlines } from '../wallOutline';
 
 interface Props {
   readonly storey: Storey;
   readonly viewport: Viewport;
-  readonly selectedId: WallId | undefined;
+  /** Selected / multi-selected wall ids. */
+  readonly selectedIds: ReadonlySet<string>;
   readonly interactive: boolean;
 }
 
 /** Walls as filled outlines. Each polygon carries data-wall-id for hit testing. */
-export function WallLayer({ storey, viewport, selectedId, interactive }: Props) {
+export function WallLayer({ storey, viewport, selectedIds, interactive }: Props) {
   const outlines = useWallOutlines(storey);
   return (
     <g>
@@ -21,12 +22,11 @@ export function WallLayer({ storey, viewport, selectedId, interactive }: Props) 
           .map((p) => toScreen(viewport, p))
           .map((p) => `${p.x},${p.y}`)
           .join(' ');
-        const color =
-          wall.id === selectedId
-            ? 'fill-amber-500'
-            : wall.kind === 'exterior'
-              ? 'fill-slate-700'
-              : 'fill-slate-500';
+        const color = selectedIds.has(wall.id)
+          ? 'fill-amber-500'
+          : wall.kind === 'exterior'
+            ? 'fill-slate-700'
+            : 'fill-slate-500';
         return (
           <polygon
             key={wall.id}

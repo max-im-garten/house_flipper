@@ -1,0 +1,66 @@
+import { expect, test, type Page } from '@playwright/test';
+
+async function openDemoElements(page: Page) {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Demo-Haus laden' }).click();
+  await page.getByTestId('panel-tab-elements').click();
+  await expect(page.getByTestId('element-list')).toBeVisible();
+}
+
+test('insulates all ground-floor exterior walls via a copy and compares the result', async ({
+  page,
+}) => {
+  await openDemoElements(page);
+  const areas = await page.getByTestId('room-area').allTextContents();
+  await page.getByTestId('summary-pin').click();
+  await page.getByTestId('element-group-check-exteriorWall').first().click();
+  await expect(page.getByTestId('selection-count')).toHaveText(/^\d+ ausgewählt$/);
+  await page
+    .getByTestId('bulk-construction')
+    .selectOption({ label: '+ Neue Konstruktion als Kopie' });
+  const layers = await page.getByTestId('layer-row').count();
+
+  await page.getByTestId('add-layer').click();
+  await page.getByTestId('material-search').fill('EPS 035');
+  await page.getByTestId('material-hit').first().click();
+  const thickness = page.getByTestId('layer-thickness').last();
+  await thickness.fill('14');
+  await thickness.press('Enter');
+  await expect(page.getByTestId('layer-row')).toHaveCount(layers + 1);
+
+  // Lower final energy than the pinned state, rooms keep their inner size
+  await expect(page.getByTestId('summary-delta').first()).toContainText('−');
+  await expect(page.getByTestId('room-area')).toHaveText(areas);
+  await expect(page.getByTestId('project-constructions')).toContainText('(Kopie)');
+
+  await page.getByTestId('energy-summary').click();
+  // three undo steps: thickness, added layer, copy + assignment
+  for (let i = 0; i < 3; i++) await page.keyboard.press('Control+z');
+  await expect(page.getByTestId('project-constructions')).not.toContainText('(Kopie)');
+});
+
+test('Shift-click in 2D adds walls to the element selection', async ({ page }) => {
+  await openDemoElements(page);
+  await page.getByRole('button', { name: '2D', exact: true }).click();
+  await page.keyboard.press('v');
+  const walls = page.getByTestId('wall');
+  await walls.nth(0).click({ modifiers: ['Shift'] });
+  await walls.nth(1).click({ modifiers: ['Shift'] });
+  await expect(page.getByTestId('selection-count')).toHaveText('2 ausgewählt');
+  await expect(page.getByTestId('panel-tab-elements')).toHaveAttribute('aria-selected', 'true');
+  await walls.nth(1).click({ modifiers: ['Shift'] });
+  await expect(page.getByTestId('selection-count')).toHaveText('1 ausgewählt');
+  await page.keyboard.press('Escape');
+  await expect(page.getByTestId('selection-actions')).toHaveCount(0);
+});
+
+test('sets the U-value of all windows at once', async ({ page }) => {
+  await openDemoElements(page);
+  await page.getByTestId('element-group-check-window').first().click();
+  const u = page.getByTestId('bulk-opening-u');
+  await u.fill('0,8');
+  await u.press('Enter');
+  const rows = page.getByTestId('element-group-window').first().getByTestId('element-row');
+  await expect(rows.first()).toContainText('0,80'); // the analysis updates deferred
+  for (const text of await rows.allTextContents()) expect(text).toContain('0,80');
+});

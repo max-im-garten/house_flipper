@@ -18,7 +18,8 @@ import { toScreen, type Viewport } from '../viewport';
 interface Props {
   readonly storey: Storey;
   readonly viewport: Viewport;
-  readonly selectedId: OpeningId | undefined;
+  /** Selected / multi-selected opening ids. */
+  readonly selectedIds: ReadonlySet<string>;
   /** Window/door tool: preview of the opening at the pointer. */
   readonly preview: { readonly kind: OpeningKind; readonly target: WallTarget } | null;
 }
@@ -56,14 +57,14 @@ function frameOf(
  * Plan symbols: windows as a gap in the wall with a glass line, doors as a gap with a quarter-circle
  * swing. Each symbol carries data-opening-id for hit testing.
  */
-export function OpeningLayer({ storey, viewport, selectedId, preview }: Props) {
+export function OpeningLayer({ storey, viewport, selectedIds, preview }: Props) {
   const symbols = Object.values(storey.openings).map((o) => (
     <OpeningSymbol
       key={o.id}
       storey={storey}
       viewport={viewport}
       opening={o}
-      selected={o.id === selectedId}
+      selected={selectedIds.has(o.id)}
     />
   ));
   const p = preview && { ...DEFAULT_OPENING[preview.kind], ...preview.target, kind: preview.kind };

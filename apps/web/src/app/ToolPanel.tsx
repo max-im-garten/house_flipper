@@ -42,7 +42,7 @@ export function ToolPanel() {
           </button>
           {k === 'room' && tool === 'room' && <RoomSizeInput />}
           {(k === 'wall' || k === 'room') && tool === k && (
-            <div className="mt-1 ml-2 flex gap-1 border-l-2 border-slate-300 pl-1">
+            <div className="mt-1 ml-2 flex flex-wrap gap-1 border-l-2 border-slate-300 pl-1">
               {KINDS.map((kind) => (
                 <button
                   key={kind}

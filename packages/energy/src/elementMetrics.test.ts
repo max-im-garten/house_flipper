@@ -23,6 +23,17 @@ describe('elementLosses', () => {
     const keys = a.elementLosses.map((l) => l.key);
     expect(new Set(keys).size).toBe(keys.length);
   });
+
+  it('gives walls and windows the azimuth of their outward normal', () => {
+    const a = analyseBuilding(bungalow(), cat);
+    const walls = a.elementLosses.filter((l) => l.kind === 'wall');
+    expect(new Set(walls.map((l) => Math.round(l.azimuth_deg ?? -1)))).toEqual(
+      new Set([0, 90, 180, 270]),
+    );
+    const window = a.elementLosses.find((l) => l.kind === 'window');
+    expect(window?.azimuth_deg).toBeCloseTo(180, 6); // the fixture's south window
+    expect(a.elementLosses.find((l) => l.kind === 'floor')?.azimuth_deg).toBeUndefined();
+  });
 });
 
 describe('elementMetrics', () => {

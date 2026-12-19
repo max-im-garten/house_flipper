@@ -45,17 +45,23 @@ The energy analysis runs on the main thread (a few ms per run, deferred with
 ## apps/web layout
 
 ```
-src/app/          App shell: toolbar, storey list, file buttons, global shortcuts, autosave restore
-src/state/        Zustand store: undo history of the Project, active storey, tool, selection, drawing state;
+src/app/          App shell: top bar (undo, files, demo), left panel (tools, storeys), global
+                  shortcuts, autosave restore
+src/state/        Zustand store: undo history of the Project, active storey, tool, selection, element
+                  multi-selection (`ElementRef`, keys match `@hf/energy` element keys), drawing state;
                   every commit runs `syncWallLayout` (@hf/geometry) so wall thickness and side widths
-                  follow the constructions
+                  follow the constructions. `uiStore`: session-only tool options
 src/editor2d/     2D editor: Editor2D, layers/ (grid, underlay, rooms, walls, openings, corners,
                   drawing preview), pure helpers (viewport, snapping, lengthInput, wallOutline,
-                  wallTool, openingTool) with tests
+                  wallTool, openingTool, roomGeometry) with tests
 src/viewer3d/     3D view (react-three-fiber, render on demand): BuildingModel (per-storey meshes
                   from @hf/geometry, memoized per storey object), CameraFit, section clipping,
                   SceneProbe (mesh counts on the canvas for E2E)
-src/inspector/    Right panel with tabs "Auswahl" / "Energie": wall, opening, room and storey properties
+src/inspector/    Right panel with tabs "Auswahl" / "Bauteile" / "Energie": wall, opening, room and storey
+                  properties
+src/elements/     "Bauteile" tab: all elements grouped per storey and kind (elementRows), bulk
+                  construction / window assignment (bulkCommands), energy summary with a pinned
+                  comparison (session-only baselineStore)
 src/energy/       Energy tab: site, envelope, heating and price settings; results dashboard
                   (annual figures, efficiency class scale, room heat loads, missing U-values)
 src/constructions/ Layer-stack editor, material picker, cross-section, U-value/Glaser result,

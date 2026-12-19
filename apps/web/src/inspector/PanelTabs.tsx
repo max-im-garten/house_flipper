@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { useProjectStore, type PanelTab } from '../state/projectStore';
 
-const TABS: readonly PanelTab[] = ['selection', 'energy'];
+const TABS: readonly PanelTab[] = ['selection', 'elements', 'energy'];
 
-/** Switches the right-hand panel between the selection's properties and the energy balance. */
+/** Switches the right-hand panel: selection properties, element list, energy balance. */
 export function PanelTabs() {
   const { t } = useTranslation();
   const tab = useProjectStore((s) => s.panelTab);

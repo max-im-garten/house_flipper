@@ -7,6 +7,7 @@ import { useProjectStore, type Selection } from '../state/projectStore';
 import { storeyModel, type StoreyModel } from './buildingMeshes';
 import type { Storey, WallId } from '@hf/model';
 import { MATERIALS } from './materials';
+import { useHighlight, type Highlight } from '../state/useHighlight';
 import { PROBE_NAMES } from './probeNames';
 import { useMeshGeometry } from './MeshDataGeometry';
 
@@ -28,38 +29,56 @@ interface StoreyViewProps {
   readonly capped: boolean;
 }
 
-/** One storey. Its meshes are rebuilt only when the (immutable) storey object changes. */
-function StoreyView({ storey, isTop, capped }: StoreyViewProps) {
-  const model = useMemo(() => storeyModel(storey, isTop), [storey, isTop]);
-  const { selection, setActiveStorey, select } = useProjectStore(
+type Pick = Exclude<Selection, null | { kind: 'corner' } | { kind: 'room' }>;
+
+/** Click picks one element; Shift-click adds walls/openings to the element multi-selection. */
+function usePick(storey: Storey) {
+  const { setActiveStorey, select, toggleElement } = useProjectStore(
     useShallow((s) => ({
-      selection: s.selection,
       setActiveStorey: s.setActiveStorey,
       select: s.select,
+      toggleElement: s.toggleElement,
     })),
   );
-  const pick = (sel: Parameters<typeof select>[0]) => (e: ThreeEvent<MouseEvent>) => {
+  return (sel: Pick) => (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation();
+    if (e.nativeEvent.shiftKey) {
+      toggleElement(
+        sel.kind === 'wall'
+          ? { type: 'wall', storeyId: storey.id, wallId: sel.id }
+          : { type: 'opening', storeyId: storey.id, openingId: sel.id },
+      );
+      return;
+    }
     setActiveStorey(storey.id);
     select(sel);
   };
+}
+
+/** One storey. Its meshes are rebuilt only when the (immutable) storey object changes. */
+function StoreyView({ storey, isTop, capped }: StoreyViewProps) {
+  const model = useMemo(() => storeyModel(storey, isTop), [storey, isTop]);
+  const highlight = useHighlight(storey.id);
+  const pick = usePick(storey);
+  const slab = (on: boolean) => (on ? MATERIALS.selected : MATERIALS.slab);
   return (
     <group>
-      <Part mesh={model.floorSlab} material={MATERIALS.slab} />
-      {capped && model.ceiling && <Part mesh={model.ceiling} material={MATERIALS.slab} />}
-      {capped && model.roof && <Part mesh={model.roof} material={MATERIALS.roof} />}
+      <Part mesh={model.floorSlab} material={slab(highlight.floor)} />
+      {capped && model.ceiling && <Part mesh={model.ceiling} material={slab(highlight.ceiling)} />}
+      {capped && model.roof && (
+        <Part mesh={model.roof} material={highlight.roof ? MATERIALS.selected : MATERIALS.roof} />
+      )}
       {model.walls.map(({ wallId, mesh }) => (
         <Part
           key={wallId}
           mesh={mesh}
           name={PROBE_NAMES.wall}
-          material={wallMaterial(model, wallId, selection)}
+          material={wallMaterial(model, wallId, highlight)}
           onClick={pick({ kind: 'wall', id: wallId })}
         />
       ))}
       {model.panes.map(({ openingId, kind, mesh }) => {
-        const selected = selection?.kind === 'opening' && selection.id === openingId;
-        const material = selected
+        const material = highlight.ids.has(openingId)
           ? MATERIALS.selected
           : kind === 'window'
             ? MATERIALS.glass
@@ -78,8 +97,8 @@ function StoreyView({ storey, isTop, capped }: StoreyViewProps) {
   );
 }
 
-function wallMaterial(model: StoreyModel, wallId: WallId, selection: Selection): Material {
-  if (selection?.kind === 'wall' && selection.id === wallId) return MATERIALS.selected;
+function wallMaterial(model: StoreyModel, wallId: WallId, highlight: Highlight): Material {
+  if (highlight.ids.has(wallId)) return MATERIALS.selected;
   return model.storey.walls[wallId]?.kind === 'interior'
     ? MATERIALS.interiorWall
     : MATERIALS.exteriorWall;

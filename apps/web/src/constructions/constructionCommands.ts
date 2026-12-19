@@ -13,16 +13,10 @@ import {
   type ConstructionTarget,
   type Layer,
   type Project,
-  type StoreyId,
-  type WallId,
 } from '@hf/model';
+import type { ConstructionRef } from '../state/elementRef';
 
-/** An element on a storey whose construction is edited in the inspector. */
-export type ElementRef =
-  | { readonly type: 'wall'; readonly storeyId: StoreyId; readonly wallId: WallId }
-  | { readonly type: 'floor' | 'ceiling' | 'roof'; readonly storeyId: StoreyId };
-
-export function toTarget(project: Project, ref: ElementRef): ConstructionTarget | undefined {
+export function toTarget(project: Project, ref: ConstructionRef): ConstructionTarget | undefined {
   const storey = findStorey(project, ref.storeyId);
   if (!storey) return undefined;
   if (ref.type !== 'wall') return { type: ref.type, storey };
@@ -39,7 +33,7 @@ export interface ElementConstruction {
 
 export function elementConstruction(
   project: Project,
-  ref: ElementRef,
+  ref: ConstructionRef,
 ): ElementConstruction | undefined {
   const target = toTarget(project, ref);
   if (!target) return undefined;
@@ -54,7 +48,7 @@ export function elementConstruction(
 /** Sets (or with undefined clears) the element's own construction. */
 export function assignConstruction(
   project: Project,
-  ref: ElementRef,
+  ref: ConstructionRef,
   id: ConstructionId | undefined,
 ): Project {
   return updateStorey(project, ref.storeyId, (s) =>
@@ -70,7 +64,7 @@ export function assignConstruction(
  */
 export function createConstructionFor(
   project: Project,
-  ref: ElementRef,
+  ref: ConstructionRef,
   name: string,
   layers: readonly Layer[],
 ): Project {
@@ -83,7 +77,7 @@ export function createConstructionFor(
 }
 
 /** Copies the construction currently in effect and assigns the copy to the element only. */
-export function copyAsOwn(project: Project, ref: ElementRef, name: string): Project {
+export function copyAsOwn(project: Project, ref: ConstructionRef, name: string): Project {
   const info = elementConstruction(project, ref);
   if (!info?.construction) return project;
   const added = addConstruction(project, {

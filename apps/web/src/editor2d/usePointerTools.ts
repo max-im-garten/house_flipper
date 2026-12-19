@@ -1,5 +1,5 @@
 import type { DetectedRoom } from '@hf/geometry';
-import type { CornerId, Storey, Vec2, WallId } from '@hf/model';
+import type { CornerId, OpeningId, Storey, StoreyId, Vec2, WallId } from '@hf/model';
 import { useState } from 'react';
 import { useProjectStore } from '../state/projectStore';
 import { placeOpening, wallTargetAt, type WallTarget } from './openingTool';
@@ -40,6 +40,33 @@ function selectTarget(target: Element, rooms: readonly DetectedRoom[]): void {
   else select(null);
 }
 
+/** Shift-click: adds the wall or opening under the pointer to the element multi-selection. */
+function toggleTarget(target: Element, storeyId: StoreyId): boolean {
+  const { toggleElement } = useProjectStore.getState();
+  const wallId = target.getAttribute('data-wall-id') as WallId | null;
+  const openingId = target.getAttribute('data-opening-id') as OpeningId | null;
+  if (wallId) toggleElement({ type: 'wall', storeyId, wallId });
+  else if (openingId) toggleElement({ type: 'opening', storeyId, openingId });
+  else return false;
+  return true;
+}
+
+/** Select tool: Shift toggles the multi-selection, else drag a handle or select one element. */
+function selectToolDown(
+  target: Element,
+  shift: boolean,
+  storey: Storey,
+  rooms: readonly DetectedRoom[],
+  startDrag: () => boolean,
+): void {
+  if (shift && toggleTarget(target, storey.id)) return;
+  if (!startDrag()) selectTarget(target, rooms);
+}
+
+const placeOpeningAt = (tool: 'window' | 'door', target: WallTarget | undefined): void => {
+  if (target) placeOpening(tool, target);
+};
+
 const isOpeningTool = (tool: string): tool is 'window' | 'door' =>
   tool === 'window' || tool === 'door';
 
@@ -68,12 +95,9 @@ export function usePointerTools({ storey, underlay, rooms, vp, spaceDown, cursor
     const tool = useProjectStore.getState().tool;
     if (tool === 'wall') return wallClick(snapAt(world));
     if (tool === 'room') return placeRoom(snapAt(world).point);
-    if (isOpeningTool(tool)) {
-      const target = wallTargetAt(storey, world, tolerance_m);
-      if (target) placeOpening(tool, target);
-      return;
-    }
-    if (!drag.start(e.target as Element, world)) selectTarget(e.target as Element, rooms);
+    if (isOpeningTool(tool)) return placeOpeningAt(tool, wallTargetAt(storey, world, tolerance_m));
+    const target = e.target as Element;
+    selectToolDown(target, e.shiftKey, storey, rooms, () => drag.start(target, world));
   };
 
   const onPointerMove = (e: React.PointerEvent<SVGSVGElement>) => {

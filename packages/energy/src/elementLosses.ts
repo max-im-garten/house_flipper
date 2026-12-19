@@ -11,6 +11,8 @@ export interface ElementLoss {
   readonly kind: SurfaceKind;
   /** What the element borders (of its first envelope surface). */
   readonly boundary: EnvelopeBoundary;
+  /** Plan azimuth of the outward normal (vertical elements; of the first surface). */
+  readonly azimuth_deg: number | undefined;
   readonly area_m2: number;
   /** Area-weighted mean U-value without thermal bridge surcharge. */
   readonly U_W_m2K: number;
@@ -42,6 +44,7 @@ export function elementLosses(
         element: src.element,
         kind: src.kind,
         boundary: prev?.loss.boundary ?? e.boundary,
+        azimuth_deg: prev ? prev.loss.azimuth_deg : e.azimuth_deg,
         area_m2,
         U_W_m2K: area_m2 > 0 ? UA / area_m2 : 0,
         H_W_K: (prev?.loss.H_W_K ?? 0) + H,

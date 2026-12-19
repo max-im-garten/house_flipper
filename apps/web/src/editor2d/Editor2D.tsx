@@ -11,6 +11,7 @@ import { RoomLayer } from './layers/RoomLayer';
 import { RoomPreview } from './layers/RoomPreview';
 import { UnderlayLayer } from './layers/UnderlayLayer';
 import { WallLayer } from './layers/WallLayer';
+import { useHighlight } from '../state/useHighlight';
 import { useEditorKeys } from './useEditorKeys';
 import { useFitOnLoad } from './useFitOnLoad';
 import { useElementSize } from './useElementSize';
@@ -121,6 +122,7 @@ function EditorCanvas(props: CanvasProps) {
   const pointer = usePointerTools(props);
   const roomPreview = useRoomPreview(pointer.cursor?.point ?? null);
   const storey = pointer.shownStorey;
+  const highlight = useHighlight(storey.id);
   return (
     <svg
       ref={svgRef}
@@ -144,13 +146,13 @@ function EditorCanvas(props: CanvasProps) {
       <WallLayer
         storey={storey}
         viewport={vp.viewport}
-        selectedId={selection?.kind === 'wall' ? selection.id : undefined}
+        selectedIds={highlight.ids}
         interactive={tool === 'select'}
       />
       <OpeningLayer
         storey={storey}
         viewport={vp.viewport}
-        selectedId={selection?.kind === 'opening' ? selection.id : undefined}
+        selectedIds={highlight.ids}
         preview={
           pointer.hover && (tool === 'window' || tool === 'door')
             ? { kind: tool, target: pointer.hover }

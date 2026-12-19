@@ -24,6 +24,8 @@ import {
 import { syncWallLayout } from '@hf/geometry';
 import { create } from 'zustand';
 import { i18n } from '../i18n/setup';
+import type { ElementRef } from './elementRef';
+import { toggled } from './elementSelection';
 
 export type Tool = 'select' | 'wall' | 'room' | 'window' | 'door';
 
@@ -35,8 +37,8 @@ export type SectionView = 'temperature' | 'glaser';
 /** Which storeys the 3D view shows: all, up to the active one, or a horizontal section through it. */
 export type View3DScope = 'all' | 'upToActive' | 'section';
 
-/** Right-hand panel: properties of the selection, or the building's energy balance. */
-export type PanelTab = 'selection' | 'energy';
+/** Right-hand panel: the selection's properties, the element list, or the energy balance. */
+export type PanelTab = 'selection' | 'elements' | 'energy';
 
 export type Selection =
   | { readonly kind: 'wall'; readonly id: WallId }
@@ -59,6 +61,10 @@ interface ProjectState {
   readonly tool: Tool;
   readonly wallKind: WallKind;
   readonly selection: Selection;
+  /** Multi-selection of the element list (Shift-click); cleared by a normal selection. */
+  readonly elementSelection: readonly ElementRef[];
+  readonly toggleElement: (ref: ElementRef) => void;
+  readonly setElementSelection: (refs: readonly ElementRef[]) => void;
   readonly drawing: Drawing;
   readonly viewMode: ViewMode;
   readonly view3dScope: View3DScope;
@@ -105,6 +111,33 @@ const initialProject = newDefaultProject();
  * Every model change goes through here: wall thicknesses and side widths follow from the
  * constructions and the room side (same undo step as the change itself).
  */
+type SetState = (partial: Partial<ProjectState>) => void;
+
+/** View options of the panels (not part of the model, no undo). */
+const viewState = (set: SetState) => ({
+  viewMode: 'split' as ViewMode,
+  view3dScope: 'all' as View3DScope,
+  sectionView: 'temperature' as SectionView,
+  panelTab: 'selection' as PanelTab,
+  setViewMode: (viewMode: ViewMode) => set({ viewMode }),
+  setView3DScope: (view3dScope: View3DScope) => set({ view3dScope }),
+  setSectionView: (sectionView: SectionView) => set({ sectionView }),
+  setPanelTab: (panelTab: PanelTab) => set({ panelTab }),
+});
+
+/** Element multi-selection: shown in the "Bauteile" tab, replaces the single selection. */
+const elementSelectionState = (set: SetState, get: () => ProjectState) => ({
+  elementSelection: [] as readonly ElementRef[],
+  toggleElement: (ref: ElementRef) =>
+    set({
+      elementSelection: toggled(get().elementSelection, ref),
+      selection: null,
+      panelTab: 'elements',
+    }),
+  setElementSelection: (refs: readonly ElementRef[]) =>
+    set({ elementSelection: refs, selection: null }),
+});
+
 const commitSynced = (history: History<Project>, project: Project): History<Project> =>
   commit(history, syncWallLayout(project));
 
@@ -115,22 +148,21 @@ export const useProjectStore = create<ProjectState>()((set, get) => ({
   wallKind: 'exterior',
   selection: null,
   drawing: IDLE_DRAWING,
-  viewMode: 'split',
-  view3dScope: 'all',
-  sectionView: 'temperature',
-  setSectionView: (sectionView) => set({ sectionView }),
-  panelTab: 'selection',
-  setPanelTab: (panelTab) => set({ panelTab }),
+  ...viewState(set),
+  ...elementSelectionState(set, get),
   projectEpoch: 0,
-  setViewMode: (viewMode) => set({ viewMode }),
-  setView3DScope: (view3dScope) => set({ view3dScope }),
   apply: (fn) => set((s) => ({ history: commitSynced(s.history, fn(s.history.present)) })),
   applyToStorey: (fn) => get().apply((p) => updateStorey(p, get().activeStoreyId, fn)),
   undo: () => set((s) => withValidStorey({ history: undo(s.history), selection: null }, s)),
   redo: () => set((s) => withValidStorey({ history: redo(s.history), selection: null }, s)),
   setTool: (tool) => set({ tool, selection: null, drawing: IDLE_DRAWING }),
   setWallKind: (wallKind) => set({ wallKind }),
-  select: (selection) => set(selection ? { selection, panelTab: 'selection' } : { selection }),
+  select: (selection) =>
+    set(
+      selection
+        ? { selection, elementSelection: [], panelTab: 'selection' }
+        : { selection, elementSelection: [] },
+    ),
   setDrawing: (drawing) => set({ drawing }),
   setActiveStorey: (activeStoreyId) =>
     set({ activeStoreyId, selection: null, drawing: IDLE_DRAWING }),
@@ -155,6 +187,7 @@ export const useProjectStore = create<ProjectState>()((set, get) => ({
       history: createHistory(syncWallLayout(project)),
       activeStoreyId: firstStoreyId(project),
       selection: null,
+      elementSelection: [],
       drawing: IDLE_DRAWING,
       projectEpoch: s.projectEpoch + 1,
     })),
@@ -163,6 +196,7 @@ export const useProjectStore = create<ProjectState>()((set, get) => ({
       history: commitSynced(s.history, project),
       activeStoreyId: firstStoreyId(project),
       selection: null,
+      elementSelection: [],
       drawing: IDLE_DRAWING,
       projectEpoch: s.projectEpoch + 1,
     })),

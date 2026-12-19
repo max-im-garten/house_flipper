@@ -417,6 +417,59 @@
   },
   "panel": {
     "selection": "Selection",
-    "energy": "Energy"
+    "energy": "Energy",
+    "elements": "Elements"
+  },
+  "compass": {
+    "N": "N",
+    "NE": "NE",
+    "E": "E",
+    "SE": "SE",
+    "S": "S",
+    "SW": "SW",
+    "W": "W",
+    "NW": "NW"
+  },
+  "elements": {
+    "group": {
+      "exteriorWall": "Exterior walls",
+      "interiorWall": "Interior walls",
+      "window": "Windows",
+      "door": "Doors",
+      "floor": "Floor",
+      "ceiling": "Top ceiling",
+      "roof": "Roof"
+    },
+    "summary": {
+      "finalEnergy": "Final energy",
+      "costs": "Costs",
+      "class": "Efficiency class",
+      "ht": "H′T",
+      "heatLoad": "Heat load",
+      "pin": "Pin for comparison",
+      "unpin": "Clear comparison",
+      "pinnedHint": "Changes compared with the pinned state"
+    },
+    "hint": "Tick boxes, or Shift-click in the plan/3D, to select several elements. Then assign a construction or window to all of them.",
+    "selected": "{{count}} selected",
+    "clear": "Clear selection",
+    "mixed": "Select elements of one kind only (e.g. only exterior walls) to assign them a construction.",
+    "assign": "Construction of the selection",
+    "standard": "Default: {{name}}",
+    "standardNone": "Default (none)",
+    "mixedValue": "– mixed –",
+    "copyNew": "+ New construction as a copy",
+    "copyName": "{{name}} (copy)",
+    "newName": "New {{kind}}",
+    "sharedHint": "Changes apply to all {{count}} elements with this construction.",
+    "differentConstructions": "The selected elements have different constructions. Choose a common one above to edit it.",
+    "windowsTitle": "Windows/doors of the selection",
+    "noConstruction": "none",
+    "default": "Default",
+    "constructions": "Constructions in the project",
+    "usage": "{{count}} elements",
+    "unused": "unused",
+    "selectUsers": "Select the elements with this construction",
+    "outsideEnvelope": "not part of the envelope"
   }
 }

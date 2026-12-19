@@ -417,6 +417,59 @@
   },
   "panel": {
     "selection": "Auswahl",
-    "energy": "Energie"
+    "energy": "Energie",
+    "elements": "Bauteile"
+  },
+  "compass": {
+    "N": "N",
+    "NE": "NO",
+    "E": "O",
+    "SE": "SO",
+    "S": "S",
+    "SW": "SW",
+    "W": "W",
+    "NW": "NW"
+  },
+  "elements": {
+    "group": {
+      "exteriorWall": "Außenwände",
+      "interiorWall": "Innenwände",
+      "window": "Fenster",
+      "door": "Türen",
+      "floor": "Boden",
+      "ceiling": "Oberste Geschossdecke",
+      "roof": "Dach"
+    },
+    "summary": {
+      "finalEnergy": "Endenergie",
+      "costs": "Kosten",
+      "class": "Effizienzklasse",
+      "ht": "H′T",
+      "heatLoad": "Heizlast",
+      "pin": "Vergleich merken",
+      "unpin": "Vergleich löschen",
+      "pinnedHint": "Änderungen gegenüber dem gemerkten Stand"
+    },
+    "hint": "Häkchen setzen oder im Grundriss/3D mit Shift-Klick mehrere Bauteile wählen. Dann gemeinsam eine Konstruktion oder ein Fenster zuweisen.",
+    "selected": "{{count}} ausgewählt",
+    "clear": "Auswahl aufheben",
+    "mixed": "Bitte nur Bauteile einer Art wählen (z. B. nur Außenwände), um ihnen eine Konstruktion zuzuweisen.",
+    "assign": "Konstruktion der Auswahl",
+    "standard": "Standard: {{name}}",
+    "standardNone": "Standard (keine)",
+    "mixedValue": "– verschiedene –",
+    "copyNew": "+ Neue Konstruktion als Kopie",
+    "copyName": "{{name}} (Kopie)",
+    "newName": "{{kind}} neu",
+    "sharedHint": "Änderungen gelten für alle {{count}} Bauteile mit dieser Konstruktion.",
+    "differentConstructions": "Die gewählten Bauteile haben verschiedene Konstruktionen. Wähle oben eine gemeinsame, um sie zu bearbeiten.",
+    "windowsTitle": "Fenster/Türen der Auswahl",
+    "noConstruction": "keine",
+    "default": "Standard",
+    "constructions": "Konstruktionen im Projekt",
+    "usage": "{{count}} Bauteile",
+    "unused": "nicht verwendet",
+    "selectUsers": "Bauteile mit dieser Konstruktion auswählen",
+    "outsideEnvelope": "nicht Teil der Hülle"
   }
 }

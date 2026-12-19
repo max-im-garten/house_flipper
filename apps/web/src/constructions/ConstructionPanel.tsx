@@ -16,8 +16,8 @@ import {
   copyAsOwn,
   createConstructionFor,
   elementConstruction,
-  type ElementRef,
 } from './constructionCommands';
+import type { ConstructionRef } from '../state/elementRef';
 import { computeConstruction } from '@hf/energy';
 import { CrossSection } from './section/CrossSection';
 import { LayerStackEditor } from './LayerStackEditor';
@@ -26,7 +26,7 @@ import { ResultView } from './ResultView';
 const DEFAULT_VALUE = '';
 
 /** Construction of one element: choose/default/copy, edit layers, see U-value and Glaser. */
-export function ConstructionPanel({ elementRef }: { readonly elementRef: ElementRef }) {
+export function ConstructionPanel({ elementRef }: { readonly elementRef: ConstructionRef }) {
   const { t } = useTranslation();
   const project = useProjectStore(selectProject);
   const apply = useProjectStore((s) => s.apply);
@@ -109,7 +109,7 @@ export function ConstructionEditor(props: {
   );
 }
 
-function ConstructionSelect({ elementRef }: { readonly elementRef: ElementRef }) {
+function ConstructionSelect({ elementRef }: { readonly elementRef: ConstructionRef }) {
   const { t } = useTranslation();
   const project = useProjectStore(selectProject);
   const apply = useProjectStore((s) => s.apply);
