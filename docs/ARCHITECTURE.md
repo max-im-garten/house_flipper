@@ -43,6 +43,9 @@ src/viewer3d/     3D view (react-three-fiber, render on demand): BuildingModel (
                   from @hf/geometry, memoized per storey object), CameraFit, section clipping,
                   SceneProbe (mesh counts on the canvas for E2E)
 src/inspector/    Right panel: wall, opening, room and storey properties (incl. roof)
+src/constructions/ Layer-stack editor, material picker, cross-section, U-value/Glaser result,
+                  user products (IndexedDB, JSON export/import), catalogue store; pure adapter
+                  catalogue + construction → @hf/physics (thermalLayers, constructionResult)
 src/demo/         Demo house built with model operations (toolbar "Demo-Haus laden")
 src/persistence/  .hfp file save/open, IndexedDB autosave
 src/i18n/         de/en strings (identical keys, checked by a test)

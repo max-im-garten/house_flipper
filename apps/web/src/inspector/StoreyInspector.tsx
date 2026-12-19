@@ -1,6 +1,9 @@
 import type { DetectedRoom } from '@hf/geometry';
 import type { Storey } from '@hf/model';
 import { useTranslation } from 'react-i18next';
+import { ConstructionPanel } from '../constructions/ConstructionPanel';
+import { UserMaterialsSection } from '../constructions/UserMaterialsSection';
+import { selectProject, useProjectStore } from '../state/projectStore';
 import { formatArea } from '../editor2d/lengthInput';
 import { ReadOnly } from './fields';
 import { RoofInspector } from './RoofInspector';
@@ -15,6 +18,8 @@ export function StoreyInspector({
 }) {
   const { t } = useTranslation();
   const net = rooms.reduce((sum, r) => sum + r.netArea_m2, 0);
+  const storeys = useProjectStore(selectProject).storeys;
+  const isTop = storeys[storeys.length - 1]?.id === storey.id;
   return (
     <div>
       <h2 className="mb-3 font-semibold">{storey.name}</h2>
@@ -23,6 +28,15 @@ export function StoreyInspector({
       <ReadOnly label={t('storey.netArea')} value={formatArea(net)} testId="storey-net-area" />
       <p className="mt-4 text-xs text-slate-500">{t('storey.help')}</p>
       <RoofInspector storey={storey} />
+      <h3 className="mt-6 border-t border-slate-200 pt-4 font-semibold">{t('slab.floor')}</h3>
+      <ConstructionPanel elementRef={{ type: 'floor', storeyId: storey.id }} />
+      {isTop && !storey.roof && (
+        <>
+          <h3 className="mt-6 border-t border-slate-200 pt-4 font-semibold">{t('slab.ceiling')}</h3>
+          <ConstructionPanel elementRef={{ type: 'ceiling', storeyId: storey.id }} />
+        </>
+      )}
+      <UserMaterialsSection />
     </div>
   );
 }

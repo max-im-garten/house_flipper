@@ -18,7 +18,7 @@ export function Inspector() {
   const opening = selection?.kind === 'opening' ? storey.openings[selection.id] : undefined;
   return (
     <aside
-      className="w-72 shrink-0 overflow-y-auto border-l border-slate-300 bg-white p-4 text-sm"
+      className="w-96 shrink-0 overflow-y-auto border-l border-slate-300 bg-white p-4 text-sm"
       data-testid="inspector"
     >
       {wall && <WallInspector storey={storey} wall={wall} />}

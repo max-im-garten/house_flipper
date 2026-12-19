@@ -1,4 +1,6 @@
 import { removeWall, updateWall, type Storey, type Wall, type WallKind } from '@hf/model';
+import { ConstructionPanel } from '../constructions/ConstructionPanel';
+import { WallThicknessHint } from '../constructions/WallThicknessHint';
 import { useTranslation } from 'react-i18next';
 import { formatLength, parseLength_m } from '../editor2d/lengthInput';
 import { wallLength_m } from '../editor2d/wallOutline';
@@ -55,6 +57,10 @@ export function WallInspector({ storey, wall }: { readonly storey: Storey; reado
       >
         {t('wall.delete')}
       </button>
+      <ConstructionPanel
+        elementRef={{ type: 'wall', storeyId: storey.id, wallId: wall.id }}
+        footer={(c) => <WallThicknessHint wall={wall} construction={c} />}
+      />
     </div>
   );
 }

@@ -11,7 +11,9 @@
   },
   "dependencies": {
     "@hf/geometry": "workspace:*",
+    "@hf/materials-db": "workspace:*",
     "@hf/model": "workspace:*",
+    "@hf/physics": "workspace:*",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "i18next": "^27.2.15",
@@ -21,6 +23,7 @@
     "react-i18next": "^18.0.3",
     "three": "^0.187.0",
     "three-stdlib": "^2.36.1",
+    "zod": "^4.6.7",
     "zustand": "^5.1.0"
   },
   "devDependencies": {

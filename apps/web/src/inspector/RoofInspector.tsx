@@ -1,5 +1,6 @@
 import { DEFAULT_ROOF, setRoof, type Roof, type RoofType, type Storey } from '@hf/model';
 import { useTranslation } from 'react-i18next';
+import { ConstructionPanel } from '../constructions/ConstructionPanel';
 import { useProjectStore } from '../state/projectStore';
 import { CmField, DegreeField, Field, inputClass } from './fields';
 
@@ -39,6 +40,7 @@ export function RoofInspector({ storey }: { readonly storey: Storey }) {
         </select>
       </Field>
       {roof && <RoofFields roof={roof} onChange={patch} />}
+      {roof && <ConstructionPanel elementRef={{ type: 'roof', storeyId: storey.id }} />}
     </div>
   );
 }

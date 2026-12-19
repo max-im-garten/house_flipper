@@ -1,6 +1,7 @@
 import { removeOpening, updateOpening, type Opening, type OpeningKind } from '@hf/model';
 import { useTranslation } from 'react-i18next';
 import { formatLength } from '../editor2d/lengthInput';
+import { OpeningThermal } from '../constructions/OpeningThermal';
 import { useProjectStore } from '../state/projectStore';
 import { CmField, Field, inputClass, ReadOnly } from './fields';
 
@@ -47,6 +48,7 @@ export function OpeningInspector({ opening }: { readonly opening: Opening }) {
         value={`${(opening.width_m * opening.height_m).toLocaleString('de-DE', { maximumFractionDigits: 2 })} m²`}
       />
       <ReadOnly label={t('opening.position')} value={formatLength(opening.center_m)} />
+      <OpeningThermal opening={opening} />
       <button
         type="button"
         className="mt-2 rounded border border-red-300 px-3 py-1 text-red-700 hover:bg-red-50"

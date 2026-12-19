@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useCatalogueStore } from '../constructions/catalogueStore';
 import { Editor2D } from '../editor2d/Editor2D';
 import { Inspector } from '../inspector/Inspector';
 import { Viewer3D } from '../viewer3d/Viewer3D';
@@ -15,6 +17,9 @@ export function App() {
   const viewMode = useProjectStore((s) => s.viewMode);
   const ready = useRestoreAutosave();
   useGlobalShortcuts();
+  useEffect(() => {
+    void useCatalogueStore.getState().init();
+  }, []);
   return (
     <div className="flex h-full flex-col bg-slate-100 text-slate-900">
       <header className="flex items-center gap-3 border-b border-slate-300 bg-white px-4 py-2">

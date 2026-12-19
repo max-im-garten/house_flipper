@@ -3,7 +3,7 @@ import { HFP_TYPES, isAbort, type FsAccessWindow } from './fsAccess';
 
 const fsWindow = (): FsAccessWindow => window as unknown as FsAccessWindow;
 
-function downloadText(text: string, fileName: string): void {
+export function downloadText(text: string, fileName: string): void {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
   const link = document.createElement('a');
   link.href = url;

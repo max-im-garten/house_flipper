@@ -139,5 +139,123 @@
       "child": "Child's room",
       "bath": "Bathroom"
     }
+  },
+  "elementKind": {
+    "exteriorWall": "Exterior wall",
+    "interiorWall": "Interior wall",
+    "roof": "Roof",
+    "groundFloor": "Ground slab/basement ceiling",
+    "intermediateFloor": "Intermediate floor",
+    "topCeiling": "Top floor ceiling"
+  },
+  "construction": {
+    "title": "Construction",
+    "source": "Construction",
+    "default": "Default for {{kind}}",
+    "noDefault": "Default for {{kind}} (not set yet)",
+    "create": "Create construction",
+    "copy": "Copy as own construction",
+    "editingDefault": "You are editing the default: changes apply to all elements without their own construction.",
+    "name": "Name",
+    "order": "Layers from inside to outside",
+    "inside": "inside",
+    "outside": "outside",
+    "addLayer": "+ Layer",
+    "empty": "No layers yet – add the first layer.",
+    "thickness": "Thickness (cm)",
+    "moveIn": "Move inwards",
+    "moveOut": "Move outwards",
+    "remove": "Remove layer",
+    "inhomogeneous": "Inhomogeneous (e.g. rafters, studs)",
+    "share": "Area share (%)",
+    "secondMaterial": "Second material",
+    "chooseMaterial": "Choose material",
+    "ventilation": "Ventilation",
+    "total": "Total thickness",
+    "wallMismatch": "Wall thickness in plan: {{wall}} – construction: {{layers}}",
+    "applyThickness": "Apply wall thickness",
+    "sectionTitle": "Cross-section"
+  },
+  "ventilation": {
+    "unventilated": "still",
+    "slightlyVentilated": "slightly ventilated",
+    "wellVentilated": "well ventilated"
+  },
+  "result": {
+    "U": "U-value",
+    "UBridges": "U incl. thermal bridge surcharge 0.10",
+    "R": "Thermal resistance R_T",
+    "error": "Upper/lower limit deviation",
+    "glaser": "Condensation (Glaser, DIN 4108-3)",
+    "noCondensation": "No condensation in the element",
+    "ok": "Condensate {{mc}} kg/m², dries out (evaporation {{mev}} kg/m²)",
+    "tooMuchCondensate": "Too much condensate: {{mc}} kg/m² (allowed {{limit}} kg/m²)",
+    "doesNotDryOut": "Does not dry out: condensate {{mc}} kg/m², evaporation only {{mev}} kg/m²",
+    "notRequired": "No Glaser check needed here (ground contact or between heated rooms).",
+    "problems": "No λ value or unknown material: {{ids}}",
+    "estimate": "Estimate per DIN EN ISO 6946 / DIN 4108-3, without fastener correction."
+  },
+  "picker": {
+    "search": "Search (name, manufacturer)",
+    "category": "Category",
+    "all": "All",
+    "kind": "Origin",
+    "maxLambda": "λ at most (W/mK)",
+    "hits": "{{n}} results",
+    "close": "Close",
+    "lambda": "λ = {{v}} W/mK",
+    "noLambda": "sd = {{v}} m"
+  },
+  "materialKind": {
+    "generic": "Standard value",
+    "product": "Product",
+    "user": "Own"
+  },
+  "category": {
+    "masonry": "Masonry",
+    "insulation": "Insulation",
+    "concrete": "Concrete",
+    "mortar-plaster": "Mortar/plaster",
+    "screed": "Screed",
+    "gypsum": "Gypsum/drywall",
+    "membrane": "Foil/membrane",
+    "wood-based-board": "Wood-based board",
+    "metal": "Metal",
+    "natural-stone": "Natural stone",
+    "roofing": "Roofing/sealing",
+    "flooring": "Floor covering",
+    "timber": "Timber",
+    "soil": "Soil/fill",
+    "glass": "Glass",
+    "air-layer": "Air layer"
+  },
+  "userMaterial": {
+    "title": "Own product",
+    "add": "Add own product",
+    "name": "Name",
+    "manufacturer": "Manufacturer",
+    "lambda": "λ design value (W/mK)",
+    "rho": "Density ρ (kg/m³)",
+    "c": "Heat capacity c (J/kgK)",
+    "mu": "μ (e.g. 5 or 5/10)",
+    "notes": "Source (data sheet, URL)",
+    "save": "Save",
+    "cancel": "Cancel",
+    "invalid": "Name and λ > 0 are required.",
+    "export": "Export own products",
+    "import": "Import own products",
+    "imported": "{{n}} own products imported",
+    "importError": "Not a valid own-products file.",
+    "delete": "Delete"
+  },
+  "thermal": {
+    "window": "Window product",
+    "none": "– none –",
+    "manualU": "Manual U-value (W/m²K)",
+    "effectiveU": "U-value"
+  },
+  "slab": {
+    "floor": "Floor of this storey",
+    "ceiling": "Ceiling to the attic"
   }
 }

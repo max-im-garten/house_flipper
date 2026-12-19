@@ -67,7 +67,7 @@ export function CommitInput(props: {
   );
 }
 
-const toCm = (m: number) => (m * 100).toLocaleString('de-DE', { maximumFractionDigits: 1 });
+const toCm = (m: number) => (m * 100).toLocaleString('de-DE', { maximumFractionDigits: 2 });
 
 /** A length field edited in centimetres; commits metres. Empty or invalid input snaps back. */
 export function CmField(props: {

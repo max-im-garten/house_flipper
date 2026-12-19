@@ -139,5 +139,123 @@
       "child": "Kind",
       "bath": "Bad"
     }
+  },
+  "elementKind": {
+    "exteriorWall": "Außenwand",
+    "interiorWall": "Innenwand",
+    "roof": "Dach",
+    "groundFloor": "Bodenplatte/Kellerdecke",
+    "intermediateFloor": "Geschossdecke",
+    "topCeiling": "Oberste Geschossdecke"
+  },
+  "construction": {
+    "title": "Aufbau",
+    "source": "Konstruktion",
+    "default": "Standard für {{kind}}",
+    "noDefault": "Standard für {{kind}} (noch nicht festgelegt)",
+    "create": "Aufbau anlegen",
+    "copy": "Als eigene Konstruktion kopieren",
+    "editingDefault": "Du bearbeitest den Standard: Änderungen gelten für alle Bauteile ohne eigene Konstruktion.",
+    "name": "Name",
+    "order": "Schichten von innen nach außen",
+    "inside": "innen",
+    "outside": "außen",
+    "addLayer": "+ Schicht",
+    "empty": "Noch keine Schichten – füge die erste Schicht hinzu.",
+    "thickness": "Dicke (cm)",
+    "moveIn": "Nach innen schieben",
+    "moveOut": "Nach außen schieben",
+    "remove": "Schicht entfernen",
+    "inhomogeneous": "Inhomogen (z. B. Sparren, Ständer)",
+    "share": "Flächenanteil (%)",
+    "secondMaterial": "Zweites Material",
+    "chooseMaterial": "Material wählen",
+    "ventilation": "Belüftung",
+    "total": "Gesamtdicke",
+    "wallMismatch": "Wanddicke im Grundriss: {{wall}} – Aufbau: {{layers}}",
+    "applyThickness": "Wanddicke übernehmen",
+    "sectionTitle": "Querschnitt"
+  },
+  "ventilation": {
+    "unventilated": "ruhend",
+    "slightlyVentilated": "schwach belüftet",
+    "wellVentilated": "stark belüftet (hinterlüftet)"
+  },
+  "result": {
+    "U": "U-Wert",
+    "UBridges": "U inkl. Wärmebrückenzuschlag 0,10",
+    "R": "Wärmedurchlasswiderstand R_T",
+    "error": "Abweichung Ober-/Untergrenze",
+    "glaser": "Tauwasser (Glaser, DIN 4108-3)",
+    "noCondensation": "Kein Tauwasser im Bauteil",
+    "ok": "Tauwasser {{mc}} kg/m², trocknet aus (Verdunstung {{mev}} kg/m²)",
+    "tooMuchCondensate": "Zu viel Tauwasser: {{mc}} kg/m² (zulässig {{limit}} kg/m²)",
+    "doesNotDryOut": "Trocknet nicht aus: Tauwasser {{mc}} kg/m², Verdunstung nur {{mev}} kg/m²",
+    "notRequired": "Glaser-Nachweis hier nicht nötig (erdberührt oder zwischen beheizten Räumen).",
+    "problems": "Kein λ-Wert oder unbekanntes Material: {{ids}}",
+    "estimate": "Orientierungswert nach DIN EN ISO 6946 / DIN 4108-3, ohne Befestigungsmittel-Korrektur."
+  },
+  "picker": {
+    "search": "Suchen (Name, Hersteller)",
+    "category": "Kategorie",
+    "all": "Alle",
+    "kind": "Herkunft",
+    "maxLambda": "λ höchstens (W/mK)",
+    "hits": "{{n}} Treffer",
+    "close": "Schließen",
+    "lambda": "λ = {{v}} W/mK",
+    "noLambda": "sd = {{v}} m"
+  },
+  "materialKind": {
+    "generic": "Normwert",
+    "product": "Produkt",
+    "user": "Eigenes"
+  },
+  "category": {
+    "masonry": "Mauerwerk",
+    "insulation": "Dämmstoff",
+    "concrete": "Beton",
+    "mortar-plaster": "Mörtel/Putz",
+    "screed": "Estrich",
+    "gypsum": "Gips/Trockenbau",
+    "membrane": "Folie/Bahn",
+    "wood-based-board": "Holzwerkstoffplatte",
+    "metal": "Metall",
+    "natural-stone": "Naturstein",
+    "roofing": "Dachdeckung/Abdichtung",
+    "flooring": "Bodenbelag",
+    "timber": "Holz",
+    "soil": "Erdreich/Schüttung",
+    "glass": "Glas",
+    "air-layer": "Luftschicht"
+  },
+  "userMaterial": {
+    "title": "Eigenes Produkt",
+    "add": "Eigenes Produkt anlegen",
+    "name": "Bezeichnung",
+    "manufacturer": "Hersteller",
+    "lambda": "λ Bemessungswert (W/mK)",
+    "rho": "Rohdichte ρ (kg/m³)",
+    "c": "Wärmekapazität c (J/kgK)",
+    "mu": "μ (z. B. 5 oder 5/10)",
+    "notes": "Quelle (Datenblatt, URL)",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "invalid": "Bezeichnung und λ > 0 sind nötig.",
+    "export": "Eigene Produkte exportieren",
+    "import": "Eigene Produkte importieren",
+    "imported": "{{n}} eigene Produkte importiert",
+    "importError": "Keine gültige Datei mit eigenen Produkten.",
+    "delete": "Löschen"
+  },
+  "thermal": {
+    "window": "Fensterprodukt",
+    "none": "– keins –",
+    "manualU": "U-Wert manuell (W/m²K)",
+    "effectiveU": "U-Wert"
+  },
+  "slab": {
+    "floor": "Fußboden dieses Geschosses",
+    "ceiling": "Decke zum Dachboden"
   }
 }

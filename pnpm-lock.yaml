@@ -68,9 +68,15 @@ importers:
       '@hf/geometry':
         specifier: workspace:*
         version: link:../../packages/geometry
+      '@hf/materials-db':
+        specifier: workspace:*
+        version: link:../../packages/materials-db
       '@hf/model':
         specifier: workspace:*
         version: link:../../packages/model
+      '@hf/physics':
+        specifier: workspace:*
+        version: link:../../packages/physics
       '@react-three/drei':
         specifier: ^10.7.9
         version: 10.7.9(@react-three/fiber@9.8.2(@types/react@19.3.4)(immer@11.2.15)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.187.0))(@types/react@19.3.4)(@types/three@0.187.0)(immer@11.2.15)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.187.0)
@@ -98,6 +104,9 @@ importers:
       three-stdlib:
         specifier: ^2.36.1
         version: 2.36.1(three@0.187.0)
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
       zustand:
         specifier: ^5.1.0
         version: 5.1.0(@types/react@19.3.4)(immer@11.2.15)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
