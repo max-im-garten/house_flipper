@@ -1,0 +1,68 @@
+import { removeMeasure, updateMeasure, type Measure } from '@hf/model';
+import { useTranslation } from 'react-i18next';
+import { ConstructionEditor } from '../constructions/ConstructionPanel';
+import { fmtDec } from '../energy/energyFormat';
+import { selectProject, useProjectStore } from '../state/projectStore';
+
+function MeasureItem({ m }: { readonly m: Measure }) {
+  const { t } = useTranslation();
+  const project = useProjectStore(selectProject);
+  const apply = useProjectStore((s) => s.apply);
+  const construction =
+    m.action.type === 'construction' ? project.constructions[m.action.constructionId] : undefined;
+  const what =
+    m.action.type === 'window'
+      ? `U = ${fmtDec(m.action.U_W_m2K ?? 0, 2)} W/(m²K)`
+      : (construction?.name ?? '–');
+  return (
+    <li className="border-b border-slate-100 py-1" data-testid="measure">
+      <div className="flex items-start gap-2">
+        <input
+          type="checkbox"
+          className="mt-1"
+          checked={m.enabled}
+          aria-label={t('measures.enabled')}
+          data-testid="measure-enabled"
+          onChange={() => apply((p) => updateMeasure(p, m.id, { enabled: !m.enabled }))}
+        />
+        <div className="min-w-0 flex-1">
+          <span className="block font-medium">{m.name}</span>
+          <span className="block text-xs text-slate-500">
+            {t('measures.targets', { count: m.targets.length })} → {what}
+          </span>
+        </div>
+        <button
+          type="button"
+          className="text-slate-400 hover:text-red-600"
+          title={t('measures.delete')}
+          onClick={() => apply((p) => removeMeasure(p, m.id))}
+        >
+          ×
+        </button>
+      </div>
+      {construction && (
+        <details className="mt-1 ml-6" open={construction.layers.length === 0}>
+          <summary className="cursor-pointer text-xs text-sky-700">
+            {t('measures.editConstruction')}
+          </summary>
+          <ConstructionEditor construction={construction} isDefault={false} />
+        </details>
+      )}
+    </li>
+  );
+}
+
+/** The planned measures; each can be switched on/off, edited or deleted. */
+export function MeasureList() {
+  const { t } = useTranslation();
+  const measures = useProjectStore((s) => s.history.present.measures);
+  if (measures.length === 0)
+    return <p className="mb-3 text-xs text-slate-500">{t('measures.none')}</p>;
+  return (
+    <ul className="mb-4 text-sm" data-testid="measure-list">
+      {measures.map((m) => (
+        <MeasureItem key={m.id} m={m} />
+      ))}
+    </ul>
+  );
+}

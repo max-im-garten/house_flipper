@@ -1,11 +1,9 @@
 import type { EnergyAnalysis } from '@hf/energy';
 import { useTranslation } from 'react-i18next';
 import { fmtDec, fmtInt } from '../energy/energyFormat';
-import { useBaselineStore } from './baselineStore';
-import { delta, summarise, type Delta, type EnergySummary } from './energySummary';
-
-/** Below this relative change a delta counts as "no change". */
-const NEUTRAL_REL = 0.0005;
+import { DeltaText } from '../energy/DeltaText';
+import { useMeasuresAnalysis } from '../energy/useEnergyAnalysis';
+import { delta, summarise } from './energySummary';
 
 type NumericKey = 'finalEnergy_kWh' | 'costs_EUR' | 'H_T_prime_W_m2K' | 'heatLoad_W';
 
@@ -37,25 +35,6 @@ const FIGURES: readonly {
   },
 ];
 
-function DeltaText(props: {
-  readonly d: Delta | undefined;
-  readonly format: (n: number) => string;
-}) {
-  const { d } = props;
-  if (!d) return null;
-  const neutral = d.rel === undefined ? d.abs === 0 : Math.abs(d.rel) < NEUTRAL_REL;
-  const colour = neutral ? 'text-slate-400' : d.abs < 0 ? 'text-emerald-700' : 'text-red-700';
-  const sign = d.abs > 0 ? '+' : d.abs < 0 ? '−' : '±';
-  const rel = d.rel === undefined ? '' : ` (${sign}${fmtDec(Math.abs(d.rel) * 100, 1)} %)`;
-  return (
-    <span className={`block text-xs ${colour}`} data-testid="summary-delta">
-      {sign}
-      {props.format(Math.abs(d.abs))}
-      {rel}
-    </span>
-  );
-}
-
 function Figure(props: {
   readonly label: string;
   readonly value: string;
@@ -73,42 +52,12 @@ function Figure(props: {
   );
 }
 
-function PinControls({ now }: { readonly now: EnergySummary }) {
-  const { t } = useTranslation();
-  const { baseline, setBaseline } = useBaselineStore();
-  return (
-    <div className="mt-2 flex items-center gap-2 text-xs">
-      <button
-        type="button"
-        className="rounded border border-slate-300 px-2 py-0.5 hover:bg-slate-50"
-        data-testid="summary-pin"
-        onClick={() => setBaseline(now)}
-      >
-        {t('elements.summary.pin')}
-      </button>
-      {baseline && (
-        <>
-          <button
-            type="button"
-            className="text-sky-700 hover:underline"
-            data-testid="summary-unpin"
-            onClick={() => setBaseline(null)}
-          >
-            {t('elements.summary.unpin')}
-          </button>
-          <span className="text-slate-400">{t('elements.summary.pinnedHint')}</span>
-        </>
-      )}
-    </div>
-  );
-}
-
-/** Headline figures of the energy balance, with the change against the pinned state. */
+/** Headline figures of the existing building, and the change the enabled measures would bring. */
 export function EnergySummaryBar({ analysis }: { readonly analysis: EnergyAnalysis }) {
   const { t } = useTranslation();
-  const baseline = useBaselineStore((s) => s.baseline);
+  const withMeasures = useMeasuresAnalysis();
   const now = summarise(analysis);
-  const changedClass = baseline && baseline.efficiencyClass !== now.efficiencyClass;
+  const after = withMeasures && summarise(withMeasures);
   return (
     <section
       className="sticky -top-4 z-10 -mx-4 mb-3 border-b border-slate-200 bg-white px-4 pt-1 pb-2"
@@ -125,21 +74,25 @@ export function EnergySummaryBar({ analysis }: { readonly analysis: EnergyAnalys
               value={format(value)}
               testId={testId}
             >
-              {baseline && <DeltaText d={delta(value, baseline[key])} format={format} />}
+              {after && (
+                <span className="block">
+                  {t('measures.withMeasures')}:{' '}
+                  <DeltaText d={delta(after[key], value)} format={format} />
+                </span>
+              )}
             </Figure>
           );
         })}
         <Figure
           label={t('elements.summary.class')}
           value={
-            changedClass
-              ? `${baseline.efficiencyClass} → ${now.efficiencyClass}`
+            after && after.efficiencyClass !== now.efficiencyClass
+              ? `${now.efficiencyClass} → ${after.efficiencyClass}`
               : now.efficiencyClass
           }
           testId="summary-class"
         />
       </div>
-      <PinControls now={now} />
     </section>
   );
 }

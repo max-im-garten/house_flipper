@@ -15,6 +15,19 @@ Done and pushed on `stage/4-energy`:
 
 HF request: `docs/feedback/stage-4.md`, section "HF 4b".
 
+Also done: **Maßnahmen** (user request, replaces "Vergleich merken"):
+
+- model `Measure`, schema v6, `applyMeasures`
+- tab "Maßnahmen": plan a measure for selected elements (a new construction as a copy, or window U)
+- comparison Bestand vs. mit Maßnahmen in the Maßnahmen tab, the Energie tab and the Bauteile summary
+
+Ideas for later measures work:
+
+- costs per measure
+- a window product in window measures
+- reordering measures
+- showing the "after" state in 3D
+
 Next: **F heatmap overlay**. Already in place:
 
 - pure `apps/web/src/overlay/metricScales.ts` and `overlayData.ts` (tested)

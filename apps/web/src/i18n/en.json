@@ -418,7 +418,8 @@
   "panel": {
     "selection": "Selection",
     "energy": "Energy",
-    "elements": "Elements"
+    "elements": "Elements",
+    "measures": "Measures"
   },
   "compass": {
     "N": "N",
@@ -445,10 +446,7 @@
       "costs": "Costs",
       "class": "Efficiency class",
       "ht": "H′T",
-      "heatLoad": "Heat load",
-      "pin": "Pin for comparison",
-      "unpin": "Clear comparison",
-      "pinnedHint": "Changes compared with the pinned state"
+      "heatLoad": "Heat load"
     },
     "hint": "Tick boxes, or Shift-click in the plan/3D, to select several elements. Then assign a construction or window to all of them.",
     "selected": "{{count}} selected",
@@ -471,5 +469,26 @@
     "unused": "unused",
     "selectUsers": "Select the elements with this construction",
     "outsideEnvelope": "not part of the envelope"
+  },
+  "measures": {
+    "title": "Refurbishment measures",
+    "before": "Existing",
+    "after": "With measures",
+    "withMeasures": "with measures",
+    "energyTitle": "Effect of the measures",
+    "hint": "Tick elements below, or Shift-click them in the plan/3D, to plan a measure for them. The existing building stays unchanged.",
+    "pick": "Select elements",
+    "new": "New measure",
+    "name": "Name",
+    "defaultName": "Refurbish {{kind}}",
+    "defaultWindowName": "Replace windows",
+    "newConstruction": "New construction ({{kind}})",
+    "copyCurrent": "Copy of the current construction (then change its layers)",
+    "create": "Add measure",
+    "none": "No measures planned yet.",
+    "enabled": "Include this measure",
+    "targets": "{{count}} elements",
+    "delete": "Delete measure",
+    "editConstruction": "Edit construction"
   }
 }

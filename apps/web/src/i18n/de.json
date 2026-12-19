@@ -418,7 +418,8 @@
   "panel": {
     "selection": "Auswahl",
     "energy": "Energie",
-    "elements": "Bauteile"
+    "elements": "Bauteile",
+    "measures": "Maßnahmen"
   },
   "compass": {
     "N": "N",
@@ -445,10 +446,7 @@
       "costs": "Kosten",
       "class": "Effizienzklasse",
       "ht": "H′T",
-      "heatLoad": "Heizlast",
-      "pin": "Vergleich merken",
-      "unpin": "Vergleich löschen",
-      "pinnedHint": "Änderungen gegenüber dem gemerkten Stand"
+      "heatLoad": "Heizlast"
     },
     "hint": "Häkchen setzen oder im Grundriss/3D mit Shift-Klick mehrere Bauteile wählen. Dann gemeinsam eine Konstruktion oder ein Fenster zuweisen.",
     "selected": "{{count}} ausgewählt",
@@ -471,5 +469,26 @@
     "unused": "nicht verwendet",
     "selectUsers": "Bauteile mit dieser Konstruktion auswählen",
     "outsideEnvelope": "nicht Teil der Hülle"
+  },
+  "measures": {
+    "title": "Sanierungsmaßnahmen",
+    "before": "Bestand",
+    "after": "Mit Maßnahmen",
+    "withMeasures": "mit Maßnahmen",
+    "energyTitle": "Wirkung der Maßnahmen",
+    "hint": "Bauteile unten ankreuzen oder im Grundriss/3D mit Shift-Klick wählen, um eine Maßnahme für sie anzulegen. Der Bestand bleibt unverändert.",
+    "pick": "Bauteile wählen",
+    "new": "Neue Maßnahme",
+    "name": "Name",
+    "defaultName": "{{kind}} sanieren",
+    "defaultWindowName": "Fenster tauschen",
+    "newConstruction": "Neue Konstruktion ({{kind}})",
+    "copyCurrent": "Kopie der bisherigen Konstruktion (danach Schichten ändern)",
+    "create": "Maßnahme anlegen",
+    "none": "Noch keine Maßnahmen geplant.",
+    "enabled": "Maßnahme berücksichtigen",
+    "targets": "{{count}} Bauteile",
+    "delete": "Maßnahme löschen",
+    "editConstruction": "Konstruktion bearbeiten"
   }
 }

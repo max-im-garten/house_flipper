@@ -7,12 +7,10 @@ async function openDemoElements(page: Page) {
   await expect(page.getByTestId('element-list')).toBeVisible();
 }
 
-test('insulates all ground-floor exterior walls via a copy and compares the result', async ({
-  page,
-}) => {
+test('insulates all ground-floor exterior walls via a copy', async ({ page }) => {
   await openDemoElements(page);
   const areas = await page.getByTestId('room-area').allTextContents();
-  await page.getByTestId('summary-pin').click();
+  const finalBefore = await page.getByTestId('summary-final').textContent();
   await page.getByTestId('element-group-check-exteriorWall').first().click();
   await expect(page.getByTestId('selection-count')).toHaveText(/^\d+ ausgewählt$/);
   await page
@@ -28,8 +26,8 @@ test('insulates all ground-floor exterior walls via a copy and compares the resu
   await thickness.press('Enter');
   await expect(page.getByTestId('layer-row')).toHaveCount(layers + 1);
 
-  // Lower final energy than the pinned state, rooms keep their inner size
-  await expect(page.getByTestId('summary-delta').first()).toContainText('−');
+  // The Bestand changes (this tab edits it), rooms keep their inner size
+  await expect(page.getByTestId('summary-final')).not.toHaveText(finalBefore ?? '');
   await expect(page.getByTestId('room-area')).toHaveText(areas);
   await expect(page.getByTestId('project-constructions')).toContainText('(Kopie)');
 

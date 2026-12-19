@@ -3,6 +3,7 @@ import { PanelResizeHandle } from '../app/PanelResizeHandle';
 import { useResizablePanel } from '../app/useResizablePanel';
 import { ElementsPanel } from '../elements/ElementsPanel';
 import { EnergyPanel } from '../energy/EnergyPanel';
+import { MeasuresPanel } from '../measures/MeasuresPanel';
 import { useRooms } from '../editor2d/useRooms';
 import { selectActiveStorey, useProjectStore } from '../state/projectStore';
 import { OpeningInspector } from './OpeningInspector';
@@ -35,6 +36,8 @@ export function Inspector() {
           <EnergyPanel />
         ) : tab === 'elements' ? (
           <ElementsPanel />
+        ) : tab === 'measures' ? (
+          <MeasuresPanel />
         ) : (
           <>
             {wall && <WallInspector storey={storey} wall={wall} />}

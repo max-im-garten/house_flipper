@@ -6,12 +6,14 @@ import { HeatingSettings } from './HeatingSettings';
 import { MissingWarning } from './MissingWarning';
 import { PriceSettings } from './PriceSettings';
 import { SiteSettings } from './SiteSettings';
-import { useEnergyAnalysis } from './useEnergyAnalysis';
+import { MeasuresComparison } from './MeasuresComparison';
+import { useEnergyAnalysis, useMeasuresAnalysis } from './useEnergyAnalysis';
 
 /** Energy tab: building-wide inputs and the energy balance results. */
 export function EnergyPanel() {
   const { t } = useTranslation();
   const analysis = useEnergyAnalysis();
+  const withMeasures = useMeasuresAnalysis();
   const hasBuilding = analysis.heatedVolume_m3 > 0;
   return (
     <div data-testid="energy-panel">
@@ -19,6 +21,12 @@ export function EnergyPanel() {
       {hasBuilding ? (
         <>
           <MissingWarning missing={analysis.missing} />
+          {withMeasures && (
+            <>
+              <h3 className="mb-2 font-semibold">{t('measures.energyTitle')}</h3>
+              <MeasuresComparison before={analysis} after={withMeasures} />
+            </>
+          )}
           <EnergyResults analysis={analysis} />
         </>
       ) : (

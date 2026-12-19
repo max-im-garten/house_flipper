@@ -38,7 +38,7 @@ export type SectionView = 'temperature' | 'glaser';
 export type View3DScope = 'all' | 'upToActive' | 'section';
 
 /** Right-hand panel: the selection's properties, the element list, or the energy balance. */
-export type PanelTab = 'selection' | 'elements' | 'energy';
+export type PanelTab = 'selection' | 'elements' | 'measures' | 'energy';
 
 export type Selection =
   | { readonly kind: 'wall'; readonly id: WallId }
@@ -132,7 +132,8 @@ const elementSelectionState = (set: SetState, get: () => ProjectState) => ({
     set({
       elementSelection: toggled(get().elementSelection, ref),
       selection: null,
-      panelTab: 'elements',
+      // Shift-click picks elements for the element list, or for a new measure.
+      panelTab: get().panelTab === 'measures' ? 'measures' : 'elements',
     }),
   setElementSelection: (refs: readonly ElementRef[]) =>
     set({ elementSelection: refs, selection: null }),

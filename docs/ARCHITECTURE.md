@@ -57,11 +57,12 @@ src/editor2d/     2D editor: Editor2D, layers/ (grid, underlay, rooms, walls, op
 src/viewer3d/     3D view (react-three-fiber, render on demand): BuildingModel (per-storey meshes
                   from @hf/geometry, memoized per storey object), CameraFit, section clipping,
                   SceneProbe (mesh counts on the canvas for E2E)
-src/inspector/    Right panel with tabs "Auswahl" / "Bauteile" / "Energie": wall, opening, room and storey
+src/inspector/    Right panel with tabs "Auswahl" / "Bauteile" / "Maßnahmen" / "Energie": wall, opening, room and storey
                   properties
 src/elements/     "Bauteile" tab: all elements grouped per storey and kind (elementRows), bulk
-                  construction / window assignment (bulkCommands), energy summary with a pinned
-                  comparison (session-only baselineStore)
+                  construction / window assignment of the Bestand (bulkCommands), energy summary
+src/measures/     "Maßnahmen" tab: plan measures for selected elements (model `Measure`); the energy
+                  tab and summaries compare the Bestand with `applyMeasures(project)`
 src/energy/       Energy tab: site, envelope, heating and price settings; results dashboard
                   (annual figures, efficiency class scale, room heat loads, missing U-values)
 src/constructions/ Layer-stack editor, material picker, cross-section, U-value/Glaser result,
