@@ -1,5 +1,5 @@
+import type { VentilationKind } from '@hf/model';
 // Structurally identical to VentilationKind in @hf/model (not on this branch yet; the main session unifies).
-export type HeatLoadVentilationKind = 'window' | 'exhaustAir' | 'balanced';
 
 export interface RoomSurface {
   readonly area_m2: number;
@@ -23,7 +23,7 @@ export interface DesignConditions {
   readonly theta_e_C: number; // design outdoor temperature
   readonly theta_me_C: number; // annual mean outdoor temperature (ground)
   readonly n50_per_h: number;
-  readonly ventilationKind: HeatLoadVentilationKind;
+  readonly ventilationKind: VentilationKind;
   readonly heatRecovery?: number;
   readonly thermalBridgeSurcharge_W_m2K: number;
 }
