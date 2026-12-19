@@ -1,7 +1,32 @@
 # Status
 
-**Current stage:** 4, energy balance + heating system (stages 2 and 3 done, tagged `v0.2.0` and `v0.3.0`)
+**Current stage:** 4, energy balance + heating system (stages 2 and 3 done, tagged `v0.2.0` and `v0.3.0`). Branch `stage/4-energy`, waiting for the HF gate (`docs/feedback/stage-4.md`).
 **Last updated:** 2026-12-19
+
+## Done (stage 4, branch `stage/4-energy`)
+
+- Schema v4: `project.energy` (postcode, design temperature override, construction year, ventilation + n50 + heat recovery, heating system, thermal bridge option, prices) and room target temperature. Migration 3 → 4.
+- `@hf/climate` (Sonnet agent): 15 TRY regions (monthly temperatures), Potsdam reference irradiation for 33 orientations/tilts with interpolation, 42 towns with design temperature, postcode → town/region.
+- `@hf/physics` (Sonnet agent + review): monthly balance per DIN V 4108-6 (transmission incl. ΔU_WB and F_x, ventilation, solar and internal gains, utilisation factor), room heat load simplified per DIN EN 12831-1.
+- `@hf/heating` (Sonnet agent + review): generator expenditure factors, distribution/storage/emission losses, heat pump SPF by flow temperature, hot water, auxiliary energy, primary energy, CO₂, costs, GEG efficiency class.
+- `@hf/geometry` envelope: building envelope with external dimensions (walls, windows, doors, roof, top ceiling, ground floor, azimuth/tilt) and room envelopes with internal dimensions and neighbour links.
+- `@hf/energy` (new): `analyseBuilding` joins it all; U-values from constructions and window products; reports surfaces without a U-value instead of guessing. The construction adapter moved here from the web app.
+- Web: right panel with tabs "Auswahl" / "Energie". The energy tab shows annual figures with the local climate, the efficiency class (reference climate) on an A+…H scale, building figures (V_e, A_N, A, A/V_e, H′_T, H_V), the room heat load table, a warning for missing U-values, and the methods and sources. Settings: location, ventilation and envelope, heating and hot water, prices. Target temperature per room in the room inspector. The demo house has postcode 14467 and year 1995.
+- Tests: 349 unit tests, 17 Playwright E2E (2 new: energy tab with heating change + undo, room target temperature).
+
+## Open / next
+
+- [ ] **Stage 4 HF:** compare computed consumption with real bills (`docs/feedback/stage-4.md`). Then merge to `main` and tag `v0.4.0`.
+- [ ] Stage 4 values to verify against the documents: DIN V 4108-6 tables (utilisation a_0/τ_0, F_x, internal gains 5 W/m²), A_N = 0.32·V_e, window g 0.6 default, DIN V 4701-10 loss and auxiliary values, the EN 12831 annex example building (the tests use hand calculations), see `packages/physics/HEAT_BALANCE.md`, `packages/climate/README.md`, `packages/heating/README.md`.
+- Stage 4 simplifications: regional irradiation reuses Potsdam; postcode → town is our own nearest-town mapping; ground loss via F_x (no ISO 13370); room loads use the floor U without soil resistance; building heat load is the plain sum of room loads; a storey wider than the one above gets no exposed ceiling there; the analysis runs on the main thread (moves to a worker in stage 5).
+
+## Still open from earlier stages
+
+- [ ] U-value comparison with ubakus.de (stage 3 HF step 10) still to be reported.
+- [ ] **Verify against the standards.** Reviewed 2026-12-19 from knowledge of the standards (constants, Table 7/8, Glaser climate and limits, ΔU_WB, ISO 10456 fill-ins all match); still to confirm against the documents themselves: Glaser climate and limits (DIN 4108-3:2018 Annex A / §5.2), ISO 6946 Table 8 air-layer values, ΔU_WB options, and the generic ISO 10456 c/μ fill-ins (`packages/materials-db/src/genericDefaults.ts`). The unit-test references are written-out hand calculations, not worked examples from the standards.
+- Not done yet: wood moisture check in Glaser (§5.2.1), ISO 6946 Annex F corrections (fasteners, air gaps), tapered layers, ISO 13370 ground floors, door products, U-value colouring in 3D, default constructions by building age (Bundesanzeiger Tabelle 2).
+- [ ] Still open from stage 1 HF: compare room areas with the real floor plan; file save/open round trip.
+- Seed gaps: ρ for most insulation and many products, c for XPS/PUR/stone wool and several products, μ for some products (list in `seedIntegrity.test.ts`). Needed by stage 5 (transient simulation).
 
 ## Done (stage 3, branch `stage/3-materials`, branched from `stage/2-3d`)
 
@@ -10,15 +35,6 @@
 - `packages/physics`: U-value per DIN EN ISO 6946:2018 (surface resistances by direction, air layers Table 8, unventilated/slightly/well ventilated, upper/lower limit), flat-rate ΔU_WB, Glaser per DIN 4108-3:2018 Annex A (p_sat per ISO 13788, condensation planes, evaporation, 1.0/0.5 kg/m² limits).
 - Web: construction panel in the wall, roof and storey inspectors. Default vs own construction, layer editor (add/remove/reorder, thickness, inhomogeneous share, ventilation), material picker with filters, live U-value, U incl. ΔU_WB, Glaser verdict, cross-section with temperature (red → blue) and dew point over the thickness, switchable to the Glaser diagram over s_d, wall-thickness hint. Window product and manual U-value in the opening inspector. Own products in IndexedDB with JSON export/import. The demo house has constructions for all element kinds and window products.
 - Tests: 218 unit tests, 13 Playwright E2E (3 new: wall construction flow, λ filter + own product, demo U-values).
-
-## Open / next
-
-- [ ] Stage 4: climate by postcode, heat load (EN 12831), monthly balance, H_T′, heating system, final/primary energy, dashboard (branch `stage/4-energy`).
-- [ ] U-value comparison with ubakus.de (stage 3 HF step 10) still to be reported.
-- [ ] **Verify against the standards.** Reviewed 2026-12-19 from knowledge of the standards (constants, Table 7/8, Glaser climate and limits, ΔU_WB, ISO 10456 fill-ins all match); still to confirm against the documents themselves: Glaser climate and limits (DIN 4108-3:2018 Annex A / §5.2), ISO 6946 Table 8 air-layer values, ΔU_WB options, and the generic ISO 10456 c/μ fill-ins (`packages/materials-db/src/genericDefaults.ts`). The unit-test references are written-out hand calculations, not worked examples from the standards.
-- Not done yet: wood moisture check in Glaser (§5.2.1), ISO 6946 Annex F corrections (fasteners, air gaps), tapered layers, ISO 13370 ground floors, thermal bridge option per project (fixed at 0.10 for now), door products, U-value colouring in 3D, default constructions by building age (Bundesanzeiger Tabelle 2).
-- [ ] Still open from stage 1 HF: compare room areas with the real floor plan; file save/open round trip.
-- Seed gaps: ρ for most insulation and many products, c for XPS/PUR/stone wool and several products, μ for some products (list in `seedIntegrity.test.ts`). Needed by stage 5 (transient simulation).
 
 ## Done (stage 2, branch `stage/2-3d`)
 
