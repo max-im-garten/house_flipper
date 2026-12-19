@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { PanelResizeHandle } from '../app/PanelResizeHandle';
 import { useResizablePanel } from '../app/useResizablePanel';
 import { ElementsPanel } from '../elements/ElementsPanel';
+import { ConstructionsPanel } from '../constructions/ConstructionsPanel';
 import { EnergyPanel } from '../energy/EnergyPanel';
 import { MeasuresPanel } from '../measures/MeasuresPanel';
 import { useRooms } from '../editor2d/useRooms';
@@ -38,6 +39,8 @@ export function Inspector() {
           <ElementsPanel />
         ) : tab === 'measures' ? (
           <MeasuresPanel />
+        ) : tab === 'constructions' ? (
+          <ConstructionsPanel />
         ) : (
           <>
             {wall && <WallInspector storey={storey} wall={wall} />}

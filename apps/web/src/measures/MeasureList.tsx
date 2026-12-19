@@ -1,6 +1,7 @@
 import { removeMeasure, updateMeasure, type Measure } from '@hf/model';
 import { useTranslation } from 'react-i18next';
 import { ConstructionEditor } from '../constructions/ConstructionPanel';
+import { showConstruction } from '../constructions/showConstruction';
 import { fmtDec } from '../energy/energyFormat';
 import { selectProject, useProjectStore } from '../state/projectStore';
 
@@ -45,6 +46,13 @@ function MeasureItem({ m }: { readonly m: Measure }) {
           <summary className="cursor-pointer text-xs text-sky-700">
             {t('measures.editConstruction')}
           </summary>
+          <button
+            type="button"
+            className="mb-1 text-xs text-sky-700 hover:underline"
+            onClick={() => showConstruction(construction.id)}
+          >
+            {t('constructions.openInTab')}
+          </button>
           <ConstructionEditor construction={construction} isDefault={false} />
         </details>
       )}

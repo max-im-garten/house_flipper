@@ -28,6 +28,8 @@ Ideas for later measures work:
 - reordering measures
 - showing the "after" state in 3D
 
+Also done: **Konstruktionen** tab (user request): every construction by kind, with usage, U, copy / default / delete and the layer editor; links from the measures.
+
 Next: **F heatmap overlay**. Already in place:
 
 - pure `apps/web/src/overlay/metricScales.ts` and `overlayData.ts` (tested)

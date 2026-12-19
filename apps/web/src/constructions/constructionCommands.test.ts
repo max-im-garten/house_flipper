@@ -12,7 +12,9 @@ import {
   constructionsOfKind,
   copyAsOwn,
   createConstructionFor,
+  duplicateConstruction,
   elementConstruction,
+  measureUsage,
 } from './constructionCommands';
 import type { ConstructionRef } from '../state/elementRef';
 
@@ -60,5 +62,20 @@ describe('construction commands', () => {
     expect(
       elementConstruction(setDefaultConstruction(p, 'groundFloor', undefined), floor)?.construction,
     ).toBeUndefined();
+  });
+});
+
+describe('duplicateConstruction', () => {
+  it('copies layers under a new id and name, unused', () => {
+    const { project: base, ref } = setup();
+    const project = createConstructionFor(base, ref, 'AW', brick);
+    const source = Object.values(project.constructions)[0]!;
+    const copy = duplicateConstruction(project, source.id, 'Kopie');
+    expect(copy.id).toBeDefined();
+    const c = copy.project.constructions[copy.id!]!;
+    expect(c.name).toBe('Kopie');
+    expect(c.layers).toEqual(source.layers);
+    expect(c.kind).toBe(source.kind);
+    expect(measureUsage(copy.project).size).toBe(0);
   });
 });

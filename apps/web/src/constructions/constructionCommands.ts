@@ -91,3 +91,24 @@ export function copyAsOwn(project: Project, ref: ConstructionRef, name: string):
 /** Constructions that fit an element kind, for the selection list. */
 export const constructionsOfKind = (project: Project, kind: Construction['kind']): Construction[] =>
   Object.values(project.constructions).filter((c) => c.kind === kind);
+
+/** Copies a construction under a new name (layers and reference line); nothing uses the copy yet. */
+export function duplicateConstruction(
+  project: Project,
+  id: ConstructionId,
+  name: string,
+): { project: Project; id: ConstructionId | undefined } {
+  const c = project.constructions[id];
+  if (!c) return { project, id: undefined };
+  const { id: _old, ...rest } = c;
+  return addConstruction(project, { ...rest, name });
+}
+
+/** How many measures use each construction. */
+export function measureUsage(project: Project): ReadonlyMap<string, number> {
+  const out = new Map<string, number>();
+  for (const m of project.measures)
+    if (m.action.type === 'construction')
+      out.set(m.action.constructionId, (out.get(m.action.constructionId) ?? 0) + 1);
+  return out;
+}

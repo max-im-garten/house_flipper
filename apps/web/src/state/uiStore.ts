@@ -12,6 +12,9 @@ interface UiState {
   /** Element key under the pointer in 3D, for the overlay legend's value readout. */
   readonly hoveredElement: string | null;
   readonly setHoveredElement: (key: string | null) => void;
+  /** Construction expanded in the "Konstruktionen" tab. */
+  readonly openConstructionId: string | null;
+  readonly setOpenConstruction: (id: string | null) => void;
 }
 
 export const useUiStore = create<UiState>()((set) => ({
@@ -21,4 +24,6 @@ export const useUiStore = create<UiState>()((set) => ({
   setOverlayMetric: (overlayMetric) => set({ overlayMetric, hoveredElement: null }),
   hoveredElement: null,
   setHoveredElement: (hoveredElement) => set({ hoveredElement }),
+  openConstructionId: null,
+  setOpenConstruction: (openConstructionId) => set({ openConstructionId }),
 }));

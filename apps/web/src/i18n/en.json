@@ -419,7 +419,8 @@
     "selection": "Selection",
     "energy": "Energy",
     "elements": "Elements",
-    "measures": "Measures"
+    "measures": "Measures",
+    "constructions": "Constructions"
   },
   "compass": {
     "N": "N",
@@ -490,5 +491,15 @@
     "targets": "{{count}} elements",
     "delete": "Delete measure",
     "editConstruction": "Edit construction"
+  },
+  "constructions": {
+    "title": "Constructions in the project",
+    "hint": "Click a construction to open its layers. Changes apply to every element and measure that uses it.",
+    "new": "+ New",
+    "copy": "Make a copy",
+    "makeDefault": "Make default",
+    "delete": "Delete",
+    "inMeasures": "{{count}} measures",
+    "openInTab": "Open in the \"Constructions\" tab"
   }
 }

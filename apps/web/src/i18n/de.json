@@ -419,7 +419,8 @@
     "selection": "Auswahl",
     "energy": "Energie",
     "elements": "Bauteile",
-    "measures": "Maßnahmen"
+    "measures": "Maßnahmen",
+    "constructions": "Konstruktionen"
   },
   "compass": {
     "N": "N",
@@ -490,5 +491,15 @@
     "targets": "{{count}} Bauteile",
     "delete": "Maßnahme löschen",
     "editConstruction": "Konstruktion bearbeiten"
+  },
+  "constructions": {
+    "title": "Konstruktionen im Projekt",
+    "hint": "Klick auf eine Konstruktion öffnet ihre Schichten. Änderungen gelten für alle Bauteile und Maßnahmen, die sie verwenden.",
+    "new": "+ Neu",
+    "copy": "Kopie anlegen",
+    "makeDefault": "Als Standard",
+    "delete": "Löschen",
+    "inMeasures": "{{count}} Maßnahmen",
+    "openInTab": "Im Tab „Konstruktionen“ öffnen"
   }
 }

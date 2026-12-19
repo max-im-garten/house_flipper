@@ -43,6 +43,8 @@ Restart `pnpm dev` first, then open http://localhost:5173 and load the demo hous
 6. In 2D with **V**, Shift-click two walls (also works in 3D). _Expected:_ both are selected in the list; Esc clears the selection.
 7. Tick "Fenster" and enter U = 0,8. _Expected:_ all window rows show 0,80, and the summary improves.
 
+8. Open the **Konstruktionen** tab. _Expected:_ all constructions grouped by kind, each with its number of elements and measures and its U-value. A click opens the layers; "Kopie anlegen" creates a copy and opens it straight away; "Als Standard" and "Löschen" work, and Ctrl+Z undoes them. In Maßnahmen, "Im Tab „Konstruktionen“ öffnen" jumps there.
+
 Report: anything that looks wrong or is confusing, especially the list labels (direction · length) and the copy workflow.
 
 Results: _pending_
