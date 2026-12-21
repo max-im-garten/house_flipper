@@ -82,7 +82,9 @@
     "netArea": "Total net area",
     "help": "Choose the Wall tool (W) and draw the exterior walls. Rooms are detected automatically once walls form a closed outline.",
     "addWithExterior": "With exterior walls from below",
-    "addEmpty": "Empty"
+    "addEmpty": "Empty",
+    "helpClose": "The walls don't form a closed outline yet. Close it so rooms are detected — clicking the start point ends the chain.",
+    "helpSelect": "Click a wall, window or room to edit it. Shift-click selects several elements."
   },
   "file": {
     "save": "Save",
