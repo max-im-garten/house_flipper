@@ -61,3 +61,20 @@ test('a window placed in 2D appears in the 3D scene', async ({ page }) => {
   await expect(page.getByTestId('opening')).toHaveCount(1);
   await expect(canvas).toHaveAttribute('data-panes', '1');
 });
+
+test('flips a door to the other jamb and the other side of the wall', async ({ page }) => {
+  await openEditor2D(page);
+  const s = await drawHouse(page);
+  await page.keyboard.press('t');
+  await page.mouse.click(s.x + 200, s.y);
+  await page.keyboard.press('v');
+  await page.mouse.click(s.x + 200, s.y + 6);
+  const swing = page.getByTestId('door-swing');
+  await expect(swing).toHaveAttribute('data-hinge', 'start');
+  await page.getByTestId('door-flip-hinge').click();
+  await expect(swing).toHaveAttribute('data-hinge', 'end');
+  await page.getByTestId('door-flip-side').click();
+  await expect(swing).toHaveAttribute('data-side', 'right');
+  await page.keyboard.press('Control+z');
+  await expect(swing).toHaveAttribute('data-side', 'left');
+});

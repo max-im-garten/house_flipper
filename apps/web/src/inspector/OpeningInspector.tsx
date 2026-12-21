@@ -11,6 +11,36 @@ const KINDS: readonly OpeningKind[] = ['window', 'door'];
 type DimKey = 'width_m' | 'height_m' | 'sill_m';
 const DIMS: readonly DimKey[] = ['width_m', 'height_m', 'sill_m'];
 
+/** Mirrors the door symbol: hinge to the other jamb, or leaf to the other side of the wall. */
+function DoorFlip(props: {
+  readonly opening: Opening;
+  readonly onChange: (patch: Partial<Opening>) => void;
+}) {
+  const { t } = useTranslation();
+  const { hingeAtEnd = false, swingRight = false } = props.opening;
+  const button = 'flex-1 rounded border border-border px-2 py-1 hover:bg-slate-100';
+  return (
+    <div className="mb-3 flex gap-2">
+      <button
+        type="button"
+        className={button}
+        onClick={() => props.onChange({ hingeAtEnd: !hingeAtEnd })}
+        data-testid="door-flip-hinge"
+      >
+        {t('opening.flipHinge')}
+      </button>
+      <button
+        type="button"
+        className={button}
+        onClick={() => props.onChange({ swingRight: !swingRight })}
+        data-testid="door-flip-side"
+      >
+        {t('opening.flipSide')}
+      </button>
+    </div>
+  );
+}
+
 /** Window/door properties. Changes that don't fit the wall are rejected (value snaps back). */
 export function OpeningInspector({ opening }: { readonly opening: Opening }) {
   const { t } = useTranslation();
@@ -49,6 +79,7 @@ export function OpeningInspector({ opening }: { readonly opening: Opening }) {
         value={withUnit(formatNumber(opening.width_m * opening.height_m, 0, 2), 'm²')}
       />
       <ReadOnly label={t('opening.position')} value={formatLength(opening.center_m)} />
+      {opening.kind === 'door' && <DoorFlip opening={opening} onChange={update} />}
       <OpeningThermal opening={opening} />
       <button
         type="button"

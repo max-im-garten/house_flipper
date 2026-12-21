@@ -78,7 +78,12 @@ export function addOpening(
 export function updateOpening(
   storey: Storey,
   id: OpeningId,
-  patch: Partial<Pick<Opening, 'center_m' | 'width_m' | 'height_m' | 'sill_m' | 'kind'>>,
+  patch: Partial<
+    Pick<
+      Opening,
+      'center_m' | 'width_m' | 'height_m' | 'sill_m' | 'kind' | 'hingeAtEnd' | 'swingRight'
+    >
+  >,
 ): Storey {
   const current = storey.openings[id];
   if (!current) return storey;

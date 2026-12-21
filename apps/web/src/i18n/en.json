@@ -110,7 +110,9 @@
     "sill_m": "Sill height (cm)",
     "area": "Area",
     "position": "Centre from wall start",
-    "delete": "Delete"
+    "delete": "Delete",
+    "flipHinge": "⇆ Swap hinge side",
+    "flipSide": "⇅ Swap opening side"
   },
   "roof": {
     "title": "Roof on this storey",

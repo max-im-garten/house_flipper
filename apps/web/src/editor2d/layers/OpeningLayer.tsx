@@ -83,7 +83,12 @@ export function OpeningLayer({ storey, viewport, selectedIds, preview }: Props) 
 function OpeningSymbol(props: {
   storey: Storey;
   viewport: Viewport;
-  opening: Pick<Opening, 'wallId' | 'center_m' | 'width_m' | 'kind'> & { id?: OpeningId };
+  opening: Pick<
+    Opening,
+    'wallId' | 'center_m' | 'width_m' | 'kind' | 'hingeAtEnd' | 'swingRight'
+  > & {
+    id?: OpeningId;
+  };
   selected: boolean;
 }) {
   const { storey, viewport, opening, selected } = props;
@@ -107,7 +112,13 @@ function OpeningSymbol(props: {
       {opening.kind === 'window' ? (
         <WindowGlass a={toScreen(viewport, f.a)} b={toScreen(viewport, f.b)} stroke={stroke} />
       ) : (
-        <DoorSwing frame={f} viewport={viewport} stroke={stroke} />
+        <DoorSwing
+          frame={f}
+          viewport={viewport}
+          stroke={stroke}
+          hingeAtEnd={opening.hingeAtEnd === true}
+          swingRight={opening.swingRight === true}
+        />
       )}
     </g>
   );
@@ -126,28 +137,39 @@ function WindowGlass({ a, b, stroke }: { a: Vec2; b: Vec2; stroke: string }) {
   );
 }
 
-/** Leaf drawn open by 90° towards the wall's left side, hinged at the opening start. */
-function DoorSwing({
-  frame,
-  viewport,
-  stroke,
-}: {
+/**
+ * Leaf drawn open by 90°: hinged at the opening start (or end), swinging to the wall's left
+ * (or right) side. Each flip mirrors the drawing, so the arc's sweep direction toggles with it.
+ */
+function DoorSwing(props: {
   frame: Frame;
   viewport: Viewport;
   stroke: string;
+  hingeAtEnd: boolean;
+  swingRight: boolean;
 }) {
+  const { frame, viewport, stroke } = props;
   const width_m = length(sub(frame.b, frame.a));
-  const hinge = add(frame.a, scale(frame.normal, frame.half_m));
-  const leafEnd = add(hinge, scale(frame.normal, width_m));
-  const closedEnd = add(frame.b, scale(frame.normal, frame.half_m));
+  const [hingeJamb, freeJamb] = props.hingeAtEnd ? [frame.b, frame.a] : [frame.a, frame.b];
+  const side = scale(frame.normal, props.swingRight ? -1 : 1);
+  const hinge = add(hingeJamb, scale(side, frame.half_m));
+  const leafEnd = add(hinge, scale(side, width_m));
+  const closedEnd = add(freeJamb, scale(side, frame.half_m));
   const h = toScreen(viewport, hinge);
   const l = toScreen(viewport, leafEnd);
   const c = toScreen(viewport, closedEnd);
   const r = width_m * viewport.scale_px_m;
+  const sweep = props.hingeAtEnd === props.swingRight ? 1 : 0;
   return (
-    <g className={`pointer-events-none fill-none ${stroke}`} strokeWidth={1.2}>
+    <g
+      className={`pointer-events-none fill-none ${stroke}`}
+      strokeWidth={1.2}
+      data-testid="door-swing"
+      data-hinge={props.hingeAtEnd ? 'end' : 'start'}
+      data-side={props.swingRight ? 'right' : 'left'}
+    >
       <line x1={h.x} y1={h.y} x2={l.x} y2={l.y} />
-      <path d={`M ${l.x} ${l.y} A ${r} ${r} 0 0 1 ${c.x} ${c.y}`} strokeDasharray="3 3" />
+      <path d={`M ${l.x} ${l.y} A ${r} ${r} 0 0 ${sweep} ${c.x} ${c.y}`} strokeDasharray="3 3" />
     </g>
   );
 }

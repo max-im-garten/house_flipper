@@ -50,6 +50,8 @@ const opening = z.object({
   sill_m: finite.nonnegative(),
   windowId: z.string().min(1).optional(),
   U_W_m2K: positive.optional(),
+  hingeAtEnd: z.boolean().optional(),
+  swingRight: z.boolean().optional(),
 });
 
 const roof = z.object({

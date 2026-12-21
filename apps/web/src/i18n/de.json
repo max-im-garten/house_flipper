@@ -110,7 +110,9 @@
     "sill_m": "Brüstungshöhe (cm)",
     "area": "Fläche",
     "position": "Mitte ab Wandanfang",
-    "delete": "Löschen"
+    "delete": "Löschen",
+    "flipHinge": "⇆ Anschlag wechseln",
+    "flipSide": "⇅ Aufschlagseite wechseln"
   },
   "roof": {
     "title": "Dach auf diesem Geschoss",

@@ -79,6 +79,10 @@ export interface Opening {
   readonly windowId?: string;
   /** Manually entered U-value of the window or door; wins over the catalogue product. */
   readonly U_W_m2K?: number;
+  /** Doors: hinge at the jamb nearer the wall's end corner (default: nearer its start). */
+  readonly hingeAtEnd?: boolean;
+  /** Doors: leaf opens to the right of the wall's drawing direction (default: left). */
+  readonly swingRight?: boolean;
 }
 
 export type RoofType = 'flat' | 'shed' | 'gable' | 'hip';

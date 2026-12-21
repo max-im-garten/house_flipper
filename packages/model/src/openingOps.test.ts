@@ -41,6 +41,10 @@ describe('openings', () => {
     const { storey, id } = addOpening(house, south, 'window', 3);
     expect(updateOpening(storey, id!, { width_m: 20 })).toBe(storey);
     expect(updateOpening(storey, id!, { width_m: 1.5 }).openings[id!]!.width_m).toBe(1.5);
+    const flipped = updateOpening(storey, id!, { hingeAtEnd: true, swingRight: true }).openings[
+      id!
+    ]!;
+    expect([flipped.hingeAtEnd, flipped.swingRight]).toEqual([true, true]);
   });
 
   it('follows its wall when the wall is split by a new interior wall', () => {
