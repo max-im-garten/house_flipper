@@ -14,6 +14,8 @@ export function Section(props: {
   readonly collapsible?: boolean;
   readonly defaultOpen?: boolean;
   readonly testId?: string;
+  /** Anchor for links that open and scroll to this section. */
+  readonly id?: string;
 }) {
   const head = (
     <>
@@ -33,6 +35,7 @@ export function Section(props: {
         className="mt-4 border-t border-slate-200 pt-3"
         open={props.defaultOpen ?? true}
         data-testid={props.testId}
+        id={props.id}
       >
         <summary className="mb-2 cursor-pointer">{head}</summary>
         {body}
@@ -42,6 +45,7 @@ export function Section(props: {
     <section
       className="mt-4 border-t border-slate-200 pt-3 first:mt-0 first:border-0 first:pt-0"
       data-testid={props.testId}
+      id={props.id}
     >
       <h3 className="mb-2">{head}</h3>
       {body}

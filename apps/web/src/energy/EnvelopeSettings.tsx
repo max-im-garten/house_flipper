@@ -8,7 +8,8 @@ import {
 import { THERMAL_BRIDGE_SURCHARGE_W_M2K } from '@hf/physics';
 import { useTranslation } from 'react-i18next';
 import { fmt } from '../constructions/format';
-import { OptionalNumberField, Section, SelectField } from './energyFields';
+import { OptionalNumberField, SelectField } from './energyFields';
+import { Section } from '../ui/Section';
 import { toInput } from './parseNumber';
 import { useEnergySettings } from './useEnergySettings';
 
@@ -28,7 +29,12 @@ export function EnvelopeSettings() {
   const vent = energy.ventilation;
   const recovery = vent.heatRecovery;
   return (
-    <Section title={t('energy.envelope.title')}>
+    <Section
+      title={t('energy.envelope.title')}
+      collapsible
+      defaultOpen={false}
+      id="energy-envelope"
+    >
       <SelectField
         label={t('energy.envelope.ventilation')}
         value={vent.kind}

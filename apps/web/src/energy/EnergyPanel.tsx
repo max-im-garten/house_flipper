@@ -1,6 +1,7 @@
 import { DESIGN_TEMPERATURE_SOURCE } from '@hf/climate';
 import { useTranslation } from 'react-i18next';
 import { EnergyResults } from './EnergyResults';
+import { EnergyStatus } from './EnergyStatus';
 import { EnvelopeSettings } from './EnvelopeSettings';
 import { HeatingSettings } from './HeatingSettings';
 import { MissingWarning } from './MissingWarning';
@@ -20,6 +21,7 @@ export function EnergyPanel() {
       <h2 className="mb-3 font-semibold">{t('energy.title')}</h2>
       {hasBuilding ? (
         <>
+          <EnergyStatus analysis={analysis} />
           <MissingWarning missing={analysis.missing} />
           {withMeasures && (
             <>

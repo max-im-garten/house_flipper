@@ -425,6 +425,17 @@
     },
     "headline": {
       "needsPostcode": "postcode missing"
+    },
+    "status": {
+      "title": "Basis of the balance",
+      "plan": "Floor plan",
+      "planDetail": "{{area}} heated",
+      "elements": "U-values",
+      "elementsDone": "all envelope areas covered",
+      "elementsMissing": "{{area}} without U-value – go to elements",
+      "site": "Location",
+      "siteMissing": "Postcode missing or unknown – climate estimated",
+      "heating": "Heating"
     }
   },
   "panel": {

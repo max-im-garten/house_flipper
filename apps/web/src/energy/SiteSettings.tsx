@@ -2,7 +2,8 @@ import type { SiteClimate } from '@hf/climate';
 import { updateEnergySettings } from '@hf/model';
 import { useTranslation } from 'react-i18next';
 import { CommitInput, Field } from '../inspector/fields';
-import { OptionalNumberField, Section } from './energyFields';
+import { OptionalNumberField } from './energyFields';
+import { Section } from '../ui/Section';
 import { toInput } from './parseNumber';
 import { useEnergySettings } from './useEnergySettings';
 
@@ -12,7 +13,7 @@ export function SiteSettings({ site }: { readonly site: SiteClimate }) {
   const { energy, apply } = useEnergySettings();
   const lookedUp = site.designOutdoorTemp_C;
   return (
-    <Section title={t('energy.site.title')} open>
+    <Section title={t('energy.site.title')} collapsible defaultOpen={true} id="energy-site">
       <Field label={t('energy.site.postcode')}>
         <CommitInput
           key={energy.postcode}

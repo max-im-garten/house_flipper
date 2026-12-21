@@ -1,7 +1,8 @@
 import { DEFAULT_PRICES_EUR_KWH, GENERATOR_CARRIER } from '@hf/heating';
 import { setEnergyPrice, type EnergyCarrier } from '@hf/model';
 import { useTranslation } from 'react-i18next';
-import { OptionalNumberField, Section } from './energyFields';
+import { OptionalNumberField } from './energyFields';
+import { Section } from '../ui/Section';
 import { toInput } from './parseNumber';
 import { useEnergySettings } from './useEnergySettings';
 
@@ -13,7 +14,7 @@ export function PriceSettings() {
     ...new Set<EnergyCarrier>([GENERATOR_CARRIER[energy.heating.generator.kind], 'electricity']),
   ];
   return (
-    <Section title={t('energy.prices.title')}>
+    <Section title={t('energy.prices.title')} collapsible defaultOpen={false} id="energy-prices">
       {carriers.map((c) => {
         const price = energy.prices[c];
         return (

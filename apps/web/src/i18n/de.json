@@ -425,6 +425,17 @@
     },
     "headline": {
       "needsPostcode": "Postleitzahl fehlt"
+    },
+    "status": {
+      "title": "Grundlagen der Bilanz",
+      "plan": "Grundriss",
+      "planDetail": "{{area}} beheizt",
+      "elements": "U-Werte",
+      "elementsDone": "alle Hüllflächen erfasst",
+      "elementsMissing": "{{area}} ohne U-Wert – zu den Bauteilen",
+      "site": "Standort",
+      "siteMissing": "Postleitzahl fehlt oder unbekannt – Klima geschätzt",
+      "heating": "Heizung"
     }
   },
   "panel": {

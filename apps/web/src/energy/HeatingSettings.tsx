@@ -6,7 +6,8 @@ import {
   type HotWaterKind,
 } from '@hf/model';
 import { useTranslation } from 'react-i18next';
-import { CheckboxField, OptionalNumberField, Section, SelectField } from './energyFields';
+import { CheckboxField, OptionalNumberField, SelectField } from './energyFields';
+import { Section } from '../ui/Section';
 import { useEnergySettings } from './useEnergySettings';
 
 const GENERATORS: readonly GeneratorKind[] = [
@@ -114,7 +115,7 @@ export function HeatingSettings() {
   const { energy, apply } = useEnergySettings();
   const h = energy.heating;
   return (
-    <Section title={t('energy.heating.title')}>
+    <Section title={t('energy.heating.title')} collapsible defaultOpen={false} id="energy-heating">
       <SelectField
         label={t('energy.heating.generator')}
         value={h.generator.kind}

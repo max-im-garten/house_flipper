@@ -15,11 +15,16 @@ test('energy tab: demo house results react to the heating system', async ({ page
   await expect(page.getByTestId('energy-final-gas')).toContainText('kWh/a');
   await expect(page.getByTestId('energy-room-loads').locator('tbody tr')).toHaveCount(9);
 
-  await page.getByText('Heizung und Warmwasser').click();
+  const status = page.getByTestId('energy-status');
+  await expect(status.getByTestId('energy-status-elements')).toHaveAttribute('data-tone', 'done');
+  await expect(status.getByTestId('energy-status-site')).toContainText('Potsdam');
+  await expect(status.getByTestId('energy-status-heating')).toContainText('Gas-Brennwert');
+  await status.getByTestId('energy-status-heating').click(); // opens the heating section
   await page.getByTestId('energy-generator').selectOption('heatPumpAir');
   await expect(page.getByTestId('energy-final-gas')).toHaveCount(0);
   await expect(page.getByTestId('energy-final-electricity')).toBeVisible();
 
+  await page.getByTestId('energy-generator').blur(); // the status link focused it; fields keep their own undo
   await page.keyboard.press('Control+z');
   await expect(page.getByTestId('energy-final-gas')).toBeVisible();
 });

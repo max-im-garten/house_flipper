@@ -17,7 +17,7 @@ export function MissingWarning({ missing }: { readonly missing: readonly Missing
       <ul className="ml-4 list-disc">
         {[...byKind].map(([kind, area]) => (
           <li key={kind}>
-            {t(`energy.surface.${kind}`)}: {fmtDec(area, 1)}\u00A0m²
+            {t(`energy.surface.${kind}`)}: {`${fmtDec(area, 1)}\u00A0m²`}
           </li>
         ))}
       </ul>

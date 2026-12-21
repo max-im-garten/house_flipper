@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import { CommitInput, Field, inputClass } from '../inspector/fields';
 import { parseOptionalNumber, toInput } from './parseNumber';
 
@@ -77,19 +76,5 @@ export function CheckboxField(props: {
       />
       <span>{props.label}</span>
     </label>
-  );
-}
-
-/** A collapsible settings group. */
-export function Section(props: {
-  readonly title: string;
-  readonly open?: boolean;
-  readonly children: ReactNode;
-}) {
-  return (
-    <details className="mb-3 border-t border-slate-200 pt-3" open={props.open}>
-      <summary className="mb-2 cursor-pointer font-semibold">{props.title}</summary>
-      {props.children}
-    </details>
   );
 }
