@@ -2,15 +2,19 @@ import { useTranslation } from 'react-i18next';
 import { selectCanRedo, selectCanUndo, useProjectStore } from '../state/projectStore';
 import { FileButtons } from './FileButtons';
 import { PlanViewToggle } from './PlanViewToggle';
+import { ProjectName } from './ProjectName';
+import { ViewModeToggle } from './ViewModeToggle';
 
-const btn = 'rounded px-3 py-1 text-sm hover:bg-slate-200 disabled:opacity-40';
+const btn = 'rounded px-2 py-1 text-sm hover:bg-slate-200 disabled:opacity-40';
 
-/** Top bar: undo/redo and file actions (the tools live in the left panel). */
+/** The single top bar: app and project name, undo/redo, Bestand/Maßnahmen, files, view mode. */
 export function Toolbar() {
   const { t } = useTranslation();
   const store = useProjectStore();
   return (
-    <div className="flex items-center gap-1 border-b border-slate-300 bg-white px-2 py-1">
+    <header className="flex items-center gap-2 border-b border-border bg-white px-3 py-1.5">
+      <h1 className="text-lg font-semibold whitespace-nowrap">{t('app.title')}</h1>
+      <ProjectName />
       <button
         type="button"
         className={btn}
@@ -29,12 +33,11 @@ export function Toolbar() {
       >
         ↷ {t('edit.redo')}
       </button>
-      <div className="ml-4">
-        <PlanViewToggle />
-      </div>
-      <div className="ml-auto">
+      <PlanViewToggle />
+      <div className="ml-auto flex items-center gap-3">
         <FileButtons />
+        <ViewModeToggle />
       </div>
-    </div>
+    </header>
   );
 }

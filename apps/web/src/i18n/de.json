@@ -4,7 +4,9 @@
     "disclaimer": "Ergebnisse sind Orientierungswerte und ersetzen keine Energieberatung.",
     "resizePanel": "Panelbreite ändern (ziehen, Doppelklick setzt zurück)",
     "dismiss": "Meldung schließen",
-    "projectName": "Projektname"
+    "projectName": "Projektname",
+    "showPanel": "{{panel}} einblenden",
+    "hidePanel": "{{panel}} ausblenden"
   },
   "defaults": {
     "projectName": "Mein Haus",
@@ -424,7 +426,12 @@
     "energy": "Energie",
     "elements": "Bauteile",
     "measures": "Maßnahmen",
-    "constructions": "Konstruktionen"
+    "constructions": "Konstruktionen",
+    "title": "Eigenschaften",
+    "group": {
+      "model": "Modell",
+      "analysis": "Analyse"
+    }
   },
   "compass": {
     "N": "N",

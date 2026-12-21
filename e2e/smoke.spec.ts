@@ -38,3 +38,25 @@ test('empty start card offers the ways to begin and goes away with the first wal
   await card.getByRole('button', { name: 'Demo-Haus laden' }).click();
   await expect(card).toHaveCount(0);
 });
+
+test('panel tabs work with the keyboard and the side panels collapse', async ({ page }) => {
+  await page.goto('/');
+  await page.getByTestId('panel-tab-selection').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByTestId('panel-tab-constructions')).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await expect(page.getByTestId('panel-tab-constructions')).toBeFocused();
+  await expect(page.getByRole('tabpanel')).toBeVisible();
+
+  await page.getByTestId('right-panel-close').click();
+  await expect(page.getByTestId('inspector')).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByTestId('inspector')).toHaveCount(0); // remembered
+  await page.getByTestId('right-panel-open').click();
+  await expect(page.getByTestId('inspector')).toBeVisible();
+  await page.getByTestId('left-panel-close').click();
+  await page.getByTestId('left-panel-open').click();
+  await expect(page.getByRole('button', { name: /Auswahl/ }).first()).toBeVisible();
+});

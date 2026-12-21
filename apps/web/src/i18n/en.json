@@ -4,7 +4,9 @@
     "disclaimer": "Results are estimates and do not replace a certified energy consultation.",
     "resizePanel": "Resize panel (drag, double-click to reset)",
     "dismiss": "Dismiss message",
-    "projectName": "Project name"
+    "projectName": "Project name",
+    "showPanel": "Show {{panel}}",
+    "hidePanel": "Hide {{panel}}"
   },
   "defaults": {
     "projectName": "My house",
@@ -424,7 +426,12 @@
     "energy": "Energy",
     "elements": "Elements",
     "measures": "Measures",
-    "constructions": "Constructions"
+    "constructions": "Constructions",
+    "title": "Properties",
+    "group": {
+      "model": "Model",
+      "analysis": "Analysis"
+    }
   },
   "compass": {
     "N": "N",
