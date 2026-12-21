@@ -404,7 +404,8 @@
       "compactness": "Kompaktheit",
       "transmission": "Wärmeverlust der Hülle",
       "ventilationLoss": "Lüftungswärmeverlust",
-      "classAfter": "▲ mit Maßnahmen: {{value}} ({{kWh}} kWh/m²a)"
+      "classAfter": "▲ mit Maßnahmen: {{value}} ({{kWh}} kWh/m²a)",
+      "buildingFigures": "Gebäudekennwerte"
     },
     "rooms": {
       "title": "Heizlast",
@@ -419,6 +420,9 @@
       "title": "Methode und Datenquellen",
       "method": "Monatsbilanz nach DIN V 4108-6 (Hülle mit Außenmaßen, A_N = 0,32·Vₑ), Raumheizlast vereinfacht nach DIN EN 12831-1 (Innenmaße), Effizienzklasse nach GEG 2024 Anlage 10 mit Referenzklima Potsdam.",
       "system": "Anlagentechnik vereinfacht nach DIN V 4701-10 / DIN V 18599; Primärenergie- und CO₂-Faktoren nach GEG 2024 Anlage 4 und 9; Durchschnittspreise als Orientierung."
+    },
+    "headline": {
+      "needsPostcode": "Postleitzahl fehlt"
     }
   },
   "panel": {

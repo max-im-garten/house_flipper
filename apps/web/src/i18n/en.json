@@ -404,7 +404,8 @@
       "compactness": "Compactness",
       "transmission": "Envelope heat loss",
       "ventilationLoss": "Ventilation heat loss",
-      "classAfter": "▲ with measures: {{value}} ({{kWh}} kWh/m²a)"
+      "classAfter": "▲ with measures: {{value}} ({{kWh}} kWh/m²a)",
+      "buildingFigures": "Building figures"
     },
     "rooms": {
       "title": "Heat load",
@@ -419,6 +420,9 @@
       "title": "Method and data sources",
       "method": "Monthly balance per DIN V 4108-6 (envelope by external dimensions, A_N = 0.32·Vₑ), room heat load simplified per DIN EN 12831-1 (internal dimensions), efficiency class per GEG 2024 Annex 10 with the Potsdam reference climate.",
       "system": "Building services simplified per DIN V 4701-10 / DIN V 18599; primary-energy and CO₂ factors per GEG 2024 Annex 4 and 9; average prices for orientation."
+    },
+    "headline": {
+      "needsPostcode": "postcode missing"
     }
   },
   "panel": {

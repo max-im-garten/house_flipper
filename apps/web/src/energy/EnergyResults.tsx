@@ -1,10 +1,10 @@
 import type { EnergyAnalysis } from '@hf/energy';
 import { useTranslation } from 'react-i18next';
 import { ReadOnly } from '../inspector/fields';
-import { classValue } from './classValue';
-import { EfficiencyScale } from './EfficiencyScale';
 import { fmtDec, fmtInt } from './energyFormat';
 import { RoomLoadTable } from './RoomLoadTable';
+import { EnergyHeadline } from './EnergyHeadline';
+import { Section } from '../ui/Section';
 
 /** A label followed by its formula symbol, e.g. "Nutzfläche A_N". */
 function Quantity(props: { readonly text: string; readonly main: string; readonly sub?: string }) {
@@ -93,7 +93,29 @@ function BuildingFigures({ a }: { readonly a: EnergyAnalysis }) {
   );
 }
 
-/** The results dashboard of the energy tab. */
+function RoomLoads({ a }: { readonly a: EnergyAnalysis }) {
+  const { t } = useTranslation();
+  if (!a.heatLoad)
+    return <p className="mb-2 text-xs text-muted">{t('energy.rooms.needsPostcode')}</p>;
+  return (
+    <>
+      <ReadOnly
+        label={t('energy.rooms.total')}
+        value={`${fmtDec(a.heatLoad.total_W / 1000, 1)}\u00A0kW`}
+        testId="energy-heat-load"
+      />
+      <p className="mb-2 text-xs text-muted">
+        {t('energy.rooms.basis', {
+          theta: fmtDec(a.heatLoad.designOutdoorTemp_C, 1),
+          n50: fmtDec(a.heatLoad.n50_per_h, 1),
+        })}
+      </p>
+      <RoomLoadTable load={a.heatLoad} />
+    </>
+  );
+}
+
+/** The results of the energy tab: headline card, then details in collapsible sections. */
 export function EnergyResults(props: {
   readonly analysis: EnergyAnalysis;
   /** Analysis after the enabled measures, if any. */
@@ -101,40 +123,28 @@ export function EnergyResults(props: {
 }) {
   const a = props.analysis;
   const { t } = useTranslation();
-  const ref = a.reference;
   return (
     <div data-testid="energy-results">
-      <h3 className="mb-2 font-semibold">{t('energy.result.annual')}</h3>
-      <p className="mb-2 text-xs text-muted">
-        {t('energy.result.localClimate', { region: a.site.region.name })}
-      </p>
-      <AnnualFigures a={a} />
-      <h3 className="mt-4 mb-2 font-semibold">{t('energy.result.rating')}</h3>
-      <EfficiencyScale
-        value={a.efficiencyClass}
-        finalEnergy_kWh_m2a={ref.system.finalEnergyTotal_kWh / a.netFloorArea_m2}
-        after={props.after && classValue(props.after)}
-      />
-      <BuildingFigures a={a} />
-      <h3 className="mt-4 mb-2 font-semibold">{t('energy.rooms.title')}</h3>
-      {a.heatLoad ? (
-        <>
-          <ReadOnly
-            label={t('energy.rooms.total')}
-            value={`${fmtDec(a.heatLoad.total_W / 1000, 1)}\u00A0kW`}
-            testId="energy-heat-load"
-          />
-          <p className="mb-2 text-xs text-muted">
-            {t('energy.rooms.basis', {
-              theta: fmtDec(a.heatLoad.designOutdoorTemp_C, 1),
-              n50: fmtDec(a.heatLoad.n50_per_h, 1),
-            })}
-          </p>
-          <RoomLoadTable load={a.heatLoad} />
-        </>
-      ) : (
-        <p className="mb-2 text-xs text-muted">{t('energy.rooms.needsPostcode')}</p>
-      )}
+      <EnergyHeadline analysis={a} after={props.after} />
+      <Section
+        title={t('energy.result.annual')}
+        collapsible
+        defaultOpen={false}
+        testId="energy-annual"
+      >
+        <AnnualFigures a={a} />
+      </Section>
+      <Section title={t('energy.result.buildingFigures')} collapsible defaultOpen={false}>
+        <BuildingFigures a={a} />
+      </Section>
+      <Section
+        title={t('energy.rooms.title')}
+        collapsible
+        defaultOpen={false}
+        testId="energy-rooms"
+      >
+        <RoomLoads a={a} />
+      </Section>
     </div>
   );
 }

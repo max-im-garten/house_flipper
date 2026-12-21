@@ -7,6 +7,8 @@ test('energy tab: demo house results react to the heating system', async ({ page
 
   await page.getByTestId('demo-load').click();
   await expect(page.getByTestId('energy-results')).toBeVisible();
+  await expect(page.getByTestId('energy-headline-costs')).toContainText('€/a');
+  await page.getByTestId('energy-annual').locator('summary').click(); // details are collapsed
   await expect(page.getByTestId('energy-missing')).toHaveCount(0);
   await expect(page.getByTestId('energy-climate')).toContainText('Potsdam');
   await expect(page.getByTestId('energy-class')).toHaveText(/^(A\+|[A-H])$/);
