@@ -1,7 +1,68 @@
 # Status
 
 **Current stage:** 4, energy balance + heating system (stages 2 and 3 done, tagged `v0.2.0` and `v0.3.0`). Branch `stage/4-energy`, waiting for the HF gate (`docs/feedback/stage-4.md`).
-**Last updated:** 2026-12-19
+**Side branch:** `ux/review-pass` (off `stage/4-energy`), the stage 4.5 UX pass. Done and pushed, waiting for HF (`docs/feedback/stage-4.5.md`). Not merged anywhere.
+**Last updated:** 2026-12-21
+
+## Session 2026-12-21: UX pass (branch `ux/review-pass`)
+
+This pass implements Part 3 of the UX review. A peer Claude session requested it on the user's behalf.
+
+Open questions, decided with defaults (correct them in HF):
+
+- Primary users: the user plus other non-expert homeowners, so guidance comes first.
+- Device: laptop only, no tablet.
+- Language: English stays hidden, but number formats follow the language.
+
+Done, one commit each:
+
+- **Foundations:**
+  - Design tokens and one global `:focus-visible` style.
+  - `format/numbers.ts`: locale from i18n, non-breaking unit spaces.
+  - `ui/Section` and `ui/Toaster` with `aria-live`.
+- **Feedback and first steps:**
+  - Toasts with "Rückgängig" (demo load, deletes, own products).
+  - A start card on the empty plan.
+  - An editable project name.
+  - The "Zeigt: Mit Maßnahmen" badge.
+  - `aria-pressed` on toggles; labelled SVGs and charts; contrast (`text-muted`).
+- **Layout:**
+  - One top bar.
+  - Collapsible side panels.
+  - Tabs grouped Modell / Analyse with the full tab pattern.
+- **Energy tab:**
+  - A headline card.
+  - The status strip: plan, U-values (by area), location, heating.
+  - Collapsible details.
+- **Selection and editing:**
+  - The selection chip (2D, and 3D-only view).
+  - Door flip (optional `hingeAtEnd` / `swingRight`, no schema bump).
+  - The storey hint follows progress.
+- **Accessibility depth:**
+  - Keyboard path on the plan: Tab through rooms, walls and openings; arrows nudge by 1 cm, 10 cm with Shift.
+  - Tool icons.
+- **Re-audit:** the web-design-guidelines audit was run again on `apps/web/src`, against the pinned snapshot.
+  - Part 2's focus, aria, label, contrast, number-format, tab-pattern and canvas-keyboard items are resolved.
+  - Follow-ups fixed in the same pass: an icon button label, wrapping of long names, tabular numbers in the room table, `…` in a placeholder, undo for deleting own products, `translate="no"` on the brand name.
+
+Tests: 407 unit tests, 32 E2E.
+
+Still open from the review:
+
+- Invalid input snaps back silently. It should show the allowed range inline.
+- No `beforeunload` guard. Autosave covers data loss, but not unsaved files.
+- No URL state for tab, view or storey.
+- No "Berechne…" indicator. The analysis is still on the main thread (stage 5).
+- 3D is not lazy-loaded (bundle > 500 kB).
+- No `theme-color` or manifest for the PWA claim.
+- The material picker search has `autoFocus` (intended: the picker opens for searching).
+- Moving a corner onto a wall doesn't split it.
+- Roofs on L-shaped plans.
+
+Housekeeping question for the user:
+
+- `skills-lock.json` is untracked: commit it or gitignore it?
+- `.agents/` is already gitignored on `stage/4-energy`.
 
 ## Session 2026-12-19 (late): stage 4 follow-up
 
@@ -97,10 +158,8 @@ Still to do for F:
 - Stage 3: several Glaser condensation planes are each evaporated independently, which is an approximation. Insulation counts as non-capillary for the 0.5 kg/m² limit, which is on the safe side for wood fibre and cellulose.
 - Stage 3: wall `thickness_m` and the construction's layer total are independent. The inspector shows a hint and a button to apply the layer total.
 
-- Door swing direction depends on the direction the wall was drawn in; there's no flip option yet.
 - Roofs cover the bounding rectangle of the largest footprint; L-shaped plans get one big roof.
 - Room areas under sloped roofs are full net areas (no Wohnflächen reduction for low ceiling height yet).
-- The storey inspector always shows the "draw walls" hint, even when walls exist.
 - Moving a corner onto a wall doesn't split that wall (only addWall does). Walls can overlap after dragging.
 - Room detection: no polygon clipping, so very short, thick walls at acute angles can give wrong net areas.
 - The web bundle is > 500 kB (three.js); code-split the 3D view later.

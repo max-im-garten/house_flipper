@@ -38,6 +38,12 @@ Each stage ends with a runnable app on `main`. **AT** = automated tests (CI), **
 - **AT:** EN 12831 example building; monthly balance against a reference calculation; heat pump JAZ estimate against known values; energy balance closes (gains + heating = losses ± 0.5 %).
 - **HF:** model your heating. Compare the computed annual consumption with your real gas, oil or electricity bills over the last few years. A deviation of up to about 20 % is plausible; larger gaps get investigated together.
 
+### Stage 4.5: UX pass (branch `ux/review-pass`)
+
+- From the UX review (plan "UX, workflow and design review"): design tokens and one focus style, central number formatting (locale + non-breaking unit spaces), toasts with "Rückgängig", start card on the empty plan, editable project name, "Zeigt: Mit Maßnahmen" badge, one top bar, collapsible side panels, tabs grouped Modell / Analyse, energy headline card + status strip, selection chip, door flip, storey hint by progress, keyboard path on the plan, tool icons.
+- **AT:** `pnpm check` green (i18n parity, `format/numbers`, `canvasKeys`, door flip op); E2E: start card + project name, toast undo for demo load and wall delete, keyboard tabs + panel collapse, energy headline/status strip, selection chip, door flip, Tab/arrow keyboard path.
+- **HF:** `docs/feedback/stage-4.5.md`. Work through it at 1366 × 768: is the order "draw → constructions → location/heating → results → measures" obvious without help? Is anything harder to find than before?
+
 ### Stage 5: Transient heat simulation
 
 - RC network built from the model, an implicit solver in a Web Worker, a 3D heat map with time slider, the wall cross-section temperature profile with dew point, and scenarios.

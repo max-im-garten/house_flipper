@@ -45,29 +45,36 @@ The energy analysis runs on the main thread (a few ms per run, deferred with
 ## apps/web layout
 
 ```
-src/app/          App shell: top bar (undo, files, demo), left panel (tools, storeys), global
-                  shortcuts, autosave restore
+src/app/          App shell: one top bar (name, undo, Bestand/Maßnahmen, files, view), left panel
+                  (tools with icons, storeys), collapsible panels, start card, selection chip,
+                  plan-view badge, global shortcuts, autosave restore
+src/ui/           Shared UI pieces: Section (titled, optionally collapsible), Toaster + toastStore
+                  (aria-live messages with "Rückgängig")
+src/format/       Number formatting: locale from the i18n language, units joined with a
+                  non-breaking space
 src/state/        Zustand store: undo history of the Project, active storey, tool, selection, element
                   multi-selection (`ElementRef`, keys match `@hf/energy` element keys), drawing state;
                   every commit runs `syncWallLayout` (@hf/geometry) so wall thickness and side widths
                   follow the constructions. `uiStore`: session-only tool options
 src/editor2d/     2D editor: Editor2D, layers/ (grid, underlay, rooms, walls, openings, corners,
                   drawing preview), pure helpers (viewport, snapping, lengthInput, wallOutline,
-                  wallTool, openingTool, roomGeometry) with tests
+                  wallTool, openingTool, roomGeometry, canvasKeys: Tab/arrow keyboard path) with
+                  tests
 src/viewer3d/     3D view (react-three-fiber, render on demand): BuildingModel (per-storey meshes
                   from @hf/geometry, memoized per storey object), CameraFit, section clipping,
                   SceneProbe (mesh counts on the canvas for E2E)
-src/inspector/    Right panel with tabs "Auswahl" / "Bauteile" / "Maßnahmen" / "Konstruktionen" /
-                  "Energie": wall, opening, room and storey
-                  properties
+src/inspector/    Right panel, collapsible, tabs in two groups: Modell ("Auswahl", "Konstruktionen")
+                  and Analyse ("Energie", "Bauteile", "Maßnahmen"), WAI-ARIA tab pattern; wall,
+                  opening, room and storey properties
 src/elements/     "Bauteile" tab: all elements grouped per storey and kind (elementRows), bulk
                   construction / window assignment of the Bestand (bulkCommands), energy summary
 src/overlay/      Heatmap overlay: metric scales and colours (pure, tested), cached overlay data,
                   picker + legend; used by the 2D layers and the 3D BuildingModel
 src/measures/     "Maßnahmen" tab: plan measures for selected elements (model `Measure`); the energy
                   tab and summaries compare the Bestand with `applyMeasures(project)`
-src/energy/       Energy tab: site, envelope, heating and price settings; results dashboard
-                  (annual figures, efficiency class scale, room heat loads, missing U-values)
+src/energy/       Energy tab: status strip (plan, U-values, location, heating), headline card
+                  (class, final energy, costs, heat load), collapsible details (annual figures,
+                  building figures, room heat loads); site, envelope, heating and price settings
 src/constructions/ "Konstruktionen" tab (all constructions by kind: edit, copy, default, delete),
                   layer-stack editor, material picker, cross-section, U-value/Glaser result,
                   user products (IndexedDB, JSON export/import), catalogue store (the pure
