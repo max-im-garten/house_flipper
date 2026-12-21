@@ -35,7 +35,7 @@
     "canvasLabel": "Floor plan editor: draw with the mouse, type lengths on the keyboard"
   },
   "hint": {
-    "select": "Click a wall or room to edit · drag corners · Del deletes · Space+drag pans",
+    "select": "Click a wall or room to edit it · drag corners · Tab selects the next element, arrow keys nudge it (Shift: 10 cm) · Del deletes · Space+drag pans the view",
     "wall": "Click to start a wall",
     "wallDrawing": "Click places the next corner · type a length (e.g. 5.24 or 250cm) + Enter · click a corner/wall or Esc to finish",
     "window": "Click a wall to place a window (default 1.01 × 1.385 m, sill 90 cm)",

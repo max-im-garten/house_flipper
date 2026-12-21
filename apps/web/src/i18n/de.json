@@ -35,7 +35,7 @@
     "canvasLabel": "Grundriss-Editor: zeichnen mit der Maus, Längen per Tastatur eingeben"
   },
   "hint": {
-    "select": "Wand oder Raum anklicken zum Bearbeiten · Ecken ziehen · Entf löscht · Leertaste+Ziehen verschiebt die Ansicht",
+    "select": "Wand oder Raum anklicken zum Bearbeiten · Ecken ziehen · Tab wählt das nächste Element, Pfeiltasten verschieben (Shift: 10 cm) · Entf löscht · Leertaste+Ziehen verschiebt die Ansicht",
     "wall": "Klicken, um eine Wand zu beginnen",
     "wallDrawing": "Klicken setzt die nächste Ecke · Länge tippen (z. B. 5,24 oder 250cm) + Enter · Klick auf Ecke/Wand oder Esc beendet",
     "window": "Auf eine Wand klicken, um ein Fenster zu setzen (Standard 1,01 × 1,385 m, Brüstung 90 cm)",

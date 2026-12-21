@@ -19,6 +19,7 @@ import { OverlayControl } from '../overlay/OverlayControl';
 import { EmptyState } from '../app/EmptyState';
 import { PlanViewBadge } from '../app/PlanViewBadge';
 import { SelectionChip } from '../app/SelectionChip';
+import { useCanvasKeys } from './useCanvasKeys';
 import { useEditorKeys } from './useEditorKeys';
 import { useFitOnLoad } from './useFitOnLoad';
 import { useElementSize } from './useElementSize';
@@ -46,6 +47,7 @@ export function Editor2D() {
   const vp = useViewport(svgRef);
   const spaceDown = useEditorKeys(cursorRef);
   const rooms = useRooms(storey);
+  useCanvasKeys(svgRef, storey, rooms);
   useFitOnLoad(vp.fitTo);
 
   useEffect(() => {
@@ -105,7 +107,10 @@ function EditorOverlay({
       <PlanViewBadge position="top-2 left-2" />
       <EmptyState />
       <SelectionChip position="top-2 left-1/2 -translate-x-1/2" />
-      <div className="pointer-events-none absolute bottom-2 left-2 rounded bg-white/80 px-2 py-1 text-xs text-slate-600">
+      <div
+        id="editor-keys-help"
+        className="pointer-events-none absolute bottom-2 left-2 rounded bg-white/80 px-2 py-1 text-xs text-slate-600"
+      >
         {t(hintKey)}
       </div>
       <button
@@ -137,6 +142,13 @@ type CanvasProps = Parameters<typeof usePointerTools>[0] & {
   readonly drawing: ReturnType<typeof useProjectStore.getState>['drawing'];
 };
 
+/** The plan is one keyboard-focusable widget; the hint line explains its keys. */
+const CANVAS_A11Y = {
+  role: 'application',
+  tabIndex: 0,
+  'aria-describedby': 'editor-keys-help',
+} as const;
+
 function EditorCanvas(props: CanvasProps) {
   const { svgRef, width, height, underlay, rooms, vp, tool, wallKind, selection, drawing } = props;
   const { t } = useTranslation();
@@ -149,7 +161,7 @@ function EditorCanvas(props: CanvasProps) {
   return (
     <svg
       ref={svgRef}
-      role="application"
+      {...CANVAS_A11Y}
       aria-label={t('editor.canvasLabel')}
       width={width}
       height={height}

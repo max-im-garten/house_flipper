@@ -78,7 +78,11 @@ export function OpeningInspector({ opening }: { readonly opening: Opening }) {
         label={t('opening.area')}
         value={withUnit(formatNumber(opening.width_m * opening.height_m, 0, 2), 'm²')}
       />
-      <ReadOnly label={t('opening.position')} value={formatLength(opening.center_m)} />
+      <ReadOnly
+        label={t('opening.position')}
+        value={formatLength(opening.center_m)}
+        testId="opening-position"
+      />
       {opening.kind === 'door' && <DoorFlip opening={opening} onChange={update} />}
       <OpeningThermal opening={opening} />
       <button

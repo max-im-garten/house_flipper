@@ -78,3 +78,28 @@ test('flips a door to the other jamb and the other side of the wall', async ({ p
   await page.keyboard.press('Control+z');
   await expect(swing).toHaveAttribute('data-side', 'left');
 });
+
+test('keyboard: Tab steps through the plan, arrows nudge an opening along its wall', async ({
+  page,
+}) => {
+  await openEditor2D(page);
+  const s = await drawHouse(page);
+  await page.keyboard.press('f');
+  await page.mouse.click(s.x + 100, s.y);
+  await page.keyboard.press('v');
+  await page.mouse.click(s.x + 100, s.y + 6);
+  const position = page.getByTestId('opening-position');
+  const before = await position.textContent();
+  await page.keyboard.press('Shift+ArrowRight');
+  await expect(position).not.toHaveText(before!);
+  await page.keyboard.press('Control+z'); // undo clears the selection
+  await page.mouse.click(s.x + 100, s.y + 6);
+  await expect(position).toHaveText(before!);
+
+  await page.keyboard.press('Escape');
+  await page.getByRole('application').focus();
+  await page.keyboard.press('Tab');
+  await expect(page.getByTestId('selection-chip')).toContainText('Raum gewählt');
+  await page.keyboard.press('Tab');
+  await expect(page.getByTestId('selection-chip')).toContainText('Wand gewählt');
+});

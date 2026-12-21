@@ -26,6 +26,8 @@ export function SelectionChip({ position }: { readonly position: string }) {
     <div
       className={`absolute ${position} flex items-center overflow-hidden rounded-full border border-highlight bg-white text-xs shadow`}
       data-testid="selection-chip"
+      role="status"
+      aria-live="polite"
     >
       <button
         type="button"
