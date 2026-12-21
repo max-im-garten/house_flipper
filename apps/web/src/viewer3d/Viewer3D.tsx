@@ -12,6 +12,7 @@ import { setClipping } from './materials';
 import { View3DControls } from './View3DControls';
 import { OverlayControl } from '../overlay/OverlayControl';
 import { PlanViewBadge } from '../app/PlanViewBadge';
+import { SelectionChip } from '../app/SelectionChip';
 
 /** Height of the horizontal section cut above the active storey's floor (typical plan cut). */
 const SECTION_HEIGHT_M = 1.3;
@@ -57,6 +58,7 @@ export function Viewer3D() {
       <View3DControls />
       <OverlayControl position="bottom-2 left-2" />
       <PlanViewBadge position="top-14 left-2" />
+      <SelectionChipIn3D />
       <button
         type="button"
         onClick={() => setFitRequest((n) => n + 1)}
@@ -66,4 +68,10 @@ export function Viewer3D() {
       </button>
     </div>
   );
+}
+
+/** In split view the plan already shows the chip; only the 3D-only view needs its own. */
+function SelectionChipIn3D() {
+  const only3d = useProjectStore((s) => s.viewMode === '3d');
+  return only3d ? <SelectionChip position="top-2 left-1/2 -translate-x-1/2" /> : null;
 }

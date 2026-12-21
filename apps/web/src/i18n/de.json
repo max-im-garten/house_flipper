@@ -561,5 +561,15 @@
     "text": "Zeichne die Außenwände auf der Innenseite, gib einen Raum mit Innenmaß ein oder schau dir zuerst das Demo-Haus an.",
     "drawWalls": "Außenwände zeichnen",
     "addRoom": "Raum mit Innenmaß anlegen"
+  },
+  "selectionChip": {
+    "wall": "Wand gewählt",
+    "corner": "Ecke gewählt",
+    "opening": "Öffnung gewählt",
+    "room": "Raum gewählt",
+    "elements_one": "{{count}} Bauteil gewählt",
+    "elements_other": "{{count}} Bauteile gewählt",
+    "open": "Auswahl bearbeiten",
+    "clear": "Auswahl aufheben (Esc)"
   }
 }

@@ -18,6 +18,7 @@ import { useOverlay } from '../overlay/useOverlay';
 import { OverlayControl } from '../overlay/OverlayControl';
 import { EmptyState } from '../app/EmptyState';
 import { PlanViewBadge } from '../app/PlanViewBadge';
+import { SelectionChip } from '../app/SelectionChip';
 import { useEditorKeys } from './useEditorKeys';
 import { useFitOnLoad } from './useFitOnLoad';
 import { useElementSize } from './useElementSize';
@@ -88,7 +89,7 @@ export function Editor2D() {
   );
 }
 
-/** Floating parts of the plan: start card, view badge, heatmap (2D only), hint, fit button. */
+/** Floating parts of the plan: start card, view badge, selection chip, heatmap (2D only), hint, fit button. */
 function EditorOverlay({
   hintKey,
   onFit,
@@ -103,6 +104,7 @@ function EditorOverlay({
       {viewMode === '2d' && <OverlayControl position="top-2 right-2" />}
       <PlanViewBadge position="top-2 left-2" />
       <EmptyState />
+      <SelectionChip position="top-2 left-1/2 -translate-x-1/2" />
       <div className="pointer-events-none absolute bottom-2 left-2 rounded bg-white/80 px-2 py-1 text-xs text-slate-600">
         {t(hintKey)}
       </div>

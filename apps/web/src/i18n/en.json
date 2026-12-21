@@ -561,5 +561,15 @@
     "text": "Draw the exterior walls along their inside, add a room by its inner size, or look at the demo house first.",
     "drawWalls": "Draw exterior walls",
     "addRoom": "Add a room by inner size"
+  },
+  "selectionChip": {
+    "wall": "Wall selected",
+    "corner": "Corner selected",
+    "opening": "Opening selected",
+    "room": "Room selected",
+    "elements_one": "{{count}} element selected",
+    "elements_other": "{{count}} elements selected",
+    "open": "Edit selection",
+    "clear": "Clear selection (Esc)"
   }
 }
