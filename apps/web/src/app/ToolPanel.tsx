@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useShallow } from 'zustand/react/shallow';
 import { useProjectStore, type Tool } from '../state/projectStore';
 import { RoomSizeInput } from './RoomSizeInput';
+import { ToolIcon } from './ToolIcon';
 
 const TOOLS: readonly { tool: Tool; key: string }[] = [
   { tool: 'select', key: 'V' },
@@ -39,7 +40,11 @@ export function ToolPanel() {
             onClick={() => setTool(k)}
             title={`${t(`tool.${k}`)} (${key})`}
           >
-            {t(`tool.${k}`)} <span className="text-xs opacity-60">{key}</span>
+            <span className="flex items-center gap-2">
+              <ToolIcon tool={k} />
+              {t(`tool.${k}`)}
+            </span>
+            <kbd className="font-sans text-xs opacity-60">{key}</kbd>
           </button>
           {k === 'room' && tool === 'room' && <RoomSizeInput />}
           {(k === 'wall' || k === 'room') && tool === k && (
