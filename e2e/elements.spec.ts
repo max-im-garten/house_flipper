@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 async function openDemoElements(page: Page) {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Demo-Haus laden' }).click();
+  await page.getByTestId('demo-load').click();
   await page.getByTestId('panel-tab-elements').click();
   await expect(page.getByTestId('element-list')).toBeVisible();
 }

@@ -4,7 +4,7 @@ test('plans wall insulation as a measure and shows its effect against the Bestan
   page,
 }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Demo-Haus laden' }).click();
+  await page.getByTestId('demo-load').click();
   const areas = await page.getByTestId('room-area').allTextContents();
   await page.getByTestId('panel-tab-measures').click();
   await page.getByTestId('element-group-check-exteriorWall').first().click();
@@ -51,7 +51,7 @@ test('plans wall insulation as a measure and shows its effect against the Bestan
 
 test('plans new windows for all windows', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Demo-Haus laden' }).click();
+  await page.getByTestId('demo-load').click();
   await page.getByTestId('panel-tab-measures').click();
   await page.getByTestId('element-group-check-window').first().click();
   await page.getByTestId('measure-u').fill('0,8');

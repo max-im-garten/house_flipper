@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('heatmap colours exterior walls by U-value and rooms by heat load', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Demo-Haus laden' }).click();
+  await page.getByTestId('demo-load').click();
   await page.getByTestId('overlay-metric').selectOption('U');
   await expect(page.getByTestId('overlay-legend')).toBeVisible();
 

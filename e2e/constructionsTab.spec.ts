@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('lists all constructions; a copy opens for editing its layers', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Demo-Haus laden' }).click();
+  await page.getByTestId('demo-load').click();
   await page.getByTestId('panel-tab-constructions').click();
   const items = page.getByTestId('construction-item');
   const count = await items.count();

@@ -36,6 +36,12 @@ export function createProject(name: string, firstStoreyName: string): Project {
   };
 }
 
+/** Renames the project (blank names are ignored). */
+export function renameProject(project: Project, name: string): Project {
+  const trimmed = name.trim();
+  return trimmed === '' || trimmed === project.name ? project : { ...project, name: trimmed };
+}
+
 /** Adds an empty storey on top of the highest one. */
 export function addStoreyOnTop(
   project: Project,

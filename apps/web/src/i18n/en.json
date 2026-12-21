@@ -3,7 +3,8 @@
     "title": "House Flipper",
     "disclaimer": "Results are estimates and do not replace a certified energy consultation.",
     "resizePanel": "Resize panel (drag, double-click to reset)",
-    "dismiss": "Dismiss message"
+    "dismiss": "Dismiss message",
+    "projectName": "Project name"
   },
   "defaults": {
     "projectName": "My house",
@@ -527,7 +528,8 @@
   },
   "planView": {
     "existing": "Existing",
-    "measures": "With measures"
+    "measures": "With measures",
+    "badge": "Showing: with measures"
   },
   "deleted": {
     "wall": "Wall deleted",
@@ -540,5 +542,11 @@
     "glaserLabel": "Glaser diagram: vapour pressure and saturation pressure across the element",
     "temperatureLabel": "Temperature profile and dew point across the element",
     "crossSectionLabel": "Cross-section of the layers"
+  },
+  "empty": {
+    "title": "Start a new house",
+    "text": "Draw the exterior walls along their inside, add a room by its inner size, or look at the demo house first.",
+    "drawWalls": "Draw exterior walls",
+    "addRoom": "Add a room by inner size"
   }
 }

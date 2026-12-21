@@ -11,10 +11,10 @@ import { Toolbar } from './Toolbar';
 import { useGlobalShortcuts } from './useGlobalShortcuts';
 import { useRestoreAutosave } from './useRestoreAutosave';
 import { Toaster } from '../ui/Toaster';
+import { ProjectName } from './ProjectName';
 
 export function App() {
   const { t } = useTranslation();
-  const projectName = useProjectStore((s) => s.history.present.name);
   const viewMode = useProjectStore((s) => s.viewMode);
   const ready = useRestoreAutosave();
   useGlobalShortcuts();
@@ -25,7 +25,7 @@ export function App() {
     <div className="flex h-full flex-col bg-slate-100 text-slate-900">
       <header className="flex items-center gap-3 border-b border-slate-300 bg-white px-4 py-2">
         <h1 className="text-lg font-semibold">{t('app.title')}</h1>
-        <span className="text-sm text-muted">{projectName}</span>
+        <ProjectName />
         <div className="ml-auto">
           <ViewModeToggle />
         </div>

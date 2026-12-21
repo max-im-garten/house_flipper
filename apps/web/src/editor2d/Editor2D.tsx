@@ -16,6 +16,8 @@ import { useHighlight } from '../state/useHighlight';
 import { NEUTRAL } from '../overlay/metricScales';
 import { useOverlay } from '../overlay/useOverlay';
 import { OverlayControl } from '../overlay/OverlayControl';
+import { EmptyState } from '../app/EmptyState';
+import { PlanViewBadge } from '../app/PlanViewBadge';
 import { useEditorKeys } from './useEditorKeys';
 import { useFitOnLoad } from './useFitOnLoad';
 import { useElementSize } from './useElementSize';
@@ -40,7 +42,6 @@ export function Editor2D() {
       drawing: s.drawing,
     })),
   );
-  const viewMode = useProjectStore((s) => s.viewMode);
   const vp = useViewport(svgRef);
   const spaceDown = useEditorKeys(cursorRef);
   const rooms = useRooms(storey);
@@ -77,7 +78,6 @@ export function Editor2D() {
           drawing,
         }}
       />
-      {viewMode === '2d' && <OverlayControl position="top-2 right-2" />}
       <EditorOverlay
         hintKey={`hint.${tool}${drawing.from ? 'Drawing' : ''}`}
         onFit={() =>
@@ -88,7 +88,7 @@ export function Editor2D() {
   );
 }
 
-/** Context hint (bottom left) and the fit-to-plan button (bottom right). */
+/** Floating parts of the plan: start card, view badge, heatmap (2D only), hint, fit button. */
 function EditorOverlay({
   hintKey,
   onFit,
@@ -97,8 +97,12 @@ function EditorOverlay({
   readonly onFit: () => void;
 }) {
   const { t } = useTranslation();
+  const viewMode = useProjectStore((s) => s.viewMode);
   return (
     <>
+      {viewMode === '2d' && <OverlayControl position="top-2 right-2" />}
+      <PlanViewBadge position="top-2 left-2" />
+      <EmptyState />
       <div className="pointer-events-none absolute bottom-2 left-2 rounded bg-white/80 px-2 py-1 text-xs text-slate-600">
         {t(hintKey)}
       </div>

@@ -23,3 +23,18 @@ test('the right-hand panel can be widened by dragging its edge', async ({ page }
   await page.reload();
   expect((await panel.boundingBox())!.width).toBeCloseTo(after, -1);
 });
+
+test('empty start card offers the ways to begin and goes away with the first wall', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const card = page.getByTestId('empty-state');
+  await expect(card).toBeVisible();
+  await card.getByRole('button', { name: /Raum mit Innenmaß/ }).click();
+  await expect(page.getByRole('button', { name: /Raum/ }).first()).toBeVisible();
+  await page.getByTestId('project-name').fill('Altbau Müller');
+  await page.getByTestId('project-name').press('Enter');
+  await expect(page.getByTestId('project-name')).toHaveValue('Altbau Müller');
+  await card.getByRole('button', { name: 'Demo-Haus laden' }).click();
+  await expect(card).toHaveCount(0);
+});

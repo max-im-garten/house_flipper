@@ -84,7 +84,7 @@ test('filters products by λ and adds an own product', async ({ page }) => {
 
 test('demo house shows U-values out of the box', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Demo-Haus laden' }).click();
+  await page.getByTestId('demo-load').click();
   await page.getByRole('button', { name: 'Dachgeschoss' }).click();
   const panels = page.getByTestId('construction-panel');
   // Attic: roof panel and floor panel
@@ -95,7 +95,7 @@ test('demo house shows U-values out of the box', async ({ page }) => {
 
 test('the cross-section switches between temperature and Glaser view', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Demo-Haus laden' }).click();
+  await page.getByTestId('demo-load').click();
   await page.getByRole('button', { name: 'Dachgeschoss' }).click();
   const section = page.getByTestId('cross-section').first();
   await expect(section.getByTestId('temperature-chart')).toBeVisible();

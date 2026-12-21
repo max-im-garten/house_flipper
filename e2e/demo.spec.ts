@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('loads the demo house as one undoable step', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Demo-Haus laden' }).click();
+  await page.getByTestId('demo-load').click();
   await expect(page.getByTestId('editor2d')).toContainText('Wohnen/Essen');
   await expect(page.getByTestId('room-count')).toHaveText('4');
   await expect(page.getByTestId('opening')).toHaveCount(13);
@@ -15,12 +15,12 @@ test('loads the demo house as one undoable step', async ({ page }) => {
 
 test('demo load and deleting a wall offer undo in a toast', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Demo-Haus laden' }).click();
+  await page.getByTestId('demo-load').click();
   await expect(page.getByTestId('toast')).toHaveText('Demo-Haus geladen');
   await page.getByTestId('toast-action').click();
   await expect(page.getByTestId('room-count')).toHaveText('0');
 
-  await page.getByRole('button', { name: 'Demo-Haus laden' }).click();
+  await page.getByTestId('demo-load').click();
   await page.getByRole('button', { name: '2D', exact: true }).click();
   await page.keyboard.press('v');
   await page.getByTestId('wall').first().click();
