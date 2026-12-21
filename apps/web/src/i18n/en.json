@@ -236,7 +236,7 @@
     "estimate": "Estimate per DIN EN ISO 6946 / DIN 4108-3, without fastener correction."
   },
   "picker": {
-    "search": "Search (name, manufacturer)",
+    "search": "Search by name, manufacturer…",
     "category": "Category",
     "all": "All",
     "kind": "Origin",
@@ -286,7 +286,8 @@
     "import": "Import own products",
     "imported": "{{n}} own products imported",
     "importError": "Not a valid own-products file.",
-    "delete": "Delete"
+    "delete": "Delete",
+    "deleted": "Product “{{name}}” deleted"
   },
   "thermal": {
     "window": "Window product",

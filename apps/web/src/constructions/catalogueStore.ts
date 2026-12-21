@@ -10,6 +10,8 @@ interface CatalogueState {
   readonly init: () => Promise<void>;
   readonly addUserMaterial: (m: Omit<Material, 'id' | 'kind'>) => Material;
   readonly removeUserMaterial: (id: string) => void;
+  /** Puts a removed product back under its old id, so constructions using it resolve again. */
+  readonly restoreUserMaterial: (material: Material) => void;
   /** Adds imported materials (new ids, so nothing in the catalogue is overwritten). */
   readonly importUserMaterials: (materials: readonly Material[]) => void;
 }
@@ -35,6 +37,8 @@ export const useCatalogueStore = create<CatalogueState>()((set, get) => {
       return material;
     },
     removeUserMaterial: (id) => update(get().userMaterials.filter((m) => m.id !== id)),
+    restoreUserMaterial: (material) =>
+      update([...get().userMaterials.filter((m) => m.id !== material.id), material]),
     importUserMaterials: (materials) =>
       update([
         ...get().userMaterials,

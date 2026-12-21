@@ -57,7 +57,7 @@ function MeasureItem({ m }: { readonly m: Measure }) {
         <div className="min-w-0 flex-1">
           <button
             type="button"
-            className="block text-left font-medium hover:text-sky-700"
+            className="block text-left font-medium break-words hover:text-primary"
             title={t('measures.show')}
             data-testid="measure-show"
             onClick={() => show(m)}
@@ -72,6 +72,7 @@ function MeasureItem({ m }: { readonly m: Measure }) {
           type="button"
           className="text-muted hover:text-red-600"
           title={t('measures.delete')}
+          aria-label={t('measures.delete')}
           onClick={() => {
             apply((p) => removeMeasure(p, m.id));
             notifyUndoable(t('deleted.measure', { name: m.name }));

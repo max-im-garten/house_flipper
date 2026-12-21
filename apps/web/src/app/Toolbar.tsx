@@ -13,7 +13,9 @@ export function Toolbar() {
   const store = useProjectStore();
   return (
     <header className="flex items-center gap-2 border-b border-border bg-white px-3 py-1.5">
-      <h1 className="text-lg font-semibold whitespace-nowrap">{t('app.title')}</h1>
+      <h1 className="text-lg font-semibold whitespace-nowrap" translate="no">
+        {t('app.title')}
+      </h1>
       <ProjectName />
       <button
         type="button"

@@ -236,7 +236,7 @@
     "estimate": "Orientierungswert nach DIN EN ISO 6946 / DIN 4108-3, ohne Befestigungsmittel-Korrektur."
   },
   "picker": {
-    "search": "Suchen (Name, Hersteller)",
+    "search": "Suchen nach Name, Hersteller…",
     "category": "Kategorie",
     "all": "Alle",
     "kind": "Herkunft",
@@ -286,7 +286,8 @@
     "import": "Eigene Produkte importieren",
     "imported": "{{n}} eigene Produkte importiert",
     "importError": "Keine gültige Datei mit eigenen Produkten.",
-    "delete": "Löschen"
+    "delete": "Löschen",
+    "deleted": "Produkt „{{name}}“ gelöscht"
   },
   "thermal": {
     "window": "Fensterprodukt",

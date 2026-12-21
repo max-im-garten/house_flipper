@@ -10,7 +10,7 @@ export function RoomLoadTable({ load }: { readonly load: HeatLoadResult }) {
   const heatedByNeighbours = load.rooms.some((r) => r.phi_HL_W < 0);
   return (
     <>
-      <table className="mb-3 w-full text-xs" data-testid="energy-room-loads">
+      <table className="mb-3 w-full text-xs tabular-nums" data-testid="energy-room-loads">
         <thead className="text-muted">
           <tr>
             <th className="text-left font-normal">{t('energy.rooms.room')}</th>
