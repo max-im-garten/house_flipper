@@ -1,0 +1,54 @@
+id,measure,variant,material,unit,cost_min,cost_max,includes,year_of_prices,source_ids,notes
+C01,ETICS (WDVS) exterior wall,conventional,EPS up to 20 cm,EUR_per_m2,225,225,"incl. Putz und Anstrich, brutto (19 % MwSt. von Ratgeber aus BKI-Netto 190 EUR gerechnet); Geruest nicht angegeben",2026,A22,BKI Q3/2026 laut A22
+C02,ETICS (WDVS) exterior wall,conventional,mineral wool up to 20 cm,EUR_per_m2,255,255,wie oben (BKI netto 215),2026,A22,
+C03,ETICS (WDVS) exterior wall,ecological,wood fibre 20 cm,EUR_per_m2,245,245,wie oben (BKI netto 205),2026,A22,Holzfaser ist nur ca. 8 % teurer als EPS in der BKI-Auswertung
+C04,ETICS (WDVS) exterior wall,conventional,generic WDVS 14 cm,EUR_per_m2,160,200,incl. Montage; Geruest nicht enthalten; MwSt. nicht angegeben,2025,A18,Textstelle derselben Seite nennt auch 120-200
+C05,Exterior wall cavity blow-in,conventional,blown-in granulate/flocks into two-leaf masonry,EUR_per_m2,25,60,kein Geruest noetig; MwSt. nicht angegeben,2025,A22,co2online-Wert zitiert in A22; Verbraucherzentrale 40-80 EUR/m2 (Stand 28.09.2026) ebenfalls dort
+C06,Exterior wall cavity blow-in,conventional,blown-in (Verbraucherzentrale),EUR_per_m2,40,80,MwSt. nicht angegeben,2026,A22,
+C07,Interior insulation,conventional,generic 8 cm,EUR_per_m2,50,100,inkl. Montage; ohne Putz/Malerarbeiten laut Seite getrennt als Sowieso-Kosten,2025,A18,Tabellenwert 8 cm
+C08,Interior insulation,conventional,generic (Verbraucherzentrale),EUR_per_m2,100,210,MwSt./Umfang nicht angegeben,2026,A22,
+C09,Interior insulation,conventional,Trockenbau-Vorsatzschale with mineral wool,EUR_per_m2,90,140,"inkl. Montage, ohne Malerarbeiten; Material- und Lohnanteil nicht getrennt",2026,A23,Anbieter von Lehmbau-Produkten; nicht unabhaengig geprueft
+C10,Interior insulation,ecological,wood fibre board + clay plaster (Lehmputz),EUR_per_m2,130,190,"inkl. Montage, ohne Malerarbeiten; Material ca. 40-70, Verarbeitung ca. 90-120 EUR/m2; bei schwierigem Untergrund oder kleinen Flaechen +10-30",2026,A23,Lehmbau-Anbieter
+C11,Interior insulation,conventional,calcium silicate board,EUR_per_m2,140,220,"inkl. Montage, ohne Malerarbeiten",2026,A23,
+C12,Interior insulation,ecological,sheep wool + Installationsschicht,EUR_per_m2,130,190,"inkl. Montage, ohne Malerarbeiten",2026,A23,
+C13,Interior insulation,ecological,hemp insulation + lime plaster,EUR_per_m2,160,220,"inkl. Montage, ohne Malerarbeiten",2026,A23,
+C14,Interior insulation,conventional,EPS hard foam,EUR_per_m2,100,160,"inkl. Montage, ohne Malerarbeiten",2026,A23,
+C15,Pitched roof insulation between rafters,conventional,"mats generic, 16 cm",EUR_per_m2,70,120,Material und Einbau durch Fachbetrieb; Geruest/Innenverkleidung nicht enthalten,2025,A19,Andere co2online-Seite (A18) nennt 55-150
+C16,Pitched roof insulation between rafters,conventional,mineral wool 20 cm,EUR_per_m2,35,65,komplett eingebaut inkl. Dampfbremse und Lattung; netto laut Kostentabelle (Seite widerspruechlich zu MwSt.),2025,A25,Material allein 8-16 EUR/m2
+C17,Pitched roof insulation between rafters,ecological,wood fibre 20 cm,EUR_per_m2,55,90,wie oben,2025,A25,Material allein 20-40 EUR/m2
+C18,Pitched roof insulation between rafters,ecological,cellulose blown-in 20 cm,EUR_per_m2,38,65,wie oben,2025,A25,Material allein 12-22 EUR/m2
+C19,Pitched roof insulation between rafters,ecological,hemp,,,,,,A25,Keine Komplettpreise gefunden (Luecke); Materialpreis siehe Zeile Hanf (material only)
+C20,Pitched roof insulation under rafters,conventional,rigid boards or blown-in,EUR_per_m2,30,80,Material und Einbau durch Fachbetrieb,2025,A19,Meist als Ergaenzung zur Zwischensparrendaemmung
+C21,Pitched roof insulation on rafters,conventional,boards/mats (wood fibre or PUR/PIR),EUR_per_m2,130,200,"Material, Montage und Wiedereindecken; Geruest nicht enthalten",2025,A19,Andere Seite (A18): 120-200
+C22,Top floor ceiling insulation (not walkable),conventional,mineral wool or wood fibre mats/rolls,EUR_per_m2,20,35,Fachbetrieb; MwSt. nicht angegeben,2025,A26,co2online-Wert (04.09.2025) zitiert in A26; Flaeche muss stabilisiert sein laut A18
+C23,Top floor ceiling insulation (not walkable),ecological,cellulose loose fill,EUR_per_m2,28,28,Fachbetrieb,2024,A26,Einzelwert aus Passivhaus-Institut-Studie (Maerz 2024); Eigenleistung 16 EUR/m2 bei 32 cm
+C24,Top floor ceiling insulation (walkable),conventional,boards with OSB/chipboard covering (mineral wool/EPS/PUR),EUR_per_m2,40,80,Fachbetrieb,2025,A26,Aehnlich A18/A19 (A19: 20-80 generisch)
+C25,Top floor ceiling insulation (walkable),ecological,cellulose in joist-mounted carriers,EUR_per_m2,68,68,Fachbetrieb,2024,A26,Einzelwert
+C26,Top floor ceiling insulation into timber joist ceiling,ecological,cellulose or mineral granulate blown-in,EUR_per_m2,25,50,Fachbetrieb,2026,A26,DUH 2022: 15-25 EUR/m2 beim Einblasen in vorhandenen Hohlraum
+C27,Basement ceiling insulation,conventional,insulation from below 8 cm,EUR_per_m2,22,66,Montage; MwSt. nicht angegeben,2025,A18,
+C28,Natural insulation (material only),ecological,cellulose,EUR_per_m2,9,17,nur Material; Richtwert je m2 bei vergleichbarer Daemmleistung (Dicke nicht angegeben),2025,A24,Verbraucherzentrale 28.08.2025 laut A24
+C29,Natural insulation (material only),ecological,wood fibre,EUR_per_m2,15,29,wie oben,2025,A24,
+C30,Natural insulation (material only),ecological,hemp,EUR_per_m2,22,30,wie oben,2025,A24,
+C31,Natural insulation (material only),ecological,sheep wool,EUR_per_m2,27,27,wie oben,2025,A24,Einzelwert
+C32,Natural insulation (material only),ecological,straw,EUR_per_m2,10,15,wie oben,2026,A24,Quelle: Marktuebersicht Baustoffhandel 2026 laut A24
+C33,Natural insulation (material only),ecological,cork,EUR_per_m2,30,110,wie oben,2026,A24,
+C34,Window replacement,conventional,"plastic frame, double glazing",EUR_per_m2,390,390,inkl. Einbau und Demontage des alten Fensters; MwSt. nicht angegeben; Einzelwert fuer Standardfenster 1.23 x 1.48 m,2026,A27,Pro Fenster ca. 700 EUR
+C35,Window replacement,conventional,"plastic frame, triple glazing",EUR_per_m2,350,350,wie oben,2026,A27,Pro Fenster ca. 765 EUR; nur Dreifachverglasung erreicht i.d.R. Uw 0.95 fuer BEG
+C36,Window replacement,ecological,"wood frame, double glazing",EUR_per_m2,555,555,wie oben,2026,A27,Pro Fenster ca. 1.000 EUR
+C37,Window replacement,ecological,"wood frame, triple glazing",EUR_per_m2,495,495,wie oben,2026,A27,Pro Fenster ca. 1.070 EUR
+C38,Window replacement,conventional,"wood-aluminium frame, double glazing",EUR_per_m2,550,550,wie oben,2026,A27,Pro Fenster ca. 1.260 EUR
+C39,Window replacement,conventional,"wood-aluminium frame, triple glazing",EUR_per_m2,730,730,wie oben,2026,A27,Pro Fenster ca. 1.320 EUR; Mauerwerksarbeiten bei neuer Oeffnung 1.300-1.700 EUR extra
+C40,Exterior door,conventional,plastic,EUR_per_unit,1500,3000,inkl. Einbau; brutto; Tuer ca. 1.1 x 2.1 m ohne Seitenteil; Mauerarbeiten bei geaenderter Oeffnung +300-1.500,2026,A28,Richtwerte
+C41,Exterior door,conventional,aluminium,EUR_per_unit,3000,5500,wie oben,2026,A28,
+C42,Exterior door,ecological,wood or wood-aluminium,EUR_per_unit,3500,7000,wie oben,2026,A28,Holz-Alu ist nicht oekologisch im engeren Sinn
+C43,Air-water heat pump,conventional,"complete installation, Ein-/Zweifamilienhaus (ADAC)",EUR_per_unit,24000,44000,"Geraet mit Zubehoer (13.000-24.000) plus Installation (11.000-20.000); Bezug 130-160 m2, 8-10 kW; vor Foerderung; ohne Altbau-Zusatzarbeiten (Heizkoerper usw. 5.000-20.000 laut ADAC)",2026,A31,ADAC Stand 11/2026
+C44,Air-water heat pump,conventional,complete offers Verbraucherzentrale RLP (160 offers 09/2025-04/2026),EUR_per_unit,21099,54168,"komplette Angebote, brutto; Median 34.898, Mittelwert 36.397 EUR",2026,A31,
+C45,Air-water heat pump,conventional,"complete offers Verbraucherzentrale RLP, per kW",EUR_per_kW,2248,8498,brutto; Median 4.098 EUR/kW,2026,A31,Je kW Heizleistung; fuer 20 kW nur 6 Angebote
+C46,Air-water heat pump,conventional,"co2online worked example (gas boiler replacement, Herbst 2024)",EUR_per_unit,30900,30900,"Anschaffung 20.400 (WP 11.400, Pufferspeicher 4.400, Material 3.100, Heizwasser 800, Thermostatventile 500) + Installation 10.500 (Montage inkl. Demontage Gaskessel 7.100, Elektrik 2.200, Inbetriebnahme 950, hydraulischer Abgleich 250)",2024,A20,Einzelbeispiel; VZ-Mittel ca. 36.000 laut Seite
+C47,Hydraulic balancing,conventional,Einfamilienhaus incl. new thermostat valves,EUR_per_unit,650,1250,"brutto; Mittel ca. 925; reine Dienstleistung ca. 650 (Datenerhebung, Heizlast, Voreinstellung, Einstellen von Ventilen, Pumpe, Regelung); Ventilnachruestung ca. 275 extra",2026,A21,Pumpentausch ca. 400 EUR extra; Mehrfamilienhaus 3-4x EFH
+C48,Radiator replacement,conventional,standard flat radiator Typ 22,EUR_per_unit,300,700,"inkl. Geraet, Montage, Demontage und Entsorgung Altgeraet; MwSt. nicht angegeben",2026,A29,
+C49,Radiator replacement,conventional,low-temperature (heat pump suitable) radiator,EUR_per_unit,400,900,wie oben,2026,A29,
+C50,Ventilation with heat recovery,conventional,decentral single device,EUR_per_unit,800,2500,Geraet; je nach Ausstattung; Kernbohrung und Stromanschluss zusaetzlich,2026,A30,Basisgeraete ab ca. 250 EUR ohne Steuerung
+C51,Ventilation with heat recovery,conventional,decentral whole house 120 m2,EUR_per_unit,5000,10000,"mehrere Geraete, Abluftgeraete und Steuerung; Kernbohrung/Strom zusaetzlich",2026,A30,Im Bestand meist bevorzugt
+C52,Ventilation with heat recovery,conventional,central system 120 m2 Einfamilienhaus,EUR_per_unit,8000,15000,"inkl. Einbau; Spanne gilt fuer Neubau, im Bestand laut Seite mehr (keine Zahl)",2026,A30,Im Bestand wegen Kanalfuehrung meist unpraktisch
+C53,Ventilation concept (Planung),conventional,Ein-/Zweifamilienhaus,EUR_per_unit,300,400,Lueftungskonzept,2026,A30,Verbraucherzentrale laut A30
