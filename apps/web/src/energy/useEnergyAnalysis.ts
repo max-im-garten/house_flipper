@@ -1,5 +1,4 @@
-import { analyseBuilding, type EnergyAnalysis } from '@hf/energy';
-import { applyMeasures } from '@hf/model';
+import { analyseBuilding, analyseMeasures, type EnergyAnalysis } from '@hf/energy';
 import { useDeferredValue, useMemo } from 'react';
 import { selectCatalogue, useCatalogueStore } from '../constructions/catalogueStore';
 import { selectProject, useProjectStore } from '../state/projectStore';
@@ -21,9 +20,7 @@ export function useMeasuresAnalysis(): EnergyAnalysis | undefined {
   const catalogue = useCatalogueStore(selectCatalogue);
   return useMemo(
     () =>
-      project.measures.some((m) => m.enabled)
-        ? analyseBuilding(applyMeasures(project), catalogue)
-        : undefined,
+      project.measures.some((m) => m.enabled) ? analyseMeasures(project, catalogue) : undefined,
     [project, catalogue],
   );
 }

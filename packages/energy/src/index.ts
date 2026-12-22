@@ -4,6 +4,7 @@ export * from './constructions/elementPhysics';
 export * from './constructions/thermalLayers';
 export * from './airtightness';
 export * from './analyseBuilding';
+export * from './analyseMeasures';
 export * from './buildingZone';
 export * from './missing';
 export * from './roomLoads';

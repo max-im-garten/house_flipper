@@ -1,9 +1,7 @@
-import { analyseBuilding, type EnergyAnalysis } from '@hf/energy';
-import { syncWallLayout } from '@hf/geometry';
+import { analyseMeasures, type EnergyAnalysis } from '@hf/energy';
 import type { Catalogue } from '@hf/materials-db';
 import {
   addMeasure,
-  applyMeasures,
   type Construction,
   type MeasureAction,
   type MeasureTarget,
@@ -43,7 +41,7 @@ export function variantEffect(
     { ...withConstruction, measures: [] },
     { name: '', enabled: true, targets: step.targets, action: step.action },
   ).project;
-  const after = analyseBuilding(syncWallLayout(applyMeasures(planned)), cat);
+  const after = analyseMeasures(planned, cat);
   const before = baseline.local.system;
   return {
     finalEnergy_kWh_a: before.finalEnergyTotal_kWh - after.local.system.finalEnergyTotal_kWh,

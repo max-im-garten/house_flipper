@@ -65,6 +65,12 @@ describe('advisor rules on an unrenovated bungalow', () => {
     expect(JSON.stringify(project)).toBe(before);
   });
 
+  it('rank wall variants by their U-value (thicker insulation is not penalised by geometry)', () => {
+    const wall = byId('exteriorWall')?.variants ?? [];
+    for (let i = 1; i < wall.length; i += 1)
+      expect(wall[i]?.U_after_W_m2K ?? 0).toBeGreaterThanOrEqual(wall[i - 1]?.U_after_W_m2K ?? 0);
+  });
+
   it('price the seeded variants with subsidy and a positive payback', () => {
     const stone = byId('topCeiling')?.variants.find((v) => v.id === 'ceiling-top-stone-wool');
     const pump = byId('heatPump')?.variants[0];
