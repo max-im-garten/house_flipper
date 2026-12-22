@@ -24,10 +24,14 @@ export interface VariantTemplate {
 /** Timber share of a battened or joisted insulation layer (6 cm battens at 62.5 cm ≈ 0.1). */
 const BATTENS = { materialId: 'timber-softwood-500', fraction: 0.1 } as const;
 const STEP = 0.02;
+/** ClayTec Lehmbauplatte D20 as the inside lining under rafters (instead of gypsum board). */
+const CLAY_BOARD = { materialId: 'claytec-lehmbauplatte-d20', thickness_m: 0.02 } as const;
 
 /**
  * The built-in variants. Each group has at least one conventional and one ecological variant
- * (user requirement 2026-12-22). Material ids refer to the catalogue; a test checks they exist.
+ * (user requirement 2026-12-22). Conventional variants use generic materials as the
+ * comparison; ecological variants use real products (data sheets and EPDs in materials-db).
+ * Material ids refer to the catalogue; a test checks they exist and have a λ.
  */
 export const VARIANT_TEMPLATES: readonly VariantTemplate[] = [
   {
@@ -55,7 +59,17 @@ export const VARIANT_TEMPLATES: readonly VariantTemplate[] = [
     group: 'exteriorWall',
     ecological: true,
     position: 'outside',
-    insulation: { materialId: 'wood-fibre-board-040' },
+    insulation: { materialId: 'gutex-thermowall-040' },
+    finish: [{ materialId: 'plaster-lime-1800', thickness_m: 0.01 }],
+    step_m: STEP,
+    max_m: 0.3,
+  },
+  {
+    id: 'wall-etics-hemp',
+    group: 'exteriorWall',
+    ecological: true,
+    position: 'outside',
+    insulation: { materialId: 'capatect-hanffaser-688-045' },
     finish: [{ materialId: 'plaster-lime-1800', thickness_m: 0.01 }],
     step_m: STEP,
     max_m: 0.3,
@@ -65,8 +79,8 @@ export const VARIANT_TEMPLATES: readonly VariantTemplate[] = [
     group: 'exteriorWall',
     ecological: true,
     position: 'inside',
-    insulation: { materialId: 'wood-fibre-board-040' },
-    finish: [{ materialId: 'loam-1600', thickness_m: 0.015 }],
+    insulation: { materialId: 'steico-therm-038' },
+    finish: [{ materialId: 'claytec-lehm-unterputz-stroh-091', thickness_m: 0.015 }],
     step_m: STEP,
     max_m: 0.1,
   },
@@ -85,7 +99,7 @@ export const VARIANT_TEMPLATES: readonly VariantTemplate[] = [
     group: 'roof',
     ecological: true,
     position: 'outside',
-    insulation: { materialId: 'wood-fibre-board-040' },
+    insulation: { materialId: 'gutex-multitherm-040' },
     finish: [],
     step_m: STEP,
     max_m: 0.24,
@@ -95,8 +109,18 @@ export const VARIANT_TEMPLATES: readonly VariantTemplate[] = [
     group: 'roof',
     ecological: true,
     position: 'inside',
-    insulation: { materialId: 'hemp-mat-043', inhomogeneous: BATTENS },
-    finish: [{ materialId: 'loam-1600', thickness_m: 0.015 }],
+    insulation: { materialId: 'thermo-hanf-combi-jute-040', inhomogeneous: BATTENS },
+    finish: [CLAY_BOARD],
+    step_m: STEP,
+    max_m: 0.12,
+  },
+  {
+    id: 'roof-below-rafters-sheep-wool',
+    group: 'roof',
+    ecological: true,
+    position: 'inside',
+    insulation: { materialId: 'isolena-optimal-038', inhomogeneous: BATTENS },
+    finish: [CLAY_BOARD],
     step_m: STEP,
     max_m: 0.12,
   },
@@ -115,7 +139,7 @@ export const VARIANT_TEMPLATES: readonly VariantTemplate[] = [
     group: 'topCeiling',
     ecological: true,
     position: 'outside',
-    insulation: { materialId: 'cellulose-blown-039', inhomogeneous: BATTENS },
+    insulation: { materialId: 'isocell-cellulose-blown', inhomogeneous: BATTENS },
     finish: [{ materialId: 'osb-650', thickness_m: 0.022 }],
     step_m: STEP,
     max_m: 0.36,
@@ -136,7 +160,7 @@ export const VARIANT_TEMPLATES: readonly VariantTemplate[] = [
     group: 'floor',
     ecological: true,
     position: 'outside',
-    insulation: { materialId: 'cork-board-040' },
+    insulation: { materialId: 'amorim-dk-f-korkplatte-040' },
     finish: [],
     step_m: STEP,
     max_m: 0.16,
