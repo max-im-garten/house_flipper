@@ -7,9 +7,9 @@ describe('element chain', () => {
     const b = new NetworkBuilder();
     const air = b.addNode(1000, true);
     const cells = [
-      { R_m2K_W: 0.1, C_J_m2K: 50_000 },
-      { R_m2K_W: 0.2, C_J_m2K: 0 },
-      { R_m2K_W: 0.3, C_J_m2K: 20_000 },
+      { thickness_m: 0.05, R_m2K_W: 0.1, C_J_m2K: 50_000 },
+      { thickness_m: 0.05, R_m2K_W: 0.2, C_J_m2K: 0 },
+      { thickness_m: 0.05, R_m2K_W: 0.3, C_J_m2K: 20_000 },
     ];
     const nodes = addChain(b, cells, 10, { node: air }, { boundary: 0 }, 0.13, 0.04);
     const net = b.build();

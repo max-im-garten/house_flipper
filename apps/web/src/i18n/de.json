@@ -458,7 +458,8 @@
     "group": {
       "model": "Modell",
       "analysis": "Analyse"
-    }
+    },
+    "simulation": "Verlauf"
   },
   "compass": {
     "N": "N",
@@ -631,5 +632,41 @@
       "notNeeded": "keine Heizlast",
       "noLoad": "Heizlast unbekannt (Postleitzahl fehlt)"
     }
+  },
+  "sim": {
+    "title": "Zeitverlauf (Simulation)",
+    "help": "Rechnet stündlich, wie warm die Räume werden – mit den Speichermassen der Bauteile, den Heizflächen und dem Thermostat. Ein Schätzwert zur Orientierung.",
+    "scenario": "Szenario",
+    "kind": {
+      "coldSnap": "Kältewelle (7 Tage bei Norm-Außentemperatur, bewölkt)",
+      "year": "Ein Jahr (Klima am Standort)"
+    },
+    "nightOff": "Heizung nachts aus (22–6 Uhr)",
+    "flowTemp": "Vorlauf",
+    "returnTemp": "Rücklauf",
+    "tempsHelp": "Leer = Einstellung im Energie-Tab. Niedriger (z. B. 45/35) zeigt, ob die Heizflächen für eine Wärmepumpe reichen.",
+    "run": "Berechnen",
+    "running": "Berechne…",
+    "error": "Die Simulation ist fehlgeschlagen: {{message}}",
+    "empty": "Noch keine Berechnung. Szenario wählen und „Berechnen“ klicken.",
+    "time": "Zeitpunkt",
+    "outdoor": "Außenluft",
+    "dayHour": "Tag {{day}}, {{hour}} Uhr",
+    "chart": {
+      "title": "Raumtemperaturen",
+      "label": "Temperaturverlauf von {{room}} und der Außenluft",
+      "others": "übrige Räume"
+    },
+    "table": {
+      "room": "Raum",
+      "temp": "θ [°C]",
+      "set": "Soll",
+      "heating": "Heizung [W]"
+    },
+    "ideal": "ohne Heizfläche – ideal beheizt (Heizlast)",
+    "idealNote": "{{count}} Räume ohne Heizfläche werden ideal beheizt (so stark wie ihre Heizlast). Heizflächen im Raum eintragen.",
+    "assumedMass": "Rohdichte/Wärmekapazität geschätzt für: {{list}}",
+    "stale": "Das Modell wurde seit der Berechnung geändert.",
+    "summary": "Heizwärme im Zeitraum: {{kWh}}"
   }
 }

@@ -458,7 +458,8 @@
     "group": {
       "model": "Model",
       "analysis": "Analysis"
-    }
+    },
+    "simulation": "Over time"
   },
   "compass": {
     "N": "N",
@@ -631,5 +632,41 @@
       "notNeeded": "no heat load",
       "noLoad": "heat load unknown (postcode missing)"
     }
+  },
+  "sim": {
+    "title": "Over time (simulation)",
+    "help": "Computes hour by hour how warm the rooms get – with the thermal mass of the elements, the emitters and the thermostat. An estimate for orientation.",
+    "scenario": "Scenario",
+    "kind": {
+      "coldSnap": "Cold snap (7 days at the design outdoor temperature, overcast)",
+      "year": "One year (local climate)"
+    },
+    "nightOff": "Heating off at night (22–6 h)",
+    "flowTemp": "Flow",
+    "returnTemp": "Return",
+    "tempsHelp": "Empty = setting in the Energy tab. Lower (e.g. 45/35) shows whether the emitters suffice for a heat pump.",
+    "run": "Calculate",
+    "running": "Calculating…",
+    "error": "The simulation failed: {{message}}",
+    "empty": "No calculation yet. Choose a scenario and click “Calculate”.",
+    "time": "Time",
+    "outdoor": "Outdoor air",
+    "dayHour": "Day {{day}}, {{hour}}:00",
+    "chart": {
+      "title": "Room temperatures",
+      "label": "Temperature of {{room}} and the outdoor air over time",
+      "others": "other rooms"
+    },
+    "table": {
+      "room": "Room",
+      "temp": "θ [°C]",
+      "set": "Set",
+      "heating": "Heating [W]"
+    },
+    "ideal": "no emitter – heated ideally (heat load)",
+    "idealNote": "{{count}} rooms without emitters are heated ideally (as strong as their heat load). Enter emitters in the room.",
+    "assumedMass": "Density/heat capacity estimated for: {{list}}",
+    "stale": "The model has changed since the calculation.",
+    "summary": "Heating energy in the period: {{kWh}}"
   }
 }

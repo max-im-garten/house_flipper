@@ -3,6 +3,7 @@ import type { Layer } from '@hf/model';
 
 /** One capacitive cell of an element per m²: thermal resistance and heat capacity. */
 export interface Cell {
+  readonly thickness_m: number;
   readonly R_m2K_W: number;
   readonly C_J_m2K: number;
 }
@@ -91,6 +92,21 @@ export function elementCells(
       MAX_CELLS_PER_LAYER,
       Math.max(1, Math.ceil(p.thickness_m / MAX_CELL_M - 1e-9)),
     );
-    return Array.from({ length: n }, () => ({ R_m2K_W: R / n, C_J_m2K: p.C_J_m2K / n }));
+    return Array.from({ length: n }, () => ({
+      thickness_m: p.thickness_m / n,
+      R_m2K_W: R / n,
+      C_J_m2K: p.C_J_m2K / n,
+    }));
   });
+}
+
+/** Depth of each chain node (centre of each massive cell) from the inner surface [m]. */
+export function nodeDepths_m(cells: readonly Cell[]): number[] {
+  const depths: number[] = [];
+  let x = 0;
+  for (const c of cells) {
+    if (c.C_J_m2K > 0) depths.push(x + c.thickness_m / 2);
+    x += c.thickness_m;
+  }
+  return depths;
 }

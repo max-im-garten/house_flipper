@@ -38,7 +38,8 @@ export type SectionView = 'temperature' | 'glaser';
 export type View3DScope = 'all' | 'upToActive' | 'section';
 
 /** Right-hand panel: the selection's properties, the element list, or the energy balance. */
-export type PanelTab = 'selection' | 'elements' | 'measures' | 'constructions' | 'energy';
+export type PanelTab =
+  'selection' | 'elements' | 'measures' | 'constructions' | 'energy' | 'simulation';
 
 export type Selection =
   | { readonly kind: 'wall'; readonly id: WallId }

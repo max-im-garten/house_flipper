@@ -23,12 +23,12 @@ const design: DesignConditions = {
 };
 
 const masonry = [
-  { R_m2K_W: 0.1, C_J_m2K: 60_000 },
-  { R_m2K_W: 0.1, C_J_m2K: 60_000 },
-  { R_m2K_W: 1.5, C_J_m2K: 2_000 },
+  { thickness_m: 0.05, R_m2K_W: 0.1, C_J_m2K: 60_000 },
+  { thickness_m: 0.05, R_m2K_W: 0.1, C_J_m2K: 60_000 },
+  { thickness_m: 0.05, R_m2K_W: 1.5, C_J_m2K: 2_000 },
 ];
 const wallR = 0.13 + 1.7 + 0.04; // U = 0.5155
-const partition = [{ R_m2K_W: 0.2, C_J_m2K: 100_000 }];
+const partition = [{ thickness_m: 0.05, R_m2K_W: 0.2, C_J_m2K: 100_000 }];
 const partitionR = 0.13 + 0.2 + 0.13;
 
 function el(roomId: string, far: SimElement['far'], area_m2: number, outdoor: boolean): SimElement {

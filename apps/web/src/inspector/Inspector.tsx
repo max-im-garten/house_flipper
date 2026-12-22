@@ -5,6 +5,7 @@ import { ElementsPanel } from '../elements/ElementsPanel';
 import { ConstructionsPanel } from '../constructions/ConstructionsPanel';
 import { EnergyPanel } from '../energy/EnergyPanel';
 import { MeasuresPanel } from '../measures/MeasuresPanel';
+import { SimulationPanel } from '../simulation/SimulationPanel';
 import { useRooms } from '../editor2d/useRooms';
 import { selectActiveStorey, useProjectStore } from '../state/projectStore';
 import { OpeningInspector } from './OpeningInspector';
@@ -26,6 +27,7 @@ function TabContent(props: { readonly storey: Storey; readonly rooms: readonly D
   if (tab === 'energy') return <EnergyPanel />;
   if (tab === 'elements') return <ElementsPanel />;
   if (tab === 'measures') return <MeasuresPanel />;
+  if (tab === 'simulation') return <SimulationPanel />;
   if (tab === 'constructions') return <ConstructionsPanel />;
   const room = selection?.kind === 'room' ? rooms.find((r) => r.key === selection.key) : undefined;
   const wall = selection?.kind === 'wall' ? storey.walls[selection.id] : undefined;

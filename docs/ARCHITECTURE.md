@@ -86,6 +86,9 @@ src/constructions/ "Konstruktionen" tab (all constructions by kind: edit, copy, 
                   layer-stack editor, material picker, cross-section, U-value/Glaser result,
                   user products (IndexedDB, JSON export/import), catalogue store (the pure
                   catalogue + construction → physics adapter lives in @hf/energy)
+src/simulation/   "Verlauf" tab: scenario (cold snap / year, night off, flow/return), run in a Web
+                  Worker (simulation.worker.ts → pure runScenario), "Berechne…", time slider,
+                  room temperature chart (focus room + outdoor air) and table at the slider time
 src/demo/         Demo house built with model operations (toolbar "Demo-Haus laden")
 src/persistence/  .hfp file save/open, IndexedDB autosave
 src/i18n/         de/en strings (identical keys, checked by a test)

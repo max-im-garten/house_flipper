@@ -9,7 +9,7 @@ const GROUPS: readonly {
   readonly tabs: readonly PanelTab[];
 }[] = [
   { key: 'model', tabs: ['selection', 'constructions'] },
-  { key: 'analysis', tabs: ['energy', 'elements', 'measures'] },
+  { key: 'analysis', tabs: ['energy', 'simulation', 'elements', 'measures'] },
 ];
 const ORDER: readonly PanelTab[] = GROUPS.flatMap((g) => g.tabs);
 
@@ -39,26 +39,28 @@ export function PanelTabs() {
   return (
     <div ref={list} className="mb-4 border-b border-slate-200" role="tablist" onKeyDown={onKeyDown}>
       {GROUPS.map((g) => (
-        <div key={g.key} className="flex items-baseline gap-1">
-          <span className="w-14 shrink-0 text-[11px] tracking-wide text-muted uppercase">
+        <div key={g.key} className="flex items-baseline">
+          <span className="w-13 shrink-0 text-[11px] tracking-wide text-muted uppercase">
             {t(`panel.group.${g.key}`)}
           </span>
-          {g.tabs.map((k) => (
-            <button
-              key={k}
-              id={tabId(k)}
-              type="button"
-              role="tab"
-              aria-selected={tab === k}
-              aria-controls={tabPanelId}
-              tabIndex={tab === k ? 0 : -1}
-              data-testid={`panel-tab-${k}`}
-              className={`-mb-px border-b-2 px-2 py-1 ${tab === k ? 'border-primary font-semibold' : 'border-transparent text-muted hover:text-slate-900'}`}
-              onClick={() => setTab(k)}
-            >
-              {t(`panel.${k}`)}
-            </button>
-          ))}
+          <div className="flex flex-wrap gap-x-0.5">
+            {g.tabs.map((k) => (
+              <button
+                key={k}
+                id={tabId(k)}
+                type="button"
+                role="tab"
+                aria-selected={tab === k}
+                aria-controls={tabPanelId}
+                tabIndex={tab === k ? 0 : -1}
+                data-testid={`panel-tab-${k}`}
+                className={`-mb-px border-b-2 px-1.5 py-1 ${tab === k ? 'border-primary font-semibold' : 'border-transparent text-muted hover:text-slate-900'}`}
+                onClick={() => setTab(k)}
+              >
+                {t(`panel.${k}`)}
+              </button>
+            ))}
+          </div>
         </div>
       ))}
     </div>
