@@ -2,20 +2,19 @@
 
 ## Package map
 
-| Package                 | Role                                                                                                                         | May import   |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| `apps/web`              | React UI: 2D editor, 3D viewer, inspector, i18n                                                                              | all packages |
-| `apps/desktop`          | Tauri 2 shell around the `apps/web` build; native file access later                                                          | —            |
-| `packages/model`        | Domain types, IDs, model operations, commands                                                                                | —            |
-| `packages/geometry`     | Polygons, room detection, wall/slab/pane meshes, roof geometry                                                               | model        |
-| `packages/physics`      | U-value, Glaser, room heat load, monthly balance, RC solver                                                                  | model        |
-| `packages/materials-db` | Material/product/window catalogue from the seed CSVs, query API                                                              | —            |
-| `packages/climate`      | Monthly climate per TRY region, postcode → region + design temp                                                              | model        |
-| `packages/heating`      | Generator/distribution/DHW losses, heat pump SPF, PE/CO₂, class; emitter output (EN 442 / EN 1264), panel radiator catalogue | model        |
-| `packages/simulation`   | Transient RC simulation: network from the model, implicit Euler, thermostats limited by the emitters, scenarios              | all packages |
-| `packages/energy`       | Orchestrator: model + catalogue → U-values, balance, loads, system                                                           | all packages |
-
-Planned (created in their stage): `advisor` (stage 6).
+| Package                 | Role                                                                                                                            | May import                            |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| `apps/web`              | React UI: 2D editor, 3D viewer, inspector, i18n                                                                                 | all packages                          |
+| `apps/desktop`          | Tauri 2 shell around the `apps/web` build; native file access later                                                             | —                                     |
+| `packages/model`        | Domain types, IDs, model operations, commands                                                                                   | —                                     |
+| `packages/geometry`     | Polygons, room detection, wall/slab/pane meshes, roof geometry                                                                  | model                                 |
+| `packages/physics`      | U-value, Glaser, room heat load, monthly balance, RC solver                                                                     | model                                 |
+| `packages/materials-db` | Material/product/window catalogue from the seed CSVs, query API                                                                 | —                                     |
+| `packages/climate`      | Monthly climate per TRY region, postcode → region + design temp                                                                 | model                                 |
+| `packages/heating`      | Generator/distribution/DHW losses, heat pump SPF, PE/CO₂, class; emitter output (EN 442 / EN 1264), panel radiator catalogue    | model                                 |
+| `packages/simulation`   | Transient RC simulation: network from the model, implicit Euler, thermostats limited by the emitters, scenarios                 | all packages                          |
+| `packages/energy`       | Orchestrator: model + catalogue → U-values, balance, loads, system                                                              | all packages                          |
+| `packages/advisor`      | Energy advisor: rules → recommendations with conventional and ecological variants, sized to a target U, effect and embodied CO₂ | model, geometry, materials-db, energy |
 
 ## Data flow
 

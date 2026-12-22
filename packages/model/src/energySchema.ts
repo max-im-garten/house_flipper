@@ -1,23 +1,12 @@
 import { z } from 'zod';
+import { GENERATOR_KINDS } from './energyTypes';
 
 const finite = z.number().finite();
 const carrier = z.enum(['gas', 'oil', 'lpg', 'electricity', 'wood', 'districtHeating']);
 
 const heating = z.object({
   generator: z.object({
-    kind: z.enum([
-      'gasCondensing',
-      'gasLowTemperature',
-      'oilCondensing',
-      'oilLowTemperature',
-      'heatPumpAir',
-      'heatPumpBrine',
-      'heatPumpWater',
-      'pelletBoiler',
-      'logWoodBoiler',
-      'districtHeating',
-      'electricDirect',
-    ]),
+    kind: z.enum(GENERATOR_KINDS),
     installYear: z.number().int().min(1900).max(2100).optional(),
     nominalPower_kW: finite.positive().optional(),
   }),

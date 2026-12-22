@@ -3,18 +3,21 @@
 /** Energy carriers with their own primary-energy and CO₂ factors (GEG 2024 Anlage 4 / 9). */
 export type EnergyCarrier = 'gas' | 'oil' | 'lpg' | 'electricity' | 'wood' | 'districtHeating';
 
-export type GeneratorKind =
-  | 'gasCondensing'
-  | 'gasLowTemperature'
-  | 'oilCondensing'
-  | 'oilLowTemperature'
-  | 'heatPumpAir'
-  | 'heatPumpBrine'
-  | 'heatPumpWater'
-  | 'pelletBoiler'
-  | 'logWoodBoiler'
-  | 'districtHeating'
-  | 'electricDirect';
+export const GENERATOR_KINDS = [
+  'gasCondensing',
+  'gasLowTemperature',
+  'oilCondensing',
+  'oilLowTemperature',
+  'heatPumpAir',
+  'heatPumpBrine',
+  'heatPumpWater',
+  'pelletBoiler',
+  'logWoodBoiler',
+  'districtHeating',
+  'electricDirect',
+] as const;
+
+export type GeneratorKind = (typeof GENERATOR_KINDS)[number];
 
 export interface HeatGenerator {
   readonly kind: GeneratorKind;

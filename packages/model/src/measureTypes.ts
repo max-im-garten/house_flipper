@@ -1,4 +1,5 @@
 import type { ConstructionId } from './constructionTypes';
+import type { GeneratorKind } from './energyTypes';
 import type { Id } from './ids';
 import type { OpeningId, StoreyId, WallId } from './types';
 
@@ -17,6 +18,14 @@ export type MeasureAction =
       readonly type: 'window';
       readonly windowId?: string;
       readonly U_W_m2K?: number;
+    }
+  | {
+      /** Changes the heating system (targets are ignored): new generator, temperatures, balancing. */
+      readonly type: 'heating';
+      readonly generator?: GeneratorKind;
+      readonly flowTemp_C?: number;
+      readonly returnTemp_C?: number;
+      readonly hydraulicallyBalanced?: boolean;
     };
 
 /**

@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "types": [] },
+  "include": ["src", "../materials-db/src/rawImports.d.ts", "../climate/src/rawImports.d.ts"]
+}

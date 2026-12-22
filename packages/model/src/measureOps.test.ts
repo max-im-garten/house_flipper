@@ -67,4 +67,30 @@ describe('measures', () => {
     const loaded = parseProject(serializeProject(project));
     expect(loaded.ok && loaded.project.measures).toEqual(project.measures);
   });
+
+  it('change the heating system and keep it through a save/load round trip', () => {
+    const { p } = setup();
+    const { project } = addMeasure(p, {
+      name: 'Wärmepumpe',
+      enabled: true,
+      targets: [],
+      action: {
+        type: 'heating',
+        generator: 'heatPumpAir',
+        flowTemp_C: 45,
+        returnTemp_C: 35,
+        hydraulicallyBalanced: true,
+      },
+    });
+    const h = applyMeasures(project).energy.heating;
+    expect(h).toMatchObject({
+      generator: { kind: 'heatPumpAir' },
+      flowTemp_C: 45,
+      returnTemp_C: 35,
+      hydraulicallyBalanced: true,
+    });
+    expect(project.energy.heating.generator.kind).toBe(p.energy.heating.generator.kind);
+    const loaded = parseProject(serializeProject(project));
+    expect(loaded.ok && loaded.project.measures).toEqual(project.measures);
+  });
 });

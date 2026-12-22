@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { GENERATOR_KINDS } from './energyTypes';
 
 const id = z.string().min(1);
 
@@ -14,6 +15,13 @@ const action = z.discriminatedUnion('type', [
     type: z.literal('window'),
     windowId: z.string().min(1).optional(),
     U_W_m2K: z.number().positive().optional(),
+  }),
+  z.object({
+    type: z.literal('heating'),
+    generator: z.enum(GENERATOR_KINDS).optional(),
+    flowTemp_C: z.number().min(20).max(90).optional(),
+    returnTemp_C: z.number().min(15).max(80).optional(),
+    hydraulicallyBalanced: z.boolean().optional(),
   }),
 ]);
 

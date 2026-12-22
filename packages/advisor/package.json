@@ -1,0 +1,22 @@
+{
+  "name": "@hf/advisor",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Energy advisor: rules turn the model and its analysis into renovation recommendations with conventional and ecological variants (pure TS)",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@hf/energy": "workspace:*",
+    "@hf/geometry": "workspace:*",
+    "@hf/materials-db": "workspace:*",
+    "@hf/model": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,6 +1,7 @@
 import { setStoreyConstruction } from './constructionOps';
 import { newId } from './ids';
-import type { Measure, MeasureId, MeasureTarget } from './measureTypes';
+import { updateHeatingSystem } from './energyOps';
+import type { Measure, MeasureAction, MeasureId, MeasureTarget } from './measureTypes';
 import { setOpeningThermal } from './openingOps';
 import { updateStorey } from './projectOps';
 import type { Project } from './types';
@@ -29,7 +30,11 @@ export function removeMeasure(project: Project, id: MeasureId): Project {
   return { ...project, measures: project.measures.filter((m) => m.id !== id) };
 }
 
-function applyTo(project: Project, t: MeasureTarget, action: Measure['action']): Project {
+function applyTo(
+  project: Project,
+  t: MeasureTarget,
+  action: Exclude<MeasureAction, { type: 'heating' }>,
+): Project {
   return updateStorey(project, t.storeyId, (s) => {
     if (action.type === 'window')
       return t.type === 'opening'
@@ -52,7 +57,18 @@ export function applyMeasures(project: Project): Project {
   let p = project;
   for (const m of project.measures) {
     if (!m.enabled) continue;
-    for (const t of m.targets) p = applyTo(p, t, m.action);
+    if (m.action.type === 'heating') p = applyHeating(p, m.action);
+    else for (const t of m.targets) p = applyTo(p, t, m.action);
   }
   return p;
+}
+
+function applyHeating(project: Project, a: Extract<MeasureAction, { type: 'heating' }>): Project {
+  const h = project.energy.heating;
+  return updateHeatingSystem(project, {
+    ...(a.generator === undefined ? {} : { generator: { kind: a.generator } }),
+    ...(a.flowTemp_C === undefined ? {} : { flowTemp_C: a.flowTemp_C }),
+    ...(a.returnTemp_C === undefined ? {} : { returnTemp_C: a.returnTemp_C }),
+    hydraulicallyBalanced: a.hydraulicallyBalanced ?? h.hydraulicallyBalanced,
+  });
 }
