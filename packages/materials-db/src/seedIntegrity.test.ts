@@ -44,6 +44,12 @@ const KNOWN_GAPS: Readonly<Record<string, readonly string[]>> = {
     'isocell-cellulose-blown',
     'isobouw-eps-graphit-032-wdv-ir',
     'knauf-ausbauplatte-gkb-125',
+    'claytec-lehm-unterputz-stroh-091',
+    'claytec-lehmputz-mineral20-110',
+    'conluto-lehm-unterputz-091',
+    'steico-zell-038',
+    'climacell-s-038',
+    'thermofloc-037',
   ],
   'rho,c': [
     'xps-032',
@@ -63,6 +69,9 @@ const KNOWN_GAPS: Readonly<Record<string, readonly string[]>> = {
     'jackodur-kf-300-standard-20-60',
     'jackodur-kf-300-standard-80-180',
     'jackodur-kf-300-standard-200-320',
+    'redstone-clima-redboard-pro-059',
+    'redstone-clima-redboard-basic-075',
+    'calsitherm-klimaplatte-059',
   ],
   'rho,c,mu': [
     'foam-glass-050',
@@ -72,8 +81,18 @@ const KNOWN_GAPS: Readonly<Record<string, readonly string[]>> = {
     'austrotherm-xps-top-30-sf-140',
     'austrotherm-xps-top-30-sf-180',
     'bauder-pir-fa',
+    'amorim-dk-f-korkplatte-040',
+    'isolena-premium-035',
   ],
-  c: ['fill-cork-granulate', 'fill-eps-beads', 'fill-sand-gravel-dry'],
+  c: [
+    'fill-cork-granulate',
+    'fill-eps-beads',
+    'fill-sand-gravel-dry',
+    'capatect-hf-capagreen-681-037',
+    'fasba-baustrohballen-052',
+    'ecococon-straw-panel-065',
+    'hiss-reet-platte-055',
+  ],
   'lambda,rho,c': [
     'foil-ptfe-0.05',
     'foil-pa-0.05',
@@ -83,6 +102,7 @@ const KNOWN_GAPS: Readonly<Record<string, readonly string[]>> = {
   ],
   mu: ['xella-multipor-050', 'rigips-rb-125'],
   'rho,mu': ['wienerberger-poroton-block-t9', 'unipor-ws08-coriso'],
+  'c,mu': ['isolena-optimal-038'],
 };
 
 describe('seed integrity', () => {
@@ -90,9 +110,9 @@ describe('seed integrity', () => {
 
   it('loads every seed row', () => {
     expect(cat.materials.filter((m) => m.kind === 'generic')).toHaveLength(132);
-    expect(cat.materials.filter((m) => m.kind === 'product')).toHaveLength(46);
+    expect(cat.materials.filter((m) => m.kind === 'product')).toHaveLength(78);
     expect(cat.windows).toHaveLength(23);
-    expect(cat.sources).toHaveLength(42);
+    expect(cat.sources).toHaveLength(107);
   });
 
   it('gives every material and window at least one source that exists', () => {
