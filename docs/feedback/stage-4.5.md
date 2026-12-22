@@ -101,4 +101,6 @@ Report back: the step numbers that didn't match, screenshots if something looks 
 
 ## Results
 
-_Pending._
+### 2026-12-22
+
+- User: "everything looks good to me!" HF gate **passed**, no issues reported. Questions 18–20 were not answered in detail.

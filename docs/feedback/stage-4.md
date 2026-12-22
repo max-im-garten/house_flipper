@@ -29,7 +29,9 @@ Files from stage 3 open as before. They are migrated to schema v4 and get the de
 
 ## Results
 
-_Pending._
+### 2026-12-22
+
+- User approved closing stage 4 ("finish phase 4") after reviewing HF 4b and the UX pass (stage 4.5). The **bill comparison (steps 5–8) is deferred**: it stays an open item in `docs/STATUS.md`, together with the ubakus.de comparison from stage 3.
 
 ## HF 4b: reference line, room tool, Bauteile tab (2026-12-19)
 
