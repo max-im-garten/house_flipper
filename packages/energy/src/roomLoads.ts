@@ -17,9 +17,10 @@ export interface RoomInfo {
   readonly emitters: readonly RoomEmitter[];
 }
 
-const roomId = (storeyId: string, roomKey: string) => `${storeyId}:${roomKey}`;
+export const roomId = (storeyId: string, roomKey: string): string => `${storeyId}:${roomKey}`;
 
-function roomInfo(storey: Storey, env: RoomEnvelope): RoomInfo {
+/** Display data, design temperature and emitters of a room. */
+export function roomInfo(storey: Storey, env: RoomEnvelope): RoomInfo {
   const meta = env.metaId === undefined ? undefined : storey.rooms[env.metaId];
   const use: RoomUse = meta?.use ?? 'other';
   return {

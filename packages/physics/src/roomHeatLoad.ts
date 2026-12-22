@@ -41,15 +41,23 @@ function surfaceTransmission_W(
   }
 }
 
-/** Ventilation heat loss Φ_V = 0.34·V̇·(θ_int − θ_e), V̇ = max(V̇_inf, V̇_min). DIN EN 12831-1:2017 §6.3.2 (Eq. (22)–(26)). */
-function ventilationLoss_W(room: RoomHeatLoadInput, design: DesignConditions): number {
-  const dT_K = room.theta_int_C - design.theta_e_C;
+/** Design air flow V̇ = max(V̇_inf, V̇_min) [m³/h]. DIN EN 12831-1:2017 §6.3.2 (Eq. (22)–(26)). */
+export function designAirFlow_m3_h(room: RoomHeatLoadInput, design: DesignConditions): number {
   // V̇_inf = 2·V·n50·e·ε (infiltration, EN 12831-1:2017 Eq. (23) simplified)
   const V_inf_m3_h = 2 * room.volume_m3 * design.n50_per_h * INFILTRATION_E * INFILTRATION_EPSILON;
   let V_min_m3_h = (room.minAirChange_per_h ?? DEFAULT_MIN_AIR_CHANGE_PER_H) * room.volume_m3;
   // Balanced ventilation: supply air is preheated by the recovery; simplification, see HEAT_BALANCE.md.
   if (design.ventilationKind === 'balanced') V_min_m3_h *= 1 - (design.heatRecovery ?? 0);
-  return AIR_HEAT_CAPACITY_Wh_m3K * Math.max(V_inf_m3_h, V_min_m3_h) * dT_K;
+  return Math.max(V_inf_m3_h, V_min_m3_h);
+}
+
+/** Ventilation heat loss Φ_V = 0.34·V̇·(θ_int − θ_e). DIN EN 12831-1:2017 §6.3.2. */
+function ventilationLoss_W(room: RoomHeatLoadInput, design: DesignConditions): number {
+  return (
+    AIR_HEAT_CAPACITY_Wh_m3K *
+    designAirFlow_m3_h(room, design) *
+    (room.theta_int_C - design.theta_e_C)
+  );
 }
 
 /** Design heat load of one room Φ_HL = Φ_T + Φ_V. DIN EN 12831-1:2017 Eq. (3) (without heating-up reserve). */
