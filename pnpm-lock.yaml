@@ -86,6 +86,9 @@ importers:
       '@hf/physics':
         specifier: workspace:*
         version: link:../../packages/physics
+      '@hf/simulation':
+        specifier: workspace:*
+        version: link:../../packages/simulation
       '@react-three/drei':
         specifier: ^10.7.9
         version: 10.7.9(@react-three/fiber@9.8.2(@types/react@19.3.4)(immer@11.2.15)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.187.0))(@types/react@19.3.4)(@types/three@0.187.0)(immer@11.2.15)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.187.0)
@@ -226,6 +229,34 @@ importers:
       '@hf/model':
         specifier: workspace:*
         version: link:../model
+    devDependencies:
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+
+  packages/simulation:
+    dependencies:
+      '@hf/climate':
+        specifier: workspace:*
+        version: link:../climate
+      '@hf/energy':
+        specifier: workspace:*
+        version: link:../energy
+      '@hf/geometry':
+        specifier: workspace:*
+        version: link:../geometry
+      '@hf/heating':
+        specifier: workspace:*
+        version: link:../heating
+      '@hf/materials-db':
+        specifier: workspace:*
+        version: link:../materials-db
+      '@hf/model':
+        specifier: workspace:*
+        version: link:../model
+      '@hf/physics':
+        specifier: workspace:*
+        version: link:../physics
     devDependencies:
       typescript:
         specifier: ^6.0.3

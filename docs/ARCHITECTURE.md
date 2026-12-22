@@ -12,6 +12,7 @@
 | `packages/materials-db` | Material/product/window catalogue from the seed CSVs, query API                                                              | —            |
 | `packages/climate`      | Monthly climate per TRY region, postcode → region + design temp                                                              | model        |
 | `packages/heating`      | Generator/distribution/DHW losses, heat pump SPF, PE/CO₂, class; emitter output (EN 442 / EN 1264), panel radiator catalogue | model        |
+| `packages/simulation`   | Transient RC simulation: network from the model, implicit Euler, thermostats limited by the emitters, scenarios              | all packages |
 | `packages/energy`       | Orchestrator: model + catalogue → U-values, balance, loads, system                                                           | all packages |
 
 Planned (created in their stage): `advisor` (stage 6).
@@ -34,6 +35,10 @@ user input (2D editor / 3D / inspector)
         │      └─ heating: final/primary energy, CO₂, costs, efficiency class
         └──► persistence (.hfp JSON, IndexedDB / file)
 ```
+
+The transient simulation (`@hf/simulation`) builds its own RC model from the project (rooms,
+element layer chains, openings, emitters via `@hf/heating`, U-values via `@hf/energy`) and runs
+scenarios (year, cold snap, night setback); see `packages/simulation/README.md`.
 
 The energy analysis runs on the main thread (a few ms per run, deferred with
 `useDeferredValue`); it moves into the simulation Web Worker in stage 5.

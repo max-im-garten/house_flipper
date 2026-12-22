@@ -15,6 +15,7 @@ const PURE_PACKAGES = [
   'climate',
   'heating',
   'energy',
+  'simulation',
   'advisor',
 ];
 const FORBIDDEN_IN_PURE = ['react', 'react-dom', 'three', '@react-three/*', '@tauri-apps/*'];
