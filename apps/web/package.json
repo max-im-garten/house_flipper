@@ -17,6 +17,7 @@
     "@hf/materials-db": "workspace:*",
     "@hf/model": "workspace:*",
     "@hf/physics": "workspace:*",
+    "@hf/simulation": "workspace:*",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "i18next": "^27.2.15",
