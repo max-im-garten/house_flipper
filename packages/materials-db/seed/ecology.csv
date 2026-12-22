@@ -1,1 +1,71 @@
 material_id,bio_based,gwp_total_a1a3_kgCO2e_m3,gwp_biogenic_a1a3_kgCO2e_m3,labels,source_ids,notes
+thermo-hanf-combi-jute-040,yes,-20.3,-53.5,,S74;S49,"EPD EN 15804+A2, A1-A3, per m3 as declared (1 m3 at 36 kg/m3; product sheet rho ca. 37). GWP-total -2.03E+01, GWP-biogenic -5.35E+01 kg CO2e/m3 (GWP-fossil +3.21E+01). EPD valid to 2027-11-11."
+gutex-multitherm-040,yes,,,natureplus,S57,natureplus per product sheet; no Multitherm-specific EPD retrieved. See gutex-thermoflex for a GUTEX dry-process EPD.
+gutex-thermowall-040,yes,,,natureplus,S58,natureplus per product sheet; no Thermowall-specific EPD retrieved.
+steico-therm-038,yes,,,,S54,"No STEICOtherm EPD retrieved (the retrieved STEICO wet-process EPD declares 237.84 kg/m3, which does not match 160 kg/m3)."
+steico-install-040,yes,,,,S55,No EPD retrieved.
+steico-zell-038,yes,,,,S56,"No STEICOzell EPD value retrieved (an IBU EPD exists in OEKOBAU.DAT, not read)."
+pavatex-isolair-044,yes,-253.4,,,S83;S59,"EPD EN 15804+A1 (PAVATEX dry-process boards 110-200 kg/m3, declared at 200 kg/m3 = ISOLAIR rho): GWP -253.449 kg CO2e/m3 including stored carbon, no separate GWP-biogenic in A1, so gwp_biogenic left empty."
+pavatex-isolair-100-043,yes,,,,S60,"No value: the PAVATEX EPD is declared at 200 kg/m3, this board has 145 kg/m3."
+climacell-s-038,yes,,,,S61,No EPD retrieved.
+thermofloc-037,yes,,,natureplus,S62,"natureplus 0107-1301-121-1 per sheet. The retrieved IBU EPD (2015, EN 15804+A1, declared per kg, valid to 2020) was not converted."
+capatect-hanffaser-688-045,yes,,,,S50,No EPD retrieved (sheet cites an EPD for other Capatect parts).
+capatect-hf-capagreen-681-037,yes,,,,S51,No EPD retrieved.
+biofib-trio-038,yes,,,,S52,"No EPD retrieved (FDES sheets exist on the maker's site, not read)."
+gramitherm-041,yes,,,,S53,No EPD retrieved.
+fasba-baustrohballen-052,yes,-127,-134,,S76;S63,"EPD EN 15804+A1 (expired 2024-10-10), declared per m3 at 100 kg/m3: GWP 'Summe' -127 and 'GWP C-Gehalt' (stored carbon) -134 kg CO2e/m3; used as biogenic value. A1 methodology, not strictly comparable with A2 values."
+ecococon-straw-panel-065,yes,-235,-252.5,,S75;S73,"EPD EN 15804+A2 (EPD-IES-0033692:003), declared per m2 of a 400 mm panel (178 kg/m3): GWP-total -94.0, GWP-biogenic -101 kg CO2e/m2. DERIVED: x/0.4 m. Includes the timber frame."
+amorim-dk-f-korkplatte-040,yes,,,,S64,No EPD retrieved; see cork-board-040 for the generic dataset.
+hiss-reet-platte-055,yes,,,,S65,No EPD retrieved.
+isolena-optimal-038,yes,-19.34,-36.41,,S79;S72,"EPD EN 15804+A2, A1-A3, per m3 as declared (ISOLENA, 23.26 kg/m3; Optimal sheet rho 18). GWP-total -19.340, GWP-biogenic -36.414 kg CO2e/m3."
+isolena-premium-035,yes,-19.34,-36.41,,S79;S72,Same EPD as isolena-optimal-038 (23.26 kg/m3); product density not on the retrieved sheet.
+claytec-lehmbauplatte-d20,yes,32.11,-88.58,,S92;S43,"Generic OEKOBAU.DAT 'Lehmbauplatte' (EN 15804+A2), per m2 at 2 cm, 700 kg/m3, 14 kg/m2 (matches the ClayTec D20 board). DERIVED: GWP-total 0.64225 / 0.02 m, GWP-biogenic -1.77163 / 0.02 m kg CO2e/m3."
+claytec-lehmplatte-schwer-d22,yes,,,,S44,No EPD retrieved.
+conluto-lehmbauplatte-schwer-353,yes,,,,S47,No EPD retrieved.
+claytec-lehm-unterputz-stroh-091,yes,13.4,-19.2,,S80;S45,"ClayTec EPD (EN 15804+A2, EF 3.0), declared per kg: GWP-total 0.0074478, GWP-biogenic -0.0106665 kg CO2e/kg. DERIVED: x kg/kg * 1800 kg/m3 (assumed upper value of Rohdichteklasse 1.8; the sheet gives no number). EPD is for the dry product."
+claytec-lehmputz-mineral20-110,yes,114.7,0.0945,,S81;S46,"ClayTec EPD (EN 15804+A2, EF 3.0), per kg: GWP-total 0.0573705, GWP-biogenic 4.7262E-05 kg CO2e/kg. DERIVED: x kg/kg * 2000 kg/m3 (assumed upper value of Rohdichteklasse 2.0). Dry product."
+conluto-lehm-unterputz-091,yes,,,,S48,No EPD retrieved.
+redstone-clima-redboard-pro-059,no,,,,S66,Mineral product; no EPD retrieved.
+redstone-clima-redboard-basic-075,no,,,,S67,Mineral product; no EPD retrieved.
+calsitherm-klimaplatte-059,no,,,,S68,Mineral product; no EPD retrieved.
+roefix-calceclima-thermo-kalk-daemmputz-042,no,,,,S69,Mineral product; no EPD retrieved.
+roefix-calceclima-thermo-kalk-waermedaemmputz-067,no,,,,S70,Mineral product; no EPD retrieved.
+haga-biotherm-415-060,no,,,,S71,Mineral product; no EPD retrieved.
+steico-flex-036,yes,-28.3,,,S82,"IBU EPD STEICOflex (EN 15804+A1, 2020), 1 m3 at 50 kg/m3: GWP -28.316 kg CO2e/m3 incl. stored carbon; A1 has no separate GWP-biogenic, left empty."
+steico-flex-038,yes,-28.3,,,S82,"Same EPD as steico-flex-036 (STEICOflex, 50 kg/m3, EN 15804+A1); whether the 038 variant is covered was not checked."
+gutex-thermoflex,yes,-22.62,-67.98,,S77,"OEKOBAU.DAT EPD GUTEX Thermoflex 2025 (EN 15804+A2), 1 m3 at 45 kg/m3 (product sheet rho 50). DERIVED: sum of modules A1+A2+A3: GWP-total -22.618, GWP-biogenic -67.983."
+pavatex-pavaflex-confort-36,yes,,,,,"No value: the retrieved PAVATEX EPD covers dry-process boards at 200 kg/m3, not flexible batts."
+isocell-cellulose-blown,yes,-63.95,-69.93,,S78,"OEKOBAU.DAT EPD ISOCELL 2025 (EN 15804+A2) declared per kg, density for the declared unit 45 kg/m3. DERIVED: GWP-total (A1+A2+A3) -1.42117 kg/kg * 45; GWP-biogenic -1.55392 kg/kg * 45."
+wood-fibre-board-040,yes,-162.7,-278.2,,S84,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'Holzfaserdaemmplatte (Nassverfahren)', 160 kg/m3."
+cork-board-040,yes,-85.08,-126.5,,S85,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'Expandierter Kork', 80 kg/m3 (material row uses 120 kg/m3)."
+cellulose-blown-039,yes,-72.72,-82.47,,S86,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'Zellulosefaser Einblas-Daemmstoff', 45 kg/m3."
+hemp-mat-043,yes,58.26,-5.498,,S87,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'Hanfvlies', 38 kg/m3. Fossil share dominates; compare the Thermo Hanf manufacturer EPD (-20.3)."
+flax-mat-039,yes,64.07,0.3302,,S88,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'Flachsvlies', 38 kg/m3."
+sheep-wool-036,yes,-19.34,-36.41,,S79,"Manufacturer EPD ISOLENA 2025 (EN 15804+A2), per m3 at 23.26 kg/m3: GWP-total -19.340, GWP-biogenic -36.414."
+straw-bale-052,yes,-98.03,-145.1,,S89,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'Strohdaemmung', 100 kg/m3. Manufacturer EPD of FASBA (A1) gives -127 / -134 (see fasba-baustrohballen-052)."
+loam-800,yes,,,,,No matching dataset retrieved for this density.
+loam-1200,yes,98.1,0.2119,,S90,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'Lehmstein' (adobe), 1200 kg/m3."
+loam-1600,yes,,,,,No matching dataset retrieved for this density.
+loam-2000,yes,9.961,-0.0653,,S91,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'Stampflehmwand' (rammed earth), 2000 kg/m3."
+eps-032,no,86.93,0.4878,,S93,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'EPS-Hartschaumdaemmung', 25 kg/m3 (same dataset for eps-035/040; density differences not modelled)."
+eps-035,no,86.93,0.4878,,S93,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'EPS-Hartschaumdaemmung', 25 kg/m3."
+eps-040,no,86.93,0.4878,,S93,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'EPS-Hartschaumdaemmung', 25 kg/m3."
+xps-032,no,102,0.4301,,S94,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'Extrudierter Polystyrol Daemmstoff (XPS)', 32 kg/m3."
+xps-035,no,102,0.4301,,S94,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'Extrudierter Polystyrol Daemmstoff (XPS)', 32 kg/m3."
+pur-pir-022,no,176,-0.398,,S95;S96,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'PUR Hartschaum', 30 kg/m3. The generic 'PIR Hartschaum' dataset (30 kg/m3) gives total 98.80 / biogenic -0.537."
+pur-pir-025,no,176,-0.398,,S95;S96,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'PUR Hartschaum', 30 kg/m3. The generic 'PIR Hartschaum' dataset (30 kg/m3) gives total 98.80 / biogenic -0.537."
+pur-pir-030,no,176,-0.398,,S95;S96,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'PUR Hartschaum', 30 kg/m3. The generic 'PIR Hartschaum' dataset (30 kg/m3) gives total 98.80 / biogenic -0.537."
+glass-wool-032,no,44.71,0.3699,,S97,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'Mineralwolle (Schraegdach-Daemmung)', 30 kg/m3. OEKOBAU.DAT does not separate glass wool from stone wool in these generic datasets."
+glass-wool-035,no,44.71,0.3699,,S97,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'Mineralwolle (Schraegdach-Daemmung)', 30 kg/m3. OEKOBAU.DAT does not separate glass wool from stone wool in these generic datasets."
+glass-wool-040,no,44.71,0.3699,,S97,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'Mineralwolle (Schraegdach-Daemmung)', 30 kg/m3. OEKOBAU.DAT does not separate glass wool from stone wool in these generic datasets."
+stone-wool-035,no,66.97,0.4922,,S98,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'Mineralwolle (Fassaden-Daemmung)', 46.25 kg/m3. Generic mineral wool dataset (glass/stone not separated); real stone wool boards are usually denser."
+stone-wool-040,no,66.97,0.4922,,S98,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'Mineralwolle (Fassaden-Daemmung)', 46.25 kg/m3. Generic mineral wool dataset (glass/stone not separated); real stone wool boards are usually denser."
+concrete-2400,no,200.1,-0.3287,,S99,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'Transportbeton C20/25', 2296.9 kg/m3 (material row 2400)."
+plaster-lime-1800,no,395.2,0.01344,,S100,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'Kalkputzmoertel', 1800 kg/m3."
+plaster-gypsum-900,no,121.6,-1.174,,S101,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'Gipsputz (innen)', 900 kg/m3."
+gypsum-board-900,no,136.6,-47.79,,S102,"OEKOBAU.DAT generic 'Gipsbauplatte (Feuerschutz; 12,5mm)' (EN 15804+A2, EF 3.1), per m2 (10 kg/m2). DERIVED: GWP-total 1.70808 / 0.0125 m, GWP-biogenic -0.597407 / 0.0125 m (implies 800 kg/m3, material row 900)."
+gypsum-fibre-board-1150,no,325.9,1.03,,S103,"OEKOBAU.DAT generic 'Gipsfaserplatte (10mm)' (EN 15804+A2, EF 3.1), per m2 (10 kg/m2). DERIVED: GWP-total 3.25927 / 0.01 m, GWP-biogenic 0.010301 / 0.01 m (implies 1000 kg/m3, material row 1150)."
+brick-solid-1800,no,555.2,0.5947,,S104,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'Vormauerziegel' (face brick), 1800 kg/m3."
+sandlime-ks-2000,no,311.7,0.1435,,S105,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'Kalksandstein', 2000 kg/m3."
+aac-block-400,no,191,0.1595,,S106,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'Porenbeton P2 04 unbewehrt' (class 04 = 400 kg/m3 by name)."
+aac-block-500,no,232.2,0.1809,,S107,"OEKOBAU.DAT generic dataset (EN 15804+A2, EF 3.1), per m3; 'Porenbeton P4 05 unbewehrt' (class 05 = 500 kg/m3 by name)."
