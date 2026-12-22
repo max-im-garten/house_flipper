@@ -1,11 +1,11 @@
 # Status
 
-**Current stage:** 5, transient heat simulation. Branch `stage/5-simulation` (from `main` at `v0.4.0`), all sub-steps done, waiting for the HF gate (`docs/feedback/stage-5.md`). Stages 4 and 4.5 passed their HF gates, merged into `main`, tagged `v0.4.0` (bill comparison deferred).
+**Current stage:** 6, energy advisor (branch `stage/6-advisor`). Stage 5 passed its HF gate on 2026-12-22, merged into `main`, tagged `v0.5.0`; simulation tuning (cooling speed, radiator catalogue values) is deferred until the simulation proves useful (user decision).
 **Last updated:** 2026-12-22
 
 ## Session 2026-12-22: stage 5 (branch `stage/5-simulation`)
 
-All four sub-steps of the stage-5 plan are done and pushed. **Waiting for the HF gate: `docs/feedback/stage-5.md`.** Do not merge or tag before it passes.
+All four sub-steps of the stage-5 plan are done and pushed. HF gate passed 2026-12-22 ("looks good for now"); merged into `main`, tagged `v0.5.0`. Tuning deferred, see the known issues below.
 
 Done:
 

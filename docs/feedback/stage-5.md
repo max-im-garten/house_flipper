@@ -66,4 +66,6 @@ Report back: the step numbers that didn't match, screenshots if something looks 
 
 ## Results
 
-(pending)
+### 2026-12-22
+
+- User: "looks good for now" after trying the Verlauf tab. HF gate **passed**. The user: "we will tweak the numbers of the sim when it proves useful". Deferred: cooling-speed plausibility (step 10), the radiator catalogue values (step 7, all still unverified) and the detailed answers to 16–18.
