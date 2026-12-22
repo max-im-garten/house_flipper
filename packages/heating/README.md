@@ -12,6 +12,14 @@ Simplified DIN V 4701-10 balance, per carrier, in this order:
 4. Auxiliary electricity (pumps, generator, ventilation fans) is added.
 5. Primary energy, CO2 and costs are sums of carrier energy times factor.
 
+## Room emitters (stage 5)
+
+`emitterOutput.ts`, `underfloorOutput.ts`, `roomEmitterOutput.ts`: output of the heat emitters of a room at the current flow/return temperatures, for the per-room coverage check and the transient simulation.
+
+- Radiators and "other" emitters: DIN EN 442-2 characteristic Φ = Φ_n · (ΔT_ln / 49.83 K)^n, rated at 75/65/20. Degenerate cases: θ_V ≤ θ_i → 0; θ_R ≤ θ_i → (θ_V − θ_i)/2; θ_V = θ_R → θ_V − θ_i.
+- Underfloor: DIN EN 1264-2 §6.4 (q linear in Δθ_H) from a design value the user enters, capped by the base characteristic q = 8.92 · (θ_F,max − θ_i)^1.1 with θ_F,max = 29 °C (bathrooms 33 °C).
+- Panel radiator catalogue (`panelRadiatorCatalogue.ts`): types 10/11/20/21/22/33 × heights 300/400/500/600/900 mm. **All values are unverified** (no data sheet was reachable from the cloud session); they are typical orders of magnitude, to be fine-tuned by the user from a manufacturer table. Between heights the output per metre is interpolated linearly.
+
 ## Sources
 
 | Table                    | Source                                                                                                                                     |
