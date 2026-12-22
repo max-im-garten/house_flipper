@@ -550,7 +550,8 @@
       "q": "Heat loss q",
       "surfaceTemp": "Inner surface temperature",
       "condensate": "Condensation (Glaser)",
-      "roomLoad": "Room heat load"
+      "roomLoad": "Room heat load",
+      "roomTemp": "Room temperature (over time)"
     },
     "status": {
       "good": "no condensation",
@@ -559,7 +560,9 @@
     },
     "mould": "Mould risk (fRsi < 0.70)",
     "notApplicable": "not applicable (e.g. interior wall)",
-    "planOnly": "Rooms are coloured in the plan (W/m² floor area)."
+    "planOnly": "Rooms are coloured in the plan (W/m² floor area).",
+    "roomTempRun": "Calculate in the “Over time” tab first →",
+    "planOnlyTemp": "Rooms in the plan, time:"
   },
   "planView": {
     "existing": "Existing",

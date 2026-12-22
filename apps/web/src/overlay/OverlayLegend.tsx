@@ -1,6 +1,7 @@
 import type { ElementMetrics } from '@hf/energy';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
+import { RoomTempTime } from './RoomTempTime';
 import { fmtDec, fmtInt } from '../energy/energyFormat';
 import { useUiStore } from '../state/uiStore';
 import {
@@ -94,6 +95,7 @@ export function OverlayLegend({ data }: { readonly data: OverlayData }) {
       )}
       {metric === 'surfaceTemp' && <Swatch colour={STATUS.critical} label={t('overlay.mould')} />}
       <Swatch colour={NEUTRAL} label={t('overlay.notApplicable')} />
+      {metric === 'roomTemp' && <RoomTempTime />}
       {metric === 'roomLoad' && (
         <p className="mt-1 text-muted">
           {data.roomColours.size > 0 ? t('overlay.planOnly') : t('energy.rooms.needsPostcode')}

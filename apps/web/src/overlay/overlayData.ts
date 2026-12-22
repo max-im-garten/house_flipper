@@ -43,7 +43,7 @@ function roomLoads(analysis: EnergyAnalysis): Map<string, number> {
 
 /** Overlay colours for a metric from the per-element metrics of the energy analysis. */
 export function overlayData(
-  metric: OverlayMetric,
+  metric: Exclude<OverlayMetric, 'roomTemp'>,
   project: Project,
   catalogue: Catalogue,
   analysis: EnergyAnalysis = analyseBuilding(project, catalogue),
@@ -62,4 +62,21 @@ export function overlayData(
     }
   }
   return { metric, elementColours, roomColours, metrics, roomLoads_W_m2: loads };
+}
+
+/**
+ * Room colours from the latest simulation at the chosen hour ("Verlauf" tab). Room ids of the
+ * simulation are `${storeyId}:${roomKey}`, the same keys as the plan's room fills.
+ */
+export function roomTempOverlay(
+  rooms: readonly { readonly id: string }[],
+  roomTemp_C: readonly Float32Array[],
+  hour: number,
+): OverlayData {
+  const roomColours = new Map<string, string>();
+  rooms.forEach((r, i) => {
+    const theta = roomTemp_C[i]?.[hour];
+    if (theta !== undefined) roomColours.set(r.id, rampColour(SCALES.roomTemp as RampScale, theta));
+  });
+  return { ...NO_OVERLAY, metric: 'roomTemp', roomColours };
 }

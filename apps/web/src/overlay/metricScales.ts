@@ -2,7 +2,8 @@ import { MIN_F_RSI, type ElementMetrics } from '@hf/energy';
 import type { GlaserVerdict } from '@hf/physics';
 
 /** What the heatmap overlay colours elements by. */
-export type OverlayMetric = 'none' | 'U' | 'q' | 'surfaceTemp' | 'condensate' | 'roomLoad';
+export type OverlayMetric =
+  'none' | 'U' | 'q' | 'surfaceTemp' | 'condensate' | 'roomLoad' | 'roomTemp';
 
 export const OVERLAY_METRICS: readonly OverlayMetric[] = [
   'none',
@@ -11,6 +12,7 @@ export const OVERLAY_METRICS: readonly OverlayMetric[] = [
   'surfaceTemp',
   'condensate',
   'roomLoad',
+  'roomTemp',
 ];
 
 /**
@@ -96,6 +98,16 @@ export const SCALES: Record<Exclude<OverlayMetric, 'none'>, MetricScale> = {
     unit: 'W/m²',
     ticks: [0, 50, 100, 150],
   },
+  /** Simulated room air temperature at the time of the "Verlauf" tab; colder = darker. */
+  roomTemp: {
+    kind: 'ramp',
+    min: 10,
+    max: 22,
+    log: false,
+    reversed: true,
+    unit: '°C',
+    ticks: [10, 14, 18, 22],
+  },
   condensate: { kind: 'status', statuses: ['good', 'warning', 'critical'] },
 };
 
@@ -121,7 +133,7 @@ export function condensateStatus(verdict: GlaserVerdict): Status {
 
 /** Colour of an element for a metric; undefined if the metric does not apply to it. */
 export function elementColour(
-  metric: Exclude<OverlayMetric, 'none' | 'roomLoad'>,
+  metric: Exclude<OverlayMetric, 'none' | 'roomLoad' | 'roomTemp'>,
   m: ElementMetrics | undefined,
 ): string | undefined {
   if (!m) return undefined;

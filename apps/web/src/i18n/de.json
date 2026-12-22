@@ -550,7 +550,8 @@
       "q": "Wärmeverlust q",
       "surfaceTemp": "Oberflächentemperatur innen",
       "condensate": "Tauwasser (Glaser)",
-      "roomLoad": "Raumheizlast"
+      "roomLoad": "Raumheizlast",
+      "roomTemp": "Raumtemperatur (Verlauf)"
     },
     "status": {
       "good": "kein Tauwasser",
@@ -559,7 +560,9 @@
     },
     "mould": "Schimmelrisiko (fRsi < 0,70)",
     "notApplicable": "nicht zutreffend (z. B. Innenwand)",
-    "planOnly": "Räume eingefärbt im Grundriss (W/m² Wohnfläche)."
+    "planOnly": "Räume eingefärbt im Grundriss (W/m² Wohnfläche).",
+    "roomTempRun": "Zuerst im Tab „Verlauf“ berechnen →",
+    "planOnlyTemp": "Räume im Grundriss, Zeitpunkt:"
   },
   "planView": {
     "existing": "Bestand",

@@ -28,3 +28,16 @@ test('simulation tab: cold snap in the worker, time slider, heat-pump check', as
     .poll(async () => Number((await living.textContent())?.replace(',', '.')))
     .toBeLessThan(18);
 });
+
+test('heatmap: room temperature over time after a simulation run', async ({ page }) => {
+  await page.goto('/');
+  await page.getByTestId('demo-load').click();
+  await page.getByRole('button', { name: '2D', exact: true }).click();
+  await page.getByTestId('overlay-metric').selectOption('roomTemp');
+  await page.getByTestId('overlay-roomtemp-run').click();
+  await page.getByTestId('sim-run').click();
+  await expect(page.getByTestId('overlay-roomtemp-time')).toContainText('Tag 1');
+  const roomFills = () =>
+    page.getByTestId('room').evaluateAll((els) => els.map((e) => (e as SVGElement).style.fill));
+  await expect.poll(async () => (await roomFills()).filter(Boolean).length).toBeGreaterThan(0);
+});
