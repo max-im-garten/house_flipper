@@ -1,7 +1,7 @@
 # Seed data for the House Flipper material database
 
 Hand-curated CSV seed data. Every value was read from a page or PDF that was actually retrieved
-(accessed 2026-12-18); the exact URL is in `sources.csv` and referenced per row via `source_ids`
+(accessed 2026-12-18; the ecological additions S43 and later 2026-12-22); the exact URL is in `sources.csv` and referenced per row via `source_ids`
 (semicolon-separated). Where no value could be verified the cell is **empty** - nothing was filled
 from memory.
 
@@ -9,10 +9,11 @@ from memory.
 
 | File            | Rows | Content                                                    |
 | --------------- | ---- | ---------------------------------------------------------- |
-| `sources.csv`   | 42   | Sources (standard excerpts, datasheets, reference tables)  |
+| `sources.csv`   | 107  | Sources (standard excerpts, datasheets, EPDs, OEKOBAU.DAT) |
 | `materials.csv` | 132  | Generic materials (DIN 4108-4 / EN ISO 10456 style values) |
-| `products.csv`  | 46   | Branded products sold in Germany (datasheet values)        |
+| `products.csv`  | 78   | Branded products sold in Germany (datasheet values)        |
 | `windows.csv`   | 23   | 11 generic window classes by era, 12 product variants      |
+| `ecology.csv`   | 70   | Ecology per material/product id (GWP A1-A3, bio-based)     |
 
 Format: CSV, UTF-8, header row, decimal point `.`, fields containing commas are quoted, empty cell =
 unknown/not stated.
@@ -52,10 +53,34 @@ written in `notes` as DERIVED), `labels` (natureplus, Blauer Engel, eco-INSTITUT
 1. Primary: DIN 4108-4:2020-11 (S01), Bundesanzeiger Bekanntmachung (S15), manufacturer datasheets
    (S16-S42).
 2. Secondary reproductions of ISO 10456 / DIN 4108-4: UNIKA (S02), dewiki mu table (S03), FNR (S04).
-3. Low reliability, used only where nothing better was found: S05-S08 (specific heat compilations,
+3. Ecology data (`ecology.csv`): manufacturer EPDs (EN 15804+A2 where available; A1 EPDs are marked in the notes, their total GWP includes stored carbon and no separate biogenic value) rank above generic OEKOBAU.DAT datasets (EN 15804+A2, EF 3.1, version 20.26.x, read from the OEKOBAU.DAT ILCD API). Generic mineral wool datasets do not separate glass and stone wool.
+4. Low reliability, used only where nothing better was found: S05-S08 (specific heat compilations,
    Wikipedia, regional guideline), S12 (IES software database, not ISO), and S09/S10/S11/S14 whose
    pages were not fetchable (HTTP 403/truncated) - values come from search-result excerpts of those
    pages and are marked in the source title. Re-verify before relying on them.
+
+## Ecological products (stage 6)
+
+32 products were added from retrieved manufacturer sheets: clay (ClayTec Lehmbauplatte, Lehmplatte
+schwer, Lehm-Unterputz, Lehmputz Mineral 20; Conluto board and plaster), hemp (Thermo Hanf Combi
+Jute, Capatect Hanffaser 688, Biofib Trio), grass (Gramitherm), wood fibre (STEICOtherm/install/zell,
+GUTEX Multitherm/Thermowall, PAVATEX ISOLAIR, Capatect HF 681), cellulose (climacell S, Thermofloc),
+sheep wool (ISOLENA Optimal/Premium), straw (FASBA bales per abZ Z-23.11-1595, EcoCocon panel), cork
+(Amorim DK-F), reed (Hiss Reet), calcium silicate (redstone Clima Redboard pro/basic, Calsitherm
+Klimaplatte), lime (ROEFIX CalceClima insulating plasters, HAGA Biotherm).
+
+- Where a sheet prints no Bemessungswert, `lambda_B` holds the declared/measured value and the row
+  note says so (ClayTec Lehmbauplatte, Biofib, Gramitherm, Capatect 688, Thermofloc, EcoCocon, Hiss
+  Reet, plasters, ISOLENA). Amorim cork is derived with DIN 4108-4 footnote b.
+- Not retrieved (HTML or blocked instead of a PDF): gutex.de downloads (a distributor/sentinel copy
+  was used), ecococon.eu assets under the old path, baustoffshop.de (Thermofloc design value).
+  Not found as a datasheet: Conluto/Lemix plates other than the heavy board, Ziegelhof, IsoHemp,
+  HAGA Calkosit, Rofix "Lime-Cork" (named CalceClima Thermo here), Daemwool (only an ETA scan),
+  seagrass.
+- New rows lacking rho, c or mu (sheet gives a class, a range or nothing) are listed in
+  `src/seedIntegrity.test.ts`; plasters give only a Rohdichteklasse.
+- GWP in `ecology.csv` is per m3. EPDs declared per kg or per m2 are converted and the note says
+  `DERIVED`; the ClayTec plaster conversion assumes the upper value of the Rohdichteklasse.
 
 ## Gaps and uncertainties
 
