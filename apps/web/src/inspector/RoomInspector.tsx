@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { formatArea, formatLength } from '../editor2d/lengthInput';
 import { OptionalNumberField } from '../energy/energyFields';
 import { useProjectStore } from '../state/projectStore';
+import { EmitterSection } from './emitters/EmitterSection';
 import { CommitInput, Field, inputClass, ReadOnly } from './fields';
 
 const USES: readonly RoomUse[] = [
@@ -104,6 +105,7 @@ export function RoomInspector({
       />
       <ReadOnly label={t('room.grossArea')} value={formatArea(room.grossArea_m2)} />
       <ReadOnly label={t('room.netPerimeter')} value={formatLength(room.netPerimeter_m)} />
+      <EmitterSection storey={storey} room={room} meta={meta} />
     </div>
   );
 }

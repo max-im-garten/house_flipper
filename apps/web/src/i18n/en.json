@@ -157,6 +157,9 @@
       "bedroom": "Bedroom",
       "child": "Child's room",
       "bath": "Bathroom"
+    },
+    "emitter": {
+      "towel": "Towel radiator"
     }
   },
   "elementKind": {
@@ -419,7 +422,8 @@
       "needsPostcode": "The heat load needs a postcode or a design outdoor temperature.",
       "room": "Room",
       "load": "Heat load",
-      "negative": "Negative values: the room is heated through interior walls and ceilings by warmer neighbouring rooms."
+      "negative": "Negative values: the room is heated through interior walls and ceilings by warmer neighbouring rooms.",
+      "coverage": "Coverage"
     },
     "sources": {
       "title": "Method and data sources",
@@ -438,7 +442,10 @@
       "elementsMissing": "{{area}} without U-value – go to elements",
       "site": "Location",
       "siteMissing": "Postcode missing or unknown – climate estimated",
-      "heating": "Heating"
+      "heating": "Heating",
+      "emitters": "Emitters",
+      "emittersDone": "cover every room at {{flow}}/{{ret}} °C",
+      "emittersShort": "{{short}} too small, {{none}} without emitter at {{flow}}/{{ret}} °C"
     }
   },
   "panel": {
@@ -563,7 +570,8 @@
     "opening": "Window/door deleted",
     "room": "Room name deleted",
     "construction": "Construction \"{{name}}\" deleted",
-    "measure": "Measure \"{{name}}\" deleted"
+    "measure": "Measure \"{{name}}\" deleted",
+    "emitter": "Heat emitter removed"
   },
   "section": {
     "glaserLabel": "Glaser diagram: vapour pressure and saturation pressure across the element",
@@ -585,5 +593,43 @@
     "elements_other": "{{count}} elements selected",
     "open": "Edit selection",
     "clear": "Clear selection (Esc)"
+  },
+  "emitter": {
+    "title": "Heat emitters",
+    "help": "Output at the current system temperatures {{flow}}/{{ret}} °C (Energy › Heating).",
+    "none": "No heat emitter entered.",
+    "addPanel": "+ Radiator",
+    "addUnderfloor": "+ Underfloor heating",
+    "addOther": "+ Other",
+    "kind": {
+      "panelRadiator": "Panel radiator",
+      "underfloor": "Underfloor heating",
+      "other": "Other emitter"
+    },
+    "panelType": "Type",
+    "panelTypeOption": "Type {{type}}",
+    "height": "Height",
+    "heightOption": "{{mm}} mm",
+    "length": "Length",
+    "area": "Area",
+    "areaDefault": "room area",
+    "specificOutput": "Output at design",
+    "ratedFlow": "Design flow",
+    "ratedReturn": "Design return",
+    "label": "Label",
+    "phiN": "Rated output 75/65/20",
+    "exponent": "Exponent n",
+    "output": "Output now",
+    "remove": "Remove",
+    "unrated": "no catalogue values for this height",
+    "unverified": "Catalogue values are typical values, not yet checked against a data sheet.",
+    "coverage": {
+      "label": "Heat load coverage",
+      "enough": "sufficient ({{pct}})",
+      "short": "too small ({{pct}})",
+      "none": "no heat emitter",
+      "notNeeded": "no heat load",
+      "noLoad": "heat load unknown (postcode missing)"
+    }
   }
 }

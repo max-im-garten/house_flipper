@@ -2,17 +2,17 @@
 
 ## Package map
 
-| Package                 | Role                                                                | May import   |
-| ----------------------- | ------------------------------------------------------------------- | ------------ |
-| `apps/web`              | React UI: 2D editor, 3D viewer, inspector, i18n                     | all packages |
-| `apps/desktop`          | Tauri 2 shell around the `apps/web` build; native file access later | —            |
-| `packages/model`        | Domain types, IDs, model operations, commands                       | —            |
-| `packages/geometry`     | Polygons, room detection, wall/slab/pane meshes, roof geometry      | model        |
-| `packages/physics`      | U-value, Glaser, room heat load, monthly balance, RC solver         | model        |
-| `packages/materials-db` | Material/product/window catalogue from the seed CSVs, query API     | —            |
-| `packages/climate`      | Monthly climate per TRY region, postcode → region + design temp     | model        |
-| `packages/heating`      | Generator/distribution/DHW losses, heat pump SPF, PE/CO₂, class     | model        |
-| `packages/energy`       | Orchestrator: model + catalogue → U-values, balance, loads, system  | all packages |
+| Package                 | Role                                                                                                                         | May import   |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| `apps/web`              | React UI: 2D editor, 3D viewer, inspector, i18n                                                                              | all packages |
+| `apps/desktop`          | Tauri 2 shell around the `apps/web` build; native file access later                                                          | —            |
+| `packages/model`        | Domain types, IDs, model operations, commands                                                                                | —            |
+| `packages/geometry`     | Polygons, room detection, wall/slab/pane meshes, roof geometry                                                               | model        |
+| `packages/physics`      | U-value, Glaser, room heat load, monthly balance, RC solver                                                                  | model        |
+| `packages/materials-db` | Material/product/window catalogue from the seed CSVs, query API                                                              | —            |
+| `packages/climate`      | Monthly climate per TRY region, postcode → region + design temp                                                              | model        |
+| `packages/heating`      | Generator/distribution/DHW losses, heat pump SPF, PE/CO₂, class; emitter output (EN 442 / EN 1264), panel radiator catalogue | model        |
+| `packages/energy`       | Orchestrator: model + catalogue → U-values, balance, loads, system                                                           | all packages |
 
 Planned (created in their stage): `advisor` (stage 6).
 
@@ -30,6 +30,7 @@ user input (2D editor / 3D / inspector)
         │      ├─ materials-db + physics: U-value per surface (constructions, windows)
         │      ├─ climate: postcode → local region, design temperature; reference climate
         │      ├─ physics: monthly balance (local + reference climate), room heat loads
+        │      ├─ heating: room emitter output at the system flow/return → coverage per room
         │      └─ heating: final/primary energy, CO₂, costs, efficiency class
         └──► persistence (.hfp JSON, IndexedDB / file)
 ```
@@ -65,7 +66,8 @@ src/viewer3d/     3D view (react-three-fiber, render on demand): BuildingModel (
                   SceneProbe (mesh counts on the canvas for E2E)
 src/inspector/    Right panel, collapsible, tabs in two groups: Modell ("Auswahl", "Konstruktionen")
                   and Analyse ("Energie", "Bauteile", "Maßnahmen"), WAI-ARIA tab pattern; wall,
-                  opening, room and storey properties
+                  opening, room and storey properties; emitters/ = the room's "Heizflächen"
+                  (add/edit/remove, output at the current flow/return, coverage of the heat load)
 src/elements/     "Bauteile" tab: all elements grouped per storey and kind (elementRows), bulk
                   construction / window assignment of the Bestand (bulkCommands), energy summary
 src/overlay/      Heatmap overlay: metric scales and colours (pure, tested), cached overlay data,

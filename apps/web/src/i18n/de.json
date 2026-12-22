@@ -157,6 +157,9 @@
       "bedroom": "Schlafen",
       "child": "Kind",
       "bath": "Bad"
+    },
+    "emitter": {
+      "towel": "Handtuchheizkörper"
     }
   },
   "elementKind": {
@@ -419,7 +422,8 @@
       "needsPostcode": "Für die Heizlast braucht es eine Postleitzahl oder eine Norm-Außentemperatur.",
       "room": "Raum",
       "load": "Heizlast",
-      "negative": "Negative Werte: Der Raum wird über Innenwände und Decken von wärmeren Nachbarräumen mitbeheizt."
+      "negative": "Negative Werte: Der Raum wird über Innenwände und Decken von wärmeren Nachbarräumen mitbeheizt.",
+      "coverage": "Deckung"
     },
     "sources": {
       "title": "Methode und Datenquellen",
@@ -438,7 +442,10 @@
       "elementsMissing": "{{area}} ohne U-Wert – zu den Bauteilen",
       "site": "Standort",
       "siteMissing": "Postleitzahl fehlt oder unbekannt – Klima geschätzt",
-      "heating": "Heizung"
+      "heating": "Heizung",
+      "emitters": "Heizflächen",
+      "emittersDone": "decken alle Räume bei {{flow}}/{{ret}} °C",
+      "emittersShort": "{{short}} zu knapp, {{none}} ohne Heizfläche bei {{flow}}/{{ret}} °C"
     }
   },
   "panel": {
@@ -563,7 +570,8 @@
     "opening": "Fenster/Tür gelöscht",
     "room": "Raumname gelöscht",
     "construction": "Konstruktion „{{name}}“ gelöscht",
-    "measure": "Maßnahme „{{name}}“ gelöscht"
+    "measure": "Maßnahme „{{name}}“ gelöscht",
+    "emitter": "Heizfläche entfernt"
   },
   "section": {
     "glaserLabel": "Glaser-Diagramm: Dampfdruck und Sättigungsdampfdruck über die Bauteildicke",
@@ -585,5 +593,43 @@
     "elements_other": "{{count}} Bauteile gewählt",
     "open": "Auswahl bearbeiten",
     "clear": "Auswahl aufheben (Esc)"
+  },
+  "emitter": {
+    "title": "Heizflächen",
+    "help": "Leistung bei den eingestellten Systemtemperaturen {{flow}}/{{ret}} °C (Energie › Heizung).",
+    "none": "Keine Heizfläche erfasst.",
+    "addPanel": "+ Heizkörper",
+    "addUnderfloor": "+ Fußbodenheizung",
+    "addOther": "+ Sonstige",
+    "kind": {
+      "panelRadiator": "Plattenheizkörper",
+      "underfloor": "Fußbodenheizung",
+      "other": "Sonstige Heizfläche"
+    },
+    "panelType": "Typ",
+    "panelTypeOption": "Typ {{type}}",
+    "height": "Bauhöhe",
+    "heightOption": "{{mm}} mm",
+    "length": "Länge",
+    "area": "Fläche",
+    "areaDefault": "Raumfläche",
+    "specificOutput": "Leistung bei Auslegung",
+    "ratedFlow": "Auslegung Vorlauf",
+    "ratedReturn": "Auslegung Rücklauf",
+    "label": "Bezeichnung",
+    "phiN": "Normleistung 75/65/20",
+    "exponent": "Exponent n",
+    "output": "Leistung jetzt",
+    "remove": "Entfernen",
+    "unrated": "keine Katalogwerte für diese Bauhöhe",
+    "unverified": "Katalogwerte sind Richtwerte und noch nicht mit einem Datenblatt geprüft.",
+    "coverage": {
+      "label": "Deckung der Heizlast",
+      "enough": "ausreichend ({{pct}})",
+      "short": "zu knapp ({{pct}})",
+      "none": "keine Heizfläche",
+      "notNeeded": "keine Heizlast",
+      "noLoad": "Heizlast unbekannt (Postleitzahl fehlt)"
+    }
   }
 }

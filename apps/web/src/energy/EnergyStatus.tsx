@@ -48,6 +48,30 @@ function StatusItem(props: {
   );
 }
 
+/** Whether every room's emitters cover its heat load at the current flow/return temperatures. */
+function EmitterStatus({ analysis }: { readonly analysis: EnergyAnalysis }) {
+  const { t } = useTranslation();
+  const { energy } = useEnergySettings();
+  const rooms = analysis.heatLoad?.rooms;
+  if (!rooms) return null;
+  const short = rooms.filter((r) => r.verdict === 'short').length;
+  const none = rooms.filter((r) => r.verdict === 'none').length;
+  const temps = { flow: energy.heating.flowTemp_C, ret: energy.heating.returnTemp_C };
+  return (
+    <StatusItem
+      tone={short + none === 0 ? 'done' : 'todo'}
+      label={t('energy.status.emitters')}
+      detail={
+        short + none === 0
+          ? t('energy.status.emittersDone', temps)
+          : t('energy.status.emittersShort', { short, none, ...temps })
+      }
+      onClick={() => reveal('energy-room-loads-section')}
+      testId="energy-status-emitters"
+    />
+  );
+}
+
 /**
  * What the balance is based on and what is still missing: floor plan, U-values, location and
  * heating. Each item jumps to where it is edited.
@@ -93,6 +117,7 @@ export function EnergyStatus({ analysis }: { readonly analysis: EnergyAnalysis }
         onClick={() => reveal('energy-site')}
         testId="energy-status-site"
       />
+      <EmitterStatus analysis={analysis} />
       <StatusItem
         tone="info"
         label={t('energy.status.heating')}

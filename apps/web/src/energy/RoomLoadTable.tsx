@@ -1,7 +1,24 @@
 import type { HeatLoadResult } from '@hf/energy';
 import { useTranslation } from 'react-i18next';
 import { selectProject, useProjectStore } from '../state/projectStore';
+import { COVERAGE_TONE_CLASS, coverageText } from './coverageText';
 import { fmtDec, fmtInt } from './energyFormat';
+
+function CoverageCell({ room }: { readonly room: HeatLoadResult['rooms'][number] }) {
+  const { t } = useTranslation();
+  const c = coverageText(room, t);
+  return (
+    <td
+      className={`text-right ${COVERAGE_TONE_CLASS[c.tone]}`}
+      data-testid="energy-room-coverage"
+      data-verdict={room.verdict}
+    >
+      {room.coverage === undefined || room.verdict === 'none'
+        ? c.text
+        : `${fmtInt(room.coverage * 100)}\u00A0%`}
+    </td>
+  );
+}
 
 /** Room-by-room design heat load (DIN EN 12831), grouped by storey. */
 export function RoomLoadTable({ load }: { readonly load: HeatLoadResult }) {
@@ -17,6 +34,7 @@ export function RoomLoadTable({ load }: { readonly load: HeatLoadResult }) {
             <th className="text-right font-normal">θ [°C]</th>
             <th className="text-right font-normal">{t('energy.rooms.load')} [W]</th>
             <th className="text-right font-normal">[W/m²]</th>
+            <th className="text-right font-normal">{t('energy.rooms.coverage')}</th>
           </tr>
         </thead>
         {storeys.map((storey) => {
@@ -26,7 +44,7 @@ export function RoomLoadTable({ load }: { readonly load: HeatLoadResult }) {
             <tbody key={storey.id}>
               {storeys.length > 1 && (
                 <tr>
-                  <td colSpan={4} className="pt-2 font-semibold text-slate-600">
+                  <td colSpan={5} className="pt-2 font-semibold text-slate-600">
                     {storey.name}
                   </td>
                 </tr>
@@ -39,6 +57,7 @@ export function RoomLoadTable({ load }: { readonly load: HeatLoadResult }) {
                   <td className="text-right">
                     {r.floorArea_m2 > 0 ? fmtInt(r.phi_HL_W / r.floorArea_m2) : '–'}
                   </td>
+                  <CoverageCell room={r} />
                 </tr>
               ))}
             </tbody>

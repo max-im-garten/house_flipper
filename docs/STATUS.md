@@ -1,8 +1,28 @@
 # Status
 
-**Current stage:** 4, energy balance + heating system (stages 2 and 3 done, tagged `v0.2.0` and `v0.3.0`). Branch `stage/4-energy`, waiting for the HF gate (`docs/feedback/stage-4.md`).
-**Side branch:** `ux/review-pass` (off `stage/4-energy`), the stage 4.5 UX pass. Done and pushed, waiting for HF (`docs/feedback/stage-4.5.md`). Not merged anywhere.
-**Last updated:** 2026-12-21
+**Current stage:** 5, transient heat simulation. Branch `stage/5-simulation` (from `main` at `v0.4.0`). Stages 4 and 4.5 passed their HF gates, merged into `main`, tagged `v0.4.0` (bill comparison deferred).
+**Last updated:** 2026-12-22
+
+## Session 2026-12-22: stage 5 start (branch `stage/5-simulation`)
+
+Done, sub-step 2.1 **heat emitters per room** (decided with the user: emitters per room, not their position; see the ADR):
+
+- Model: optional `RoomMeta.emitters` (`panelRadiator` type/height/length, `underfloor` area + specific output at its own rated flow/return, `other` Φ_n at 75/65/20 + exponent n). zod schema, `addRoomEmitter` / `replaceRoomEmitter` / `removeRoomEmitter`. No schema bump.
+- `@hf/heating`: output per DIN EN 442-2 (ΔT_ln, exponent n, degenerate cases guarded), underfloor per DIN EN 1264-2 (linear in Δθ_H, capped by the floor-surface limit 29 °C / 33 °C bathrooms), panel radiator catalogue.
+- `@hf/energy`: every heat-load room carries `emitterOutput_W`, `coverage` and `verdict` (none / short / enough / notNeeded) at the current flow/return.
+- Web: "Heizflächen" section in the room inspector (add radiator / underfloor / other, edit, remove with undo toast, output now per row, coverage line); "Deckung" column in the Energie room table; "Heizflächen" item in the status strip.
+- Demo house: type 22 radiators in every room (towel radiator in the bath), covered at 55/45, most rooms too small at 45/35.
+- Tests: 427 unit tests, 34 E2E (2 new in `e2e/emitters.spec.ts`).
+
+**To be fine-tuned by the user — unverified catalogue values:** all 30 rows of `packages/heating/src/panelRadiatorCatalogue.ts` (types 10/11/20/21/22/33 × heights 300/400/500/600/900 mm, W/m at 75/65/20 and exponent n). No manufacturer data sheet was reachable from the cloud session (kermi.de, purmo.com, buderus.de, zehnder, vogelundnoot all blocked by the network policy). Candidate source: Purmo "Kompaktheizkörper Technische Spezifikation 1-2021" (https://www.purmo.com/docs/P_TEC_KHK_1-2021_DE_210212_web.pdf). The test `panelRadiatorCatalogue.test.ts` lists every unverified entry; remove the flag and add a `source` per row when a value is checked.
+
+Decisions to review:
+
+- Underfloor output scales linearly with Δθ_H (DIN EN 1264-2 §6.4) instead of the exponent 1.1 suggested in the task brief; 1.1 is only used for the floor-surface limit.
+- New underfloor loops default to 60 W/m² at 35/30 °C; new "other" emitters to 500 W, n = 1.3; new radiators to type 22, 600 × 1000 mm.
+- Adding an emitter to an unnamed room creates its room data ("Raum", use "other") in the same undo step.
+
+Next (exactly where to continue): sub-step **2.2 transient simulation core**, a new pure package `@hf/simulation` (ARCHITECTURE entry + ADR), then 2.3 worker + UI, then 2.4 docs + HF (`docs/feedback/stage-5.md`). See the stage 5 plan in `docs/STAGES.md`.
 
 ## Session 2026-12-21: UX pass (branch `ux/review-pass`)
 
@@ -123,7 +143,7 @@ Still to do for F:
 
 ## Open / next
 
-- [ ] **Stage 4 HF:** compare computed consumption with real bills (`docs/feedback/stage-4.md`). Then merge to `main` and tag `v0.4.0`.
+- [x] **Stage 4 HF:** passed 2026-12-22, merged and tagged `v0.4.0`. The comparison with real bills is deferred (`docs/feedback/stage-4.md`).
 - [ ] Stage 4 values to verify against the documents: DIN V 4108-6 tables (utilisation a_0/τ_0, F_x, internal gains 5 W/m²), A_N = 0.32·V_e, window g 0.6 default, DIN V 4701-10 loss and auxiliary values, the EN 12831 annex example building (the tests use hand calculations), see `packages/physics/HEAT_BALANCE.md`, `packages/climate/README.md`, `packages/heating/README.md`.
 - Stage 4 simplifications: regional irradiation reuses Potsdam; postcode → town is our own nearest-town mapping; ground loss via F_x (no ISO 13370); room loads use the floor U without soil resistance; building heat load is the plain sum of room loads; a storey wider than the one above gets no exposed ceiling there; the analysis runs on the main thread (moves to a worker in stage 5).
 

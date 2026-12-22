@@ -142,6 +142,7 @@ export function EnergyResults(props: {
         collapsible
         defaultOpen={false}
         testId="energy-rooms"
+        id="energy-room-loads-section"
       >
         <RoomLoads a={a} />
       </Section>

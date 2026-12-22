@@ -47,6 +47,7 @@ function CircuitFields() {
           value={h.flowTemp_C}
           min={25}
           max={90}
+          testId="energy-flow-temp"
           onCommit={(v) =>
             v !== undefined && apply((p) => updateHeatingSystem(p, { flowTemp_C: v }))
           }
@@ -57,6 +58,7 @@ function CircuitFields() {
           value={h.returnTemp_C}
           min={20}
           max={80}
+          testId="energy-return-temp"
           onCommit={(v) =>
             v !== undefined && apply((p) => updateHeatingSystem(p, { returnTemp_C: v }))
           }

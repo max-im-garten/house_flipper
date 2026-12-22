@@ -1,5 +1,5 @@
 import { detectRooms } from '@hf/geometry';
-import { parseProject, serializeProject } from '@hf/model';
+import { parseProject, serializeProject, updateHeatingSystem } from '@hf/model';
 import { seedCatalogue } from '@hf/materials-db';
 import { describe, expect, it } from 'vitest';
 import { analyseBuilding, computeConstruction } from '@hf/energy';
@@ -72,5 +72,15 @@ describe('buildDemoHouse', () => {
     const perM2 = a.local.heat.Q_h_kWh_a / a.netFloorArea_m2;
     expect(perM2).toBeGreaterThan(40);
     expect(perM2).toBeLessThan(250);
+  });
+
+  it('has emitters in every room that cover the heat load at 55/45 but not all at 45/35', () => {
+    const rooms = house.storeys.flatMap((s) => Object.values(s.rooms));
+    expect(rooms.every((r) => (r.emitters?.length ?? 0) > 0)).toBe(true);
+    const verdicts = (p: typeof house) =>
+      analyseBuilding(p, seedCatalogue()).heatLoad?.rooms.map((r) => r.verdict) ?? [];
+    expect(verdicts(house).every((v) => v === 'enough' || v === 'notNeeded')).toBe(true);
+    const lowTemp = updateHeatingSystem(house, { flowTemp_C: 45, returnTemp_C: 35 });
+    expect(verdicts(lowTemp).filter((v) => v === 'short').length).toBeGreaterThan(3);
   });
 });

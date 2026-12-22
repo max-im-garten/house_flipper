@@ -1,5 +1,6 @@
 import { syncWallLayout } from '@hf/geometry';
 import {
+  addRoomEmitter,
   addRoomMeta,
   addWall,
   addStoreyOnTop,
@@ -18,6 +19,7 @@ import {
   type WallKind,
 } from '@hf/model';
 import { withDemoConstructions, withDemoWindows } from './demoConstructions';
+import { demoEmitters } from './demoEmitters';
 import { placeOpeningAt, type OpeningSize } from './placeOpeningAt';
 
 /** Translates an i18n key; injected so the builder stays free of the i18n setup. */
@@ -112,7 +114,13 @@ function buildStorey(storey: Storey, plan: StoreyPlan, t: Translate): Storey {
       thickness_m: DEFAULT_WALL_THICKNESS_M[w.kind],
     }).storey;
   }
-  for (const r of plan.rooms) s = addRoomMeta(s, r.at, t(r.nameKey), r.use).storey;
+  for (const r of plan.rooms) {
+    const meta = addRoomMeta(s, r.at, t(r.nameKey), r.use);
+    s = demoEmitters(r.nameKey, t).reduce(
+      (acc, e) => addRoomEmitter(acc, meta.id, e).storey,
+      meta.storey,
+    );
+  }
   for (const o of plan.openings) s = placeOpeningAt(s, o.at, o.kind, o.size);
   return withDemoWindows(s);
 }
