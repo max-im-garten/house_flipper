@@ -21,12 +21,14 @@ import { buildingZone } from './buildingZone';
 import { elementLosses, type ElementLoss } from './elementLosses';
 import { climateInput } from './climateInput';
 import type { MissingU } from './missing';
+import { roomCoverage, type RoomCoverage } from './roomCoverage';
 import { roomLoadInputs, type RoomInfo } from './roomLoads';
 
 export interface HeatLoadResult {
   readonly designOutdoorTemp_C: number;
   readonly n50_per_h: number;
-  readonly rooms: readonly (RoomInfo & RoomHeatLoad)[];
+  /** Per room: info, design heat load and its coverage by the room's emitters. */
+  readonly rooms: readonly (RoomInfo & RoomHeatLoad & RoomCoverage)[];
   readonly total_W: number;
 }
 
@@ -92,7 +94,7 @@ function heatLoad(project: Project, cat: Catalogue, site: SiteClimate): HeatLoad
     n50_per_h: n50,
     rooms: rooms.flatMap((info) => {
       const load = byId.get(info.id);
-      return load ? [{ ...info, ...load }] : [];
+      return load ? [{ ...info, ...load, ...roomCoverage(info, load.phi_HL_W, e.heating) }] : [];
     }),
     total_W: loads.total_W,
   };

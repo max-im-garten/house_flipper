@@ -1,6 +1,6 @@
 import { roomEnvelopes, type RoomEnvelope, type Surface } from '@hf/geometry';
 import type { Catalogue } from '@hf/materials-db';
-import type { Project, RoomUse, Storey } from '@hf/model';
+import type { Project, RoomEmitter, RoomUse, Storey } from '@hf/model';
 import { DESIGN_INDOOR_TEMP_C, type RoomHeatLoadInput, type RoomSurface } from '@hf/physics';
 import { missingU, type MissingU } from './missing';
 import { surfaceProperties } from './surfaceU';
@@ -14,6 +14,7 @@ export interface RoomInfo {
   readonly use: RoomUse;
   readonly theta_int_C: number;
   readonly floorArea_m2: number;
+  readonly emitters: readonly RoomEmitter[];
 }
 
 const roomId = (storeyId: string, roomKey: string) => `${storeyId}:${roomKey}`;
@@ -29,6 +30,7 @@ function roomInfo(storey: Storey, env: RoomEnvelope): RoomInfo {
     use,
     theta_int_C: meta?.targetTemp_C ?? DESIGN_INDOOR_TEMP_C[use],
     floorArea_m2: env.netFloorArea_m2,
+    emitters: meta?.emitters ?? [],
   };
 }
 

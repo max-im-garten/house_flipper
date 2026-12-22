@@ -11,3 +11,4 @@ export * from './surfaceU';
 export * from './elementKey';
 export * from './elementLosses';
 export * from './elementMetrics';
+export * from './roomCoverage';
