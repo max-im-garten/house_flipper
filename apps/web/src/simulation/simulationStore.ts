@@ -1,3 +1,4 @@
+import type { Project } from '@hf/model';
 import { create } from 'zustand';
 import { useCatalogueStore } from '../constructions/catalogueStore';
 import { selectProject, useProjectStore } from '../state/projectStore';
@@ -13,6 +14,8 @@ interface SimulationState {
   readonly returnTemp_C: number | undefined;
   readonly running: boolean;
   readonly view: SimulationView | undefined;
+  /** The project the shown result was computed from (to tell when it is out of date). */
+  readonly computedFrom: Project | undefined;
   readonly error: string | undefined;
   /** Hour shown by the time slider (0 … hours − 1). */
   readonly hour: number;
@@ -50,6 +53,7 @@ export const useSimulationStore = create<SimulationState>()((set, get) => ({
   returnTemp_C: undefined,
   running: false,
   view: undefined,
+  computedFrom: undefined,
   error: undefined,
   hour: 0,
   roomId: undefined,
@@ -79,6 +83,7 @@ export const useSimulationStore = create<SimulationState>()((set, get) => ({
       set({
         running: false,
         view: r.view,
+        computedFrom: project,
         hour: Math.min(get().hour, hours - 1),
         roomId: r.view.rooms.some((x) => x.id === roomId) ? roomId : r.view.rooms[0]?.id,
         elementIndex: undefined,

@@ -1,28 +1,46 @@
 # Status
 
-**Current stage:** 5, transient heat simulation. Branch `stage/5-simulation` (from `main` at `v0.4.0`). Stages 4 and 4.5 passed their HF gates, merged into `main`, tagged `v0.4.0` (bill comparison deferred).
+**Current stage:** 5, transient heat simulation. Branch `stage/5-simulation` (from `main` at `v0.4.0`), all sub-steps done, waiting for the HF gate (`docs/feedback/stage-5.md`). Stages 4 and 4.5 passed their HF gates, merged into `main`, tagged `v0.4.0` (bill comparison deferred).
 **Last updated:** 2026-12-22
 
-## Session 2026-12-22: stage 5 start (branch `stage/5-simulation`)
+## Session 2026-12-22: stage 5 (branch `stage/5-simulation`)
 
-Done, sub-step 2.1 **heat emitters per room** (decided with the user: emitters per room, not their position; see the ADR):
+All four sub-steps of the stage-5 plan are done and pushed. **Waiting for the HF gate: `docs/feedback/stage-5.md`.** Do not merge or tag before it passes.
 
-- Model: optional `RoomMeta.emitters` (`panelRadiator` type/height/length, `underfloor` area + specific output at its own rated flow/return, `other` Φ_n at 75/65/20 + exponent n). zod schema, `addRoomEmitter` / `replaceRoomEmitter` / `removeRoomEmitter`. No schema bump.
-- `@hf/heating`: output per DIN EN 442-2 (ΔT_ln, exponent n, degenerate cases guarded), underfloor per DIN EN 1264-2 (linear in Δθ_H, capped by the floor-surface limit 29 °C / 33 °C bathrooms), panel radiator catalogue.
-- `@hf/energy`: every heat-load room carries `emitterOutput_W`, `coverage` and `verdict` (none / short / enough / notNeeded) at the current flow/return.
-- Web: "Heizflächen" section in the room inspector (add radiator / underfloor / other, edit, remove with undo toast, output now per row, coverage line); "Deckung" column in the Energie room table; "Heizflächen" item in the status strip.
-- Demo house: type 22 radiators in every room (towel radiator in the bath), covered at 55/45, most rooms too small at 45/35.
-- Tests: 427 unit tests, 34 E2E (2 new in `e2e/emitters.spec.ts`).
+Done:
 
-**To be fine-tuned by the user — unverified catalogue values:** all 30 rows of `packages/heating/src/panelRadiatorCatalogue.ts` (types 10/11/20/21/22/33 × heights 300/400/500/600/900 mm, W/m at 75/65/20 and exponent n). No manufacturer data sheet was reachable from the cloud session (kermi.de, purmo.com, buderus.de, zehnder, vogelundnoot all blocked by the network policy). Candidate source: Purmo "Kompaktheizkörper Technische Spezifikation 1-2021" (https://www.purmo.com/docs/P_TEC_KHK_1-2021_DE_210212_web.pdf). The test `panelRadiatorCatalogue.test.ts` lists every unverified entry; remove the flag and add a `source` per row when a value is checked.
+- **2.1 Heat emitters per room** (decided with the user: emitters per room, not their position; ADR):
+  - Model: optional `RoomMeta.emitters` (`panelRadiator` type/height/length, `underfloor` area + specific output at its own rated flow/return, `other` Φ_n at 75/65/20 + exponent n), zod schema, add/replace/remove ops. No schema bump.
+  - `@hf/heating`: output per DIN EN 442-2 (ΔT_ln, exponent n, degenerate cases guarded), underfloor per DIN EN 1264-2 (linear in Δθ_H, capped by the floor-surface limit 29 °C / 33 °C bathrooms), panel radiator catalogue.
+  - `@hf/energy`: every heat-load room carries `emitterOutput_W`, `coverage`, `verdict` (none / short / enough / notNeeded) at the current flow/return.
+  - Web: "Heizflächen" in the room inspector; "Deckung" column in the Energie room table; "Heizflächen" status line.
+  - Demo house: type 22 radiators in every room (towel radiator in the bath), covered at 55/45, most rooms too small at 45/35.
+- **2.2 `@hf/simulation`** (new package, ADR, README): RC network from the model, backward Euler with a sparse LDLᵀ factorised once, proportional thermostats limited by the emitter output (solved implicitly), underfloor heat into the slab, ideal heaters for rooms without emitters (flagged), synthetic hourly climate from the TRY monthly means, year / cold-snap / night-setback scenarios. ATs: analytical step response, energy conservation (1e-14), steady state = stage-4 room heat load (< 0.5 %), demo-house year in ~0.3 s.
+- **2.3 Worker + UI**: "Verlauf" tab (scenario, night off, flow/return override, run in a module Web Worker with "Berechne…", time slider, room chart, room table, element cross-section over time with range band and dew point, stale-result note); heatmap metric "Raumtemperatur (Verlauf)" with its own time slider.
+- **2.4 Docs**: this file, `docs/feedback/stage-5.md`, ADRs, ARCHITECTURE.
+- Tests: 452 unit tests, 36 E2E (new: `e2e/emitters.spec.ts` 2, `e2e/simulation.spec.ts` 2).
 
-Decisions to review:
+**To be fine-tuned by the user — unverified catalogue values:** all 30 rows of `packages/heating/src/panelRadiatorCatalogue.ts` (types 10/11/20/21/22/33 × heights 300/400/500/600/900 mm, W/m at 75/65/20 and exponent n). No manufacturer data sheet was reachable from the cloud session (kermi.de, purmo.com, buderus.de, zehnder, vogelundnoot blocked by the network policy). Candidate source: Purmo "Kompaktheizkörper Technische Spezifikation 1-2021" (https://www.purmo.com/docs/P_TEC_KHK_1-2021_DE_210212_web.pdf). The test `panelRadiatorCatalogue.test.ts` lists every unverified entry; remove the flag and add a `source` per row when a value is checked.
 
-- Underfloor output scales linearly with Δθ_H (DIN EN 1264-2 §6.4) instead of the exponent 1.1 suggested in the task brief; 1.1 is only used for the floor-surface limit.
-- New underfloor loops default to 60 W/m² at 35/30 °C; new "other" emitters to 500 W, n = 1.3; new radiators to type 22, 600 × 1000 mm.
-- Adding an emitter to an unnamed room creates its room data ("Raum", use "other") in the same undo step.
+Decisions to review (all in DECISIONS.md):
 
-Next (exactly where to continue): sub-step **2.2 transient simulation core**, a new pure package `@hf/simulation` (ARCHITECTURE entry + ADR), then 2.3 worker + UI, then 2.4 docs + HF (`docs/feedback/stage-5.md`). See the stage 5 plan in `docs/STAGES.md`.
+- Underfloor output scales linearly with Δθ_H (DIN EN 1264-2 §6.4) instead of the exponent 1.1 in the task brief; 1.1 is only used for the floor-surface limit.
+- New emitter defaults: radiator type 22, 600 × 1000 mm; underfloor 60 W/m² at 35/30 °C; other 500 W, n = 1.3.
+- Simulation: ground without f_g1 (so the steady state at the design temperature is ~12 % below the stage-4 heat load for the demo); air node includes 10 kJ/(m²K) furniture; thermostat band 1 K centred on the setpoint (rooms sit ~0.3 K below setpoint at high load); annual ventilation n = 0.7 h⁻¹.
+- The stage-4 analysis stays on the main thread; only the simulation runs in the worker.
+- Tab name "Verlauf".
+
+Known issues / open:
+
+- **Cooling speed to check in HF:** with heating off at −12 °C the demo living room drops ~7 K in 8 h, attic rooms more. Possible causes if it is too fast: the room air couples to the masses only through R_si; interior walls/ceilings of the same room count once per element; no furniture mass beyond 10 kJ/(m²K). Revisit after HF step 10.
+- Annual heating of the simulation (demo ~24 MWh) is higher than the monthly balance (18 MWh): setpoints 20/24 °C vs. 19 °C in DIN V 4108-6, no utilisation factor, rooms at 15 °C (Flur) are warmed by neighbours. Documented in `packages/simulation/README.md`.
+- Element temperatures are recorded hourly for every element (a year of the demo ≈ 12 MB); bigger houses may need daily sampling.
+- Solar gains use one daily shape for all orientations (east/west timing ignored) and go into the room air.
+- The room-temperature heatmap colours rooms in the 2D plan only (as the room heat load); 3D has no room fills.
+- No hourly TRY data set: the climate is synthesised from monthly means.
+- `skills-lock.json` stays untracked (question to the user still open).
+
+Next (exactly where to continue): run the HF gate `docs/feedback/stage-5.md` with the user. Then fix what it finds (likely: cooling speed, catalogue values from the user's data sheets), merge `stage/5-simulation` into `main` and tag `v0.5.0`. After that, stage 6 (energy advisor).
 
 ## Session 2026-12-21: UX pass (branch `ux/review-pass`)
 

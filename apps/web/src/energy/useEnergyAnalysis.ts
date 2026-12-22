@@ -6,8 +6,8 @@ import { selectProject, useProjectStore } from '../state/projectStore';
 
 /**
  * Energy analysis of the existing building (Bestand). Recomputed when the model changes; deferred
- * so typing stays responsive (a whole-building run takes a few milliseconds).
- * TODO(stage-5): move into the simulation Web Worker together with the transient solver.
+ * so typing stays responsive (a whole-building run takes a few milliseconds, so it stays on the
+ * main thread; only the transient simulation runs in a Web Worker, see DECISIONS 2026-12-22).
  */
 export function useEnergyAnalysis(): EnergyAnalysis {
   const project = useDeferredValue(useProjectStore(selectProject));

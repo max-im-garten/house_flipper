@@ -10,6 +10,8 @@ test('simulation tab: cold snap in the worker, time slider, heat-pump check', as
   await expect(page.getByTestId('sim-results')).toBeVisible();
   await expect(page.getByTestId('sim-status')).toHaveText('');
   await expect(page.getByTestId('sim-room-row')).toHaveCount(7);
+  await expect(page.getByTestId('sim-stale')).toHaveCount(0);
+  await expect(page.getByTestId('sim-stale')).toHaveCount(0);
   await expect(page.getByTestId('sim-time')).toContainText('Tag 1, 0 Uhr');
   await page.getByTestId('sim-slider').fill('100');
   await expect(page.getByTestId('sim-time')).toContainText('Tag 5, 4 Uhr');

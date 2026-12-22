@@ -2,10 +2,12 @@ import { useTranslation } from 'react-i18next';
 import { OptionalNumberField, SelectField, CheckboxField } from '../energy/energyFields';
 import { fmtDec, fmtInt } from '../energy/energyFormat';
 import { useEnergySettings } from '../energy/useEnergySettings';
+import { selectProject, useProjectStore } from '../state/projectStore';
 import { Section } from '../ui/Section';
 import { RoomTempChart } from './RoomTempChart';
 import { RoomTempTable } from './RoomTempTable';
 import { ElementProfile } from './ElementProfile';
+import type { SimulationView } from './runScenario';
 import { useSimulationStore } from './simulationStore';
 import { timeLabel } from './timeLabel';
 
@@ -88,9 +90,31 @@ function ScenarioForm() {
   );
 }
 
+function RunNotes({ view }: { readonly view: SimulationView }) {
+  const { t } = useTranslation();
+  const ideal = view.rooms.filter((x) => x.ideal).length;
+  const heat_kWh = view.result.energy.heating_J / 3.6e6;
+  return (
+    <>
+      <p className="mb-1 text-xs text-slate-800">
+        {t('sim.summary', { kWh: `${fmtInt(heat_kWh)}\u00A0kWh` })}
+      </p>
+      {ideal > 0 && (
+        <p className="mb-1 text-xs text-amber-800">{t('sim.idealNote', { count: ideal })}</p>
+      )}
+      {view.assumedMass.length > 0 && (
+        <p className="text-xs text-muted">
+          {t('sim.assumedMass', { list: view.assumedMass.join(', ') })}
+        </p>
+      )}
+    </>
+  );
+}
+
 function Results() {
   const { t } = useTranslation();
-  const { view, hour, roomId, elementIndex, set } = useSimulationStore();
+  const { view, hour, roomId, elementIndex, computedFrom, set } = useSimulationStore();
+  const project = useProjectStore(selectProject);
   if (!view)
     return (
       <p className="mt-3 text-xs text-muted" data-testid="sim-empty">
@@ -98,10 +122,13 @@ function Results() {
       </p>
     );
   const r = view.result;
-  const ideal = view.rooms.filter((x) => x.ideal).length;
-  const heat_kWh = r.energy.heating_J / 3.6e6;
   return (
     <Section title={t('sim.title')} testId="sim-results">
+      {computedFrom !== project && (
+        <p className="mb-2 text-xs text-amber-800" data-testid="sim-stale">
+          {t('sim.stale')}
+        </p>
+      )}
       <label className="mb-2 block">
         <span className="mb-1 flex justify-between text-xs text-muted">
           <span>{t('sim.time')}</span>
@@ -130,17 +157,7 @@ function Results() {
         elementIndex={elementIndex}
         onElement={(i) => set({ elementIndex: i })}
       />
-      <p className="mb-1 text-xs text-slate-800">
-        {t('sim.summary', { kWh: `${fmtInt(heat_kWh)}\u00A0kWh` })}
-      </p>
-      {ideal > 0 && (
-        <p className="mb-1 text-xs text-amber-800">{t('sim.idealNote', { count: ideal })}</p>
-      )}
-      {view.assumedMass.length > 0 && (
-        <p className="text-xs text-muted">
-          {t('sim.assumedMass', { list: view.assumedMass.join(', ') })}
-        </p>
-      )}
+      <RunNotes view={view} />
     </Section>
   );
 }
