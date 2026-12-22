@@ -1,4 +1,4 @@
-import { produce } from 'immer';
+import { castDraft, produce } from 'immer';
 import { newId } from './ids';
 import { DEFAULT_ENERGY_SETTINGS } from './energyTypes';
 import { PROJECT_SCHEMA_VERSION, type Project, type Storey, type StoreyId } from './types';
@@ -68,7 +68,7 @@ export function updateStorey(
   return produce(project, (p) => {
     const index = p.storeys.findIndex((s) => s.id === storeyId);
     const current = project.storeys[index];
-    if (current) p.storeys[index] = fn(current);
+    if (current) p.storeys[index] = castDraft(fn(current));
   });
 }
 

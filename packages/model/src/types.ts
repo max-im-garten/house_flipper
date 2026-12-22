@@ -1,3 +1,4 @@
+import type { RoomEmitter } from './emitterTypes';
 import type { Measure } from './measureTypes';
 import type { EnergySettings } from './energyTypes';
 import type { Construction, ConstructionId, ElementKind } from './constructionTypes';
@@ -59,6 +60,8 @@ export interface RoomMeta {
   readonly use: RoomUse;
   /** Design indoor temperature; without it the default for the room use applies. */
   readonly targetTemp_C?: number;
+  /** Heat emitters in the room; without them the room has no (known) heating. */
+  readonly emitters?: readonly RoomEmitter[];
 }
 
 export type OpeningKind = 'window' | 'door';

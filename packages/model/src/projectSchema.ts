@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { roomEmitter } from './emitterSchema';
 import { energySchema } from './energySchema';
 import { measure } from './measureSchema';
 import { PROJECT_SCHEMA_VERSION, type Project } from './types';
@@ -38,6 +39,7 @@ const room = z.object({
   name: z.string(),
   use: roomUse,
   targetTemp_C: finite.min(-10).max(40).optional(),
+  emitters: z.array(roomEmitter).optional(),
 });
 
 const opening = z.object({
