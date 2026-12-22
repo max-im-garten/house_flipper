@@ -14,6 +14,7 @@ interface Filters {
   readonly category: MaterialCategory | '';
   readonly kind: MaterialKind | '';
   readonly maxLambda: string;
+  readonly bioBased: boolean;
 }
 
 function useHits(f: Filters): Material[] {
@@ -25,6 +26,7 @@ function useHits(f: Filters): Material[] {
       ...(f.category ? { category: f.category } : {}),
       ...(f.kind ? { kind: f.kind } : {}),
       ...(f.maxLambda && Number.isFinite(lambda) ? { maxLambda_W_mK: lambda } : {}),
+      ...(f.bioBased ? { bioBased: true } : {}),
     });
   }, [catalogue, f]);
 }
@@ -35,7 +37,13 @@ export function MaterialPicker(props: {
   readonly onClose: () => void;
 }) {
   const { t } = useTranslation();
-  const [f, setF] = useState<Filters>({ text: '', category: '', kind: '', maxLambda: '' });
+  const [f, setF] = useState<Filters>({
+    text: '',
+    category: '',
+    kind: '',
+    maxLambda: '',
+    bioBased: false,
+  });
   const [adding, setAdding] = useState(false);
   const hits = useHits(f);
   if (adding) {
@@ -58,6 +66,15 @@ export function MaterialPicker(props: {
         onChange={(e) => setF({ ...f, text: e.target.value })}
       />
       <FilterRow f={f} setF={setF} />
+      <label className="mt-1 flex items-center gap-1.5 text-xs">
+        <input
+          type="checkbox"
+          checked={f.bioBased}
+          data-testid="material-bio-based"
+          onChange={(e) => setF({ ...f, bioBased: e.target.checked })}
+        />
+        {t('picker.bioBased')}
+      </label>
       <MaterialHits hits={hits} onPick={props.onPick} />
       <div className="mt-2 flex justify-between">
         <button

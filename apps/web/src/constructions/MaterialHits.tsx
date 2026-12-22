@@ -4,6 +4,19 @@ import { fmt } from './format';
 
 const MAX_HITS = 60;
 
+/** "Naturbaustoff": renewable raw materials or clay (ecology data of the catalogue). */
+export function EcoBadge() {
+  const { t } = useTranslation();
+  return (
+    <span
+      className="ml-1.5 rounded bg-emerald-100 px-1 text-[11px] font-medium text-emerald-900"
+      data-testid="eco-badge"
+    >
+      {t('picker.ecoBadge')}
+    </span>
+  );
+}
+
 /** Result list of the material picker. */
 export function MaterialHits(props: {
   readonly hits: readonly Material[];
@@ -22,7 +35,10 @@ export function MaterialHits(props: {
               data-testid="material-hit"
               onClick={() => props.onPick(m)}
             >
-              <span className="block">{m.name_de}</span>
+              <span className="block">
+                {m.name_de}
+                {m.ecology?.bioBased && <EcoBadge />}
+              </span>
               <span className="block text-xs text-muted">
                 {t(`materialKind.${m.kind}`)} ·{' '}
                 {m.lambda_W_mK !== undefined

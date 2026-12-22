@@ -247,7 +247,9 @@
     "hits": "{{n}} results",
     "close": "Close",
     "lambda": "λ = {{v}} W/mK",
-    "noLambda": "sd = {{v}} m"
+    "noLambda": "sd = {{v}} m",
+    "bioBased": "Natural materials only (renewable or clay)",
+    "ecoBadge": "natural"
   },
   "materialKind": {
     "generic": "Standard value",
@@ -530,7 +532,8 @@
     "targets": "{{count}} elements",
     "delete": "Delete measure",
     "editConstruction": "Edit construction",
-    "show": "Show in the model (\"With measures\" view)"
+    "show": "Show in the model (\"With measures\" view)",
+    "balanced": "hydraulically balanced"
   },
   "constructions": {
     "title": "Constructions in the project",

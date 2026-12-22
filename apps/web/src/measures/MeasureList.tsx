@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { removeMeasure, updateMeasure, type Construction, type Measure } from '@hf/model';
 import { useTranslation } from 'react-i18next';
 import { ConstructionEditor } from '../constructions/ConstructionPanel';
@@ -33,16 +34,31 @@ function MeasureConstruction({ construction }: { readonly construction: Construc
   );
 }
 
+/** Short description of what a measure does: construction name, window U or heating change. */
+function actionLabel(
+  a: Measure['action'],
+  constructionName: string | undefined,
+  t: TFunction,
+): string {
+  if (a.type === 'window') return `U = ${fmtDec(a.U_W_m2K ?? 0, 2)}\u00A0W/(m²K)`;
+  if (a.type === 'construction') return constructionName ?? '–';
+  const parts = [
+    a.generator && t(`energy.generator.${a.generator}`),
+    a.flowTemp_C !== undefined &&
+      a.returnTemp_C !== undefined &&
+      `${a.flowTemp_C}/${a.returnTemp_C}\u00A0°C`,
+    a.hydraulicallyBalanced && t('measures.balanced'),
+  ];
+  return parts.filter(Boolean).join(', ');
+}
+
 function MeasureItem({ m }: { readonly m: Measure }) {
   const { t } = useTranslation();
   const project = useProjectStore(selectProject);
   const apply = useProjectStore((s) => s.apply);
   const construction =
     m.action.type === 'construction' ? project.constructions[m.action.constructionId] : undefined;
-  const what =
-    m.action.type === 'window'
-      ? `U = ${fmtDec(m.action.U_W_m2K ?? 0, 2)}\u00A0W/(m²K)`
-      : (construction?.name ?? '–');
+  const what = actionLabel(m.action, construction?.name, t);
   return (
     <li className="border-b border-slate-100 py-1" data-testid="measure">
       <div className="flex items-start gap-2">

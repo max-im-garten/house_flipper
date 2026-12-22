@@ -247,7 +247,9 @@
     "hits": "{{n}} Treffer",
     "close": "Schließen",
     "lambda": "λ = {{v}} W/mK",
-    "noLambda": "sd = {{v}} m"
+    "noLambda": "sd = {{v}} m",
+    "bioBased": "Nur Naturbaustoffe (nachwachsend oder Lehm)",
+    "ecoBadge": "Naturbaustoff"
   },
   "materialKind": {
     "generic": "Normwert",
@@ -530,7 +532,8 @@
     "targets": "{{count}} Bauteile",
     "delete": "Maßnahme löschen",
     "editConstruction": "Konstruktion bearbeiten",
-    "show": "Im Modell zeigen (Ansicht „Mit Maßnahmen“)"
+    "show": "Im Modell zeigen (Ansicht „Mit Maßnahmen“)",
+    "balanced": "hydraulisch abgeglichen"
   },
   "constructions": {
     "title": "Konstruktionen im Projekt",
