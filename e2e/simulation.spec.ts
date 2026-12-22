@@ -13,6 +13,8 @@ test('simulation tab: cold snap in the worker, time slider, heat-pump check', as
   await expect(page.getByTestId('sim-time')).toContainText('Tag 1, 0 Uhr');
   await page.getByTestId('sim-slider').fill('100');
   await expect(page.getByTestId('sim-time')).toContainText('Tag 5, 4 Uhr');
+  await expect(page.getByTestId('sim-profile-element')).toBeVisible();
+  await expect(page.getByTestId('sim-profile-dew')).toContainText('°C');
   const living = page.getByTestId('sim-room-temp').first();
   const warm = Number((await living.textContent())?.replace(',', '.'));
   expect(warm).toBeGreaterThan(19);

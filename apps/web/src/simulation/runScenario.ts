@@ -31,6 +31,9 @@ export interface SimElementView {
   readonly key: string;
   readonly kind: string;
   readonly roomId: string;
+  /** What is on the far side: outdoor, ground, unheated, or the id of the neighbouring room. */
+  readonly far: string;
+  readonly area_m2: number;
   readonly depths_m: readonly number[];
   readonly thickness_m: number;
 }
@@ -43,6 +46,8 @@ export interface SimulationView {
   readonly result: SimulationResult;
   readonly assumedMass: readonly string[];
   readonly designOutdoor_C: number | undefined;
+  /** Ground temperature of the run [°C]. */
+  readonly ground_C: number;
 }
 
 /** Builds and runs the chosen scenario for a project (pure; runs in the worker and in tests). */
@@ -75,11 +80,14 @@ export function runScenario(project: Project, cat: Catalogue, spec: ScenarioSpec
       key: e.key,
       kind: e.kind,
       roomId: e.roomId,
+      far: e.far.type === 'room' ? e.far.roomId : e.far.type,
+      area_m2: e.area_m2,
       depths_m: nodeDepths_m(e.cells),
       thickness_m: e.cells.reduce((s, c) => s + c.thickness_m, 0),
     })),
     result,
     assumedMass,
     designOutdoor_C: design_C,
+    ground_C,
   };
 }

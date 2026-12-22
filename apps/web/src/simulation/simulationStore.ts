@@ -18,9 +18,14 @@ interface SimulationState {
   readonly hour: number;
   /** Room highlighted in the chart. */
   readonly roomId: string | undefined;
+  /** Element shown in the cross-section (index into `view.elements`). */
+  readonly elementIndex: number | undefined;
   readonly set: (
     patch: Partial<
-      Pick<SimulationState, 'kind' | 'nightOff' | 'flowTemp_C' | 'returnTemp_C' | 'hour' | 'roomId'>
+      Pick<
+        SimulationState,
+        'kind' | 'nightOff' | 'flowTemp_C' | 'returnTemp_C' | 'hour' | 'roomId' | 'elementIndex'
+      >
     >,
   ) => void;
   readonly run: () => void;
@@ -48,6 +53,7 @@ export const useSimulationStore = create<SimulationState>()((set, get) => ({
   error: undefined,
   hour: 0,
   roomId: undefined,
+  elementIndex: undefined,
   set: (patch) => set(patch),
   run: () => {
     const project = selectProject(useProjectStore.getState());
@@ -75,6 +81,7 @@ export const useSimulationStore = create<SimulationState>()((set, get) => ({
         view: r.view,
         hour: Math.min(get().hour, hours - 1),
         roomId: r.view.rooms.some((x) => x.id === roomId) ? roomId : r.view.rooms[0]?.id,
+        elementIndex: undefined,
       });
     }).postMessage(request);
   },

@@ -667,6 +667,31 @@
     "idealNote": "{{count}} rooms without emitters are heated ideally (as strong as their heat load). Enter emitters in the room.",
     "assumedMass": "Density/heat capacity estimated for: {{list}}",
     "stale": "The model has changed since the calculation.",
-    "summary": "Heating energy in the period: {{kWh}}"
+    "summary": "Heating energy in the period: {{kWh}}",
+    "profile": {
+      "title": "Temperature in the element",
+      "element": "Element",
+      "label": "{{kind}} {{far}} · {{area}}",
+      "kind": {
+        "wall": "Wall",
+        "floor": "Floor",
+        "ceiling": "Ceiling",
+        "roof": "Roof",
+        "window": "Window",
+        "door": "Door"
+      },
+      "far": {
+        "outdoor": "outside",
+        "ground": "to the ground",
+        "unheated": "to unheated space",
+        "room": "to {{room}}"
+      },
+      "inside": "inside",
+      "outside": "outside",
+      "dewPoint": "Dew point of the room air at 50 % RH: {{theta}}",
+      "range": "Range over the period",
+      "chartLabel": "Temperature profile through {{element}} at the chosen time",
+      "none": "No layered elements are entered for this room."
+    }
   }
 }

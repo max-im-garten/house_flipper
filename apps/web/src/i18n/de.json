@@ -667,6 +667,31 @@
     "idealNote": "{{count}} Räume ohne Heizfläche werden ideal beheizt (so stark wie ihre Heizlast). Heizflächen im Raum eintragen.",
     "assumedMass": "Rohdichte/Wärmekapazität geschätzt für: {{list}}",
     "stale": "Das Modell wurde seit der Berechnung geändert.",
-    "summary": "Heizwärme im Zeitraum: {{kWh}}"
+    "summary": "Heizwärme im Zeitraum: {{kWh}}",
+    "profile": {
+      "title": "Temperatur im Bauteil",
+      "element": "Bauteil",
+      "label": "{{kind}} {{far}} · {{area}}",
+      "kind": {
+        "wall": "Wand",
+        "floor": "Boden",
+        "ceiling": "Decke",
+        "roof": "Dach",
+        "window": "Fenster",
+        "door": "Tür"
+      },
+      "far": {
+        "outdoor": "außen",
+        "ground": "zum Erdreich",
+        "unheated": "zu Unbeheiztem",
+        "room": "zu {{room}}"
+      },
+      "inside": "innen",
+      "outside": "außen",
+      "dewPoint": "Taupunkt der Raumluft bei 50 % r. F.: {{theta}}",
+      "range": "Spanne im Zeitraum",
+      "chartLabel": "Temperaturprofil durch {{element}} zum gewählten Zeitpunkt",
+      "none": "Für diesen Raum sind keine Bauteile mit Schichten erfasst."
+    }
   }
 }

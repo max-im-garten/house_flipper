@@ -5,6 +5,7 @@ import { useEnergySettings } from '../energy/useEnergySettings';
 import { Section } from '../ui/Section';
 import { RoomTempChart } from './RoomTempChart';
 import { RoomTempTable } from './RoomTempTable';
+import { ElementProfile } from './ElementProfile';
 import { useSimulationStore } from './simulationStore';
 import { timeLabel } from './timeLabel';
 
@@ -89,7 +90,7 @@ function ScenarioForm() {
 
 function Results() {
   const { t } = useTranslation();
-  const { view, hour, roomId, set } = useSimulationStore();
+  const { view, hour, roomId, elementIndex, set } = useSimulationStore();
   if (!view)
     return (
       <p className="mt-3 text-xs text-muted" data-testid="sim-empty">
@@ -122,6 +123,13 @@ function Results() {
       </label>
       <RoomTempChart view={view} roomId={roomId} hour={hour} onHour={(h) => set({ hour: h })} />
       <RoomTempTable view={view} hour={hour} roomId={roomId} onRoom={(id) => set({ roomId: id })} />
+      <ElementProfile
+        view={view}
+        roomId={roomId}
+        hour={hour}
+        elementIndex={elementIndex}
+        onElement={(i) => set({ elementIndex: i })}
+      />
       <p className="mb-1 text-xs text-slate-800">
         {t('sim.summary', { kWh: `${fmtInt(heat_kWh)}\u00A0kWh` })}
       </p>
