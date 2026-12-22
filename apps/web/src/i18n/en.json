@@ -461,7 +461,8 @@
       "model": "Model",
       "analysis": "Analysis"
     },
-    "simulation": "Over time"
+    "simulation": "Over time",
+    "advisor": "Advice"
   },
   "compass": {
     "N": "N",
@@ -698,6 +699,80 @@
       "range": "Range over the period",
       "chartLabel": "Temperature profile through {{element}} at the chosen time",
       "none": "No layered elements are entered for this room."
+    }
+  },
+  "advisor": {
+    "title": "Renovation advice",
+    "intro": "Recommendations for the existing building, each with conventional and ecological variants. Adopted variants become measures.",
+    "disclaimer": "Estimates for orientation: costs from market surveys, subsidy only as the base rate (BEG EM / KfW 458, bonuses possible). Not a substitute for advice from a certified energy-efficiency expert.",
+    "ecoFirst": "Ecological variants first",
+    "none": "No recommendations: every component with a known build-up meets the requirements.",
+    "empty": "Draw the exterior walls of a storey first; recommendations then appear here.",
+    "legalDuty": "Required",
+    "rec": {
+      "exteriorWall": "Insulate exterior walls",
+      "roof": "Insulate the roof",
+      "topCeiling": "Insulate the top floor ceiling",
+      "floor": "Insulate the basement ceiling",
+      "windows": "Replace windows",
+      "hydraulicBalance": "Hydraulic balancing",
+      "heatPump": "Install a heat pump",
+      "radiators": "Enlarge radiators"
+    },
+    "facts": {
+      "U": "U now {{now}} W/(m²K) · allowed {{limit}} · funding target {{target}} · {{area}} m²"
+    },
+    "legal": {
+      "topCeilingDuty": "Retrofit duty under GModG § 35 (formerly GEG § 47) for accessible top floor ceilings that miss the minimum thermal insulation: U ≤ 0.24 W/(m²K)."
+    },
+    "hint": {
+      "hydraulicBalance": "Balances the water flow to each radiator; a precondition for most subsidies.",
+      "heatPump": "Calculated with the household electricity price; a heat-pump tariff lowers the costs (prices in the Energy tab).",
+      "shortRooms": "Emitters too small at {{flow}}/{{ret}} °C: {{rooms}}",
+      "roomsOk": "All rooms are heated sufficiently at {{flow}}/{{ret}} °C."
+    },
+    "variant": {
+      "wall-etics-eps": "ETICS with EPS",
+      "wall-etics-mineral-wool": "ETICS with stone wool",
+      "wall-etics-wood-fibre": "ETICS with wood fibre",
+      "wall-etics-hemp": "ETICS with hemp fibre",
+      "wall-inside-wood-fibre-clay": "Interior wood fibre with clay plaster",
+      "roof-below-rafters-glass-wool": "Below-rafter glass wool",
+      "roof-on-rafters-wood-fibre": "Above-rafter wood fibre",
+      "roof-below-rafters-hemp": "Below-rafter hemp with clay board",
+      "roof-below-rafters-sheep-wool": "Below-rafter sheep wool with clay board",
+      "ceiling-top-stone-wool": "Stone wool, not walkable",
+      "ceiling-top-cellulose": "Cellulose between battens, walkable",
+      "floor-basement-eps": "From below with EPS",
+      "floor-basement-cork": "From below with cork",
+      "windows-triple-wood": "Wood windows, triple glazed",
+      "windows-triple-pvc": "PVC windows, triple glazed",
+      "hydraulic-balance": "Hydraulic balancing (method B)",
+      "heatpump-air-55": "Air-to-water heat pump, 55/45 °C",
+      "heatpump-air-45": "Air-to-water heat pump, 45/35 °C"
+    },
+    "row": {
+      "insulation": "{{cm}} cm insulation · U after {{U}} W/(m²K)",
+      "U": "U after {{U}} W/(m²K)",
+      "notTarget": "Funding target not reached at the largest thickness – no subsidy",
+      "materials": "Build-up: {{names}}",
+      "saves": "saves {{kWh}} kWh/a · {{eur}} €/a · {{co2}} kg CO₂/a",
+      "costsMore": "energy costs {{eur}} €/a higher · CO₂ {{co2}} kg/a lower",
+      "class": "Class after {{cls}}",
+      "cost": "Cost approx. {{min}}–{{max}} € (prices {{year}})",
+      "costOne": "Cost approx. {{min}} € (prices {{year}})",
+      "funding": "Subsidy approx. {{eur}} € (base rate)",
+      "payback": "pays back in approx. {{years}} years",
+      "noPayback": "does not pay back through energy costs",
+      "noPrice": "No cost data for this variant",
+      "embodied": "Manufacturing: {{fossil}} kg CO₂ emitted · {{stored}} kg CO₂ stored in the material",
+      "co2Payback": "Manufacturing CO₂ offset by savings after approx. {{years}} years",
+      "embodiedMissing": "No EPD data: {{names}}",
+      "adopt": "Adopt as measure",
+      "adopted": "Adopted as measure",
+      "adoptedToast": "Measure “{{name}}” created",
+      "embodiedFossil": "Manufacturing: {{fossil}} kg CO₂ emitted",
+      "embodiedGeneric": "Generic ÖKOBAUDAT dataset (no product EPD): {{names}}"
     }
   }
 }

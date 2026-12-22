@@ -1,3 +1,4 @@
+export * from './carbonProxies';
 export * from './componentGroups';
 export * from './embodied';
 export * from './investment';

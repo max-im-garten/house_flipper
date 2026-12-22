@@ -65,6 +65,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@hf/advisor':
+        specifier: workspace:*
+        version: link:../../packages/advisor
       '@hf/climate':
         specifier: workspace:*
         version: link:../../packages/climate

@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { AdvisorPanel } from '../advisor/AdvisorPanel';
 import { PanelResizeHandle } from '../app/PanelResizeHandle';
 import { useResizablePanel } from '../app/useResizablePanel';
 import { ElementsPanel } from '../elements/ElementsPanel';
@@ -28,6 +29,7 @@ function TabContent(props: { readonly storey: Storey; readonly rooms: readonly D
   if (tab === 'elements') return <ElementsPanel />;
   if (tab === 'measures') return <MeasuresPanel />;
   if (tab === 'simulation') return <SimulationPanel />;
+  if (tab === 'advisor') return <AdvisorPanel />;
   if (tab === 'constructions') return <ConstructionsPanel />;
   const room = selection?.kind === 'room' ? rooms.find((r) => r.key === selection.key) : undefined;
   const wall = selection?.kind === 'wall' ? storey.walls[selection.id] : undefined;

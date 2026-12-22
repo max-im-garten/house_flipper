@@ -461,7 +461,8 @@
       "model": "Modell",
       "analysis": "Analyse"
     },
-    "simulation": "Verlauf"
+    "simulation": "Verlauf",
+    "advisor": "Beratung"
   },
   "compass": {
     "N": "N",
@@ -698,6 +699,80 @@
       "range": "Spanne im Zeitraum",
       "chartLabel": "Temperaturprofil durch {{element}} zum gewählten Zeitpunkt",
       "none": "Für diesen Raum sind keine Bauteile mit Schichten erfasst."
+    }
+  },
+  "advisor": {
+    "title": "Sanierungsberatung",
+    "intro": "Empfehlungen für den Bestand, jeweils mit konventionellen und ökologischen Varianten. Übernommene Varianten erscheinen als Maßnahmen.",
+    "disclaimer": "Orientierungswerte: Kosten aus Marktübersichten, Zuschuss nur als Grundförderung (BEG EM / KfW 458, Boni möglich). Ersetzt keine Energieberatung durch eine Energieeffizienz-Expertin bzw. einen Energieeffizienz-Experten.",
+    "ecoFirst": "Ökologische Varianten zuerst",
+    "none": "Keine Empfehlungen: alle Bauteile mit bekanntem Aufbau erfüllen die Anforderungen.",
+    "empty": "Zeichne zuerst Außenwände eines Geschosses, dann erscheinen hier Empfehlungen.",
+    "legalDuty": "Pflicht",
+    "rec": {
+      "exteriorWall": "Außenwand dämmen",
+      "roof": "Dach dämmen",
+      "topCeiling": "Oberste Geschossdecke dämmen",
+      "floor": "Kellerdecke dämmen",
+      "windows": "Fenster tauschen",
+      "hydraulicBalance": "Hydraulischer Abgleich",
+      "heatPump": "Wärmepumpe einbauen",
+      "radiators": "Heizkörper vergrößern"
+    },
+    "facts": {
+      "U": "U heute {{now}} W/(m²K) · zulässig {{limit}} · Förderziel {{target}} · {{area}} m²"
+    },
+    "legal": {
+      "topCeilingDuty": "Nachrüstpflicht nach GModG § 35 (früher GEG § 47) für zugängliche oberste Geschossdecken, die den Mindestwärmeschutz nicht erfüllen: U ≤ 0,24 W/(m²K)."
+    },
+    "hint": {
+      "hydraulicBalance": "Gleicht die Wassermengen der Heizkörper ab; Voraussetzung für die meisten Förderungen.",
+      "heatPump": "Gerechnet mit dem Haushaltsstrompreis; mit einem Wärmepumpentarif sinken die Kosten (Preise im Tab Energie).",
+      "shortRooms": "Heizflächen zu klein bei {{flow}}/{{ret}} °C: {{rooms}}",
+      "roomsOk": "Alle Räume ausreichend beheizt bei {{flow}}/{{ret}} °C."
+    },
+    "variant": {
+      "wall-etics-eps": "WDVS mit EPS",
+      "wall-etics-mineral-wool": "WDVS mit Steinwolle",
+      "wall-etics-wood-fibre": "WDVS mit Holzfaser",
+      "wall-etics-hemp": "WDVS mit Hanffaser",
+      "wall-inside-wood-fibre-clay": "Innendämmung Holzfaser mit Lehmputz",
+      "roof-below-rafters-glass-wool": "Untersparrendämmung Glaswolle",
+      "roof-on-rafters-wood-fibre": "Aufsparrendämmung Holzfaser",
+      "roof-below-rafters-hemp": "Untersparrendämmung Hanf mit Lehmbauplatte",
+      "roof-below-rafters-sheep-wool": "Untersparrendämmung Schafwolle mit Lehmbauplatte",
+      "ceiling-top-stone-wool": "Steinwolle, nicht begehbar",
+      "ceiling-top-cellulose": "Zellulose zwischen Lagerhölzern, begehbar",
+      "floor-basement-eps": "Von unten mit EPS",
+      "floor-basement-cork": "Von unten mit Kork",
+      "windows-triple-wood": "Holzfenster, 3-fach verglast",
+      "windows-triple-pvc": "Kunststofffenster, 3-fach verglast",
+      "hydraulic-balance": "Hydraulischer Abgleich (Verfahren B)",
+      "heatpump-air-55": "Luft-Wasser-Wärmepumpe, 55/45 °C",
+      "heatpump-air-45": "Luft-Wasser-Wärmepumpe, 45/35 °C"
+    },
+    "row": {
+      "insulation": "{{cm}} cm Dämmung · U danach {{U}} W/(m²K)",
+      "U": "U danach {{U}} W/(m²K)",
+      "notTarget": "Förderziel mit der größten Dicke nicht erreicht – kein Zuschuss",
+      "materials": "Aufbau: {{names}}",
+      "saves": "spart {{kWh}} kWh/a · {{eur}} €/a · {{co2}} kg CO₂/a",
+      "costsMore": "Energiekosten {{eur}} €/a höher · CO₂ {{co2}} kg/a weniger",
+      "class": "Klasse danach {{cls}}",
+      "cost": "Kosten ca. {{min}}–{{max}} € (Preisstand {{year}})",
+      "costOne": "Kosten ca. {{min}} € (Preisstand {{year}})",
+      "funding": "Zuschuss ca. {{eur}} € (Grundförderung)",
+      "payback": "amortisiert in ca. {{years}} Jahren",
+      "noPayback": "amortisiert sich über die Energiekosten nicht",
+      "noPrice": "Keine Kostendaten für diese Variante",
+      "embodied": "Herstellung: {{fossil}} kg CO₂ ausgestoßen · {{stored}} kg CO₂ im Material gespeichert",
+      "co2Payback": "Herstellungs-CO₂ nach ca. {{years}} Jahren durch Einsparung ausgeglichen",
+      "embodiedMissing": "Ohne EPD-Daten: {{names}}",
+      "adopt": "Als Maßnahme übernehmen",
+      "adopted": "Als Maßnahme übernommen",
+      "adoptedToast": "Maßnahme „{{name}}“ angelegt",
+      "embodiedFossil": "Herstellung: {{fossil}} kg CO₂ ausgestoßen",
+      "embodiedGeneric": "Generischer ÖKOBAUDAT-Datensatz (keine Produkt-EPD): {{names}}"
     }
   }
 }

@@ -10,6 +10,7 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
+    "@hf/advisor": "workspace:*",
     "@hf/climate": "workspace:*",
     "@hf/energy": "workspace:*",
     "@hf/geometry": "workspace:*",

@@ -9,7 +9,7 @@ const GROUPS: readonly {
   readonly tabs: readonly PanelTab[];
 }[] = [
   { key: 'model', tabs: ['selection', 'constructions'] },
-  { key: 'analysis', tabs: ['energy', 'simulation', 'elements', 'measures'] },
+  { key: 'analysis', tabs: ['energy', 'simulation', 'elements', 'measures', 'advisor'] },
 ];
 const ORDER: readonly PanelTab[] = GROUPS.flatMap((g) => g.tabs);
 

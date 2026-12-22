@@ -39,7 +39,7 @@ export type View3DScope = 'all' | 'upToActive' | 'section';
 
 /** Right-hand panel: the selection's properties, the element list, or the energy balance. */
 export type PanelTab =
-  'selection' | 'elements' | 'measures' | 'constructions' | 'energy' | 'simulation';
+  'selection' | 'elements' | 'measures' | 'constructions' | 'energy' | 'simulation' | 'advisor';
 
 export type Selection =
   | { readonly kind: 'wall'; readonly id: WallId }
