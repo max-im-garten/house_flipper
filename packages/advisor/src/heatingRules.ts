@@ -1,6 +1,8 @@
 import { roomCoverage } from '@hf/energy';
 import type { GeneratorKind, MeasureAction } from '@hf/model';
 import type { RuleContext } from './envelopeRule';
+import { investment } from './investment';
+import type { FundedMeasure } from './seedParams';
 import type { Recommendation, Variant } from './recommendationTypes';
 import { variantEffect } from './variantEffect';
 
@@ -19,13 +21,21 @@ const HEAT_PUMP_TEMPS = [
   { flow_C: 45, return_C: 35 },
 ] as const;
 
-function heatingVariant(ctx: RuleContext, id: string, action: MeasureAction): Variant {
+function heatingVariant(
+  ctx: RuleContext,
+  id: string,
+  measure: FundedMeasure,
+  action: MeasureAction,
+): Variant {
+  const effect = variantEffect(ctx.project, ctx.cat, ctx.baseline, { targets: [], action });
+  const inv = investment(id, measure, 0, effect.costs_EUR_a, true);
   return {
     id,
     ecological: true,
     action,
     reachesTarget: true,
-    effect: variantEffect(ctx.project, ctx.cat, ctx.baseline, { targets: [], action }),
+    effect,
+    ...(inv ? { investment: inv } : {}),
   };
 }
 
@@ -38,7 +48,7 @@ export function hydraulicBalanceRule(ctx: RuleContext): Recommendation | undefin
     kind: 'hydraulicBalance',
     facts: {},
     targets: [],
-    variants: [heatingVariant(ctx, 'hydraulic-balance', action)],
+    variants: [heatingVariant(ctx, 'hydraulic-balance', 'hydraulicBalance', action)],
   };
 }
 
@@ -54,14 +64,15 @@ function shortRooms(ctx: RuleContext, flow_C: number, return_C: number): string[
 }
 
 /**
- * A fossil or direct-electric generator: an air-water heat pump (GEG §71: new heating must use
- * 65 % renewable energy). Offered at 55/45 and 45/35 °C; the facts list the rooms whose
+ * A fossil or direct-electric generator: an air-water heat pump (renewable heat, lower
+ * running CO₂; GModG §43 requires rising bio/low-carbon fuel shares for new gas and oil boilers,
+ * so a like-for-like fossil replacement gets dearer). Offered at 55/45 and 45/35 °C; the facts list the rooms whose
  * emitters are too small at 45/35, which need larger radiators first.
  */
 export function heatPumpRule(ctx: RuleContext): Recommendation | undefined {
   if (!REPLACEABLE.includes(ctx.project.energy.heating.generator.kind)) return undefined;
   const variants = HEAT_PUMP_TEMPS.map(({ flow_C, return_C }) =>
-    heatingVariant(ctx, `heatpump-air-${flow_C}`, {
+    heatingVariant(ctx, `heatpump-air-${flow_C}`, 'heatPump', {
       type: 'heating',
       generator: 'heatPumpAir',
       flowTemp_C: flow_C,

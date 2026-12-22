@@ -11,7 +11,7 @@ const bestSaving_EUR = (r: Recommendation): number =>
   Math.max(0, ...r.variants.map((v) => v.effect.costs_EUR_a));
 
 /**
- * Renovation recommendations for the Bestand: envelope sets above the GEG limits, windows, the
+ * Renovation recommendations for the Bestand: envelope sets above the GModG limits, windows, the
  * heating system. Measures already planned are ignored (each variant is compared with the
  * Bestand). Sorted by legal duty first, then by the best yearly cost saving.
  */

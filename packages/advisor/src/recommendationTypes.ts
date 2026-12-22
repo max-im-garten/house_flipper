@@ -1,6 +1,7 @@
 import type { Construction, MeasureAction, MeasureTarget } from '@hf/model';
 import type { ComponentGroup } from './componentGroups';
 import type { EmbodiedCarbon } from './embodied';
+import type { Investment } from './investment';
 import type { VariantEffect } from './variantEffect';
 
 export type RecommendationKind =
@@ -22,6 +23,8 @@ export interface Variant {
   readonly embodied?: EmbodiedCarbon;
   /** Years until the saved operational CO₂ outweighs the fossil manufacturing emissions. */
   readonly co2Payback_a?: number;
+  /** Cost range, base subsidy and payback, where the seed has a price for this variant. */
+  readonly investment?: Investment;
 }
 
 /** Numbers the UI fills into the recommendation's explanation. */
@@ -40,8 +43,8 @@ export interface Recommendation {
   readonly id: string;
   readonly kind: RecommendationKind;
   readonly group?: ComponentGroup;
-  /** GEG duty (e.g. §47 top floor ceiling) rather than an optional improvement. */
-  readonly legalNote?: 'gegTopCeiling';
+  /** A legal duty rather than an optional improvement: GModG §35 (formerly GEG §47) top ceiling. */
+  readonly legalNote?: 'topCeilingDuty';
   readonly facts: RecommendationFacts;
   readonly targets: readonly MeasureTarget[];
   /** Conventional and ecological variants, best saving first. Empty for advice-only items. */
@@ -49,7 +52,7 @@ export interface Recommendation {
 }
 
 /**
- * U-value limits per group. `geg`: GEG Anlage 7 maximum when a component is renewed (a
+ * U-value limits per group. `geg`: GModG (formerly GEG) Anlage 7 maximum when a component is renewed (a
  * recommendation fires above it). `target`: the value variants are sized to (e.g. the BEG
  * technical minimum requirements, which are stricter).
  */

@@ -1,15 +1,16 @@
 import { analyseBuilding, computeConstruction } from '@hf/energy';
 import { seedCatalogue } from '@hf/materials-db';
 import { describe, expect, it } from 'vitest';
-import { LIMITS, oldBungalow } from './advisor.fixtures';
+import { oldBungalow } from './advisor.fixtures';
 import { co2Payback_a } from './envelopeRule';
 import { recommend } from './recommend';
+import { SEED_LIMITS } from './seedParams';
 import { VARIANT_TEMPLATES } from './variantTemplates';
 
 const cat = seedCatalogue();
 const project = oldBungalow();
 const baseline = analyseBuilding(project, cat);
-const recs = recommend(project, cat, baseline, LIMITS);
+const recs = recommend(project, cat, baseline, SEED_LIMITS);
 const byId = (prefix: string) => recs.find((r) => r.id.startsWith(prefix));
 
 describe('advisor rules on an unrenovated bungalow', () => {
@@ -22,9 +23,9 @@ describe('advisor rules on an unrenovated bungalow', () => {
     expect(byId('floor')).toBeUndefined();
   });
 
-  it('put the GEG §47 top ceiling first', () => {
+  it('put the GModG §35 top ceiling duty first', () => {
     expect(recs[0]?.group).toBe('topCeiling');
-    expect(recs[0]?.legalNote).toBe('gegTopCeiling');
+    expect(recs[0]?.legalNote).toBe('topCeilingDuty');
   });
 
   it('offer a conventional and an ecological variant for every envelope recommendation', () => {
@@ -42,7 +43,7 @@ describe('advisor rules on an unrenovated bungalow', () => {
 
   it('size each envelope variant to the thinnest insulation that reaches the target U', () => {
     for (const r of recs.filter((x) => x.kind === 'envelope')) {
-      const target = LIMITS.target[r.group ?? 'exteriorWall'];
+      const target = SEED_LIMITS.target[r.group ?? 'exteriorWall'];
       for (const v of r.variants.filter((x) => x.reachesTarget)) {
         expect(v.U_after_W_m2K, v.id).toBeLessThanOrEqual(target);
         const t = VARIANT_TEMPLATES.find((x) => x.id === v.id)!;
@@ -62,6 +63,14 @@ describe('advisor rules on an unrenovated bungalow', () => {
     for (const r of recs)
       for (const v of r.variants) expect(v.effect.finalEnergy_kWh_a, v.id).toBeGreaterThan(0);
     expect(JSON.stringify(project)).toBe(before);
+  });
+
+  it('price the seeded variants with subsidy and a positive payback', () => {
+    const stone = byId('topCeiling')?.variants.find((v) => v.id === 'ceiling-top-stone-wool');
+    const pump = byId('heatPump')?.variants[0];
+    expect(stone?.investment?.funding_EUR).toBeGreaterThan(0);
+    expect(stone?.investment?.payback_a).toBeGreaterThan(0);
+    expect(pump?.investment?.costRowId).toBe('C43');
   });
 
   it('list the rooms that are too small for a heat pump at 45/35 (no emitters entered)', () => {

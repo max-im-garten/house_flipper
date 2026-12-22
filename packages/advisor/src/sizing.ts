@@ -9,7 +9,7 @@ export interface SizedVariant {
   /** The layers the variant adds (insulation and finish). */
   readonly added: readonly Layer[];
   readonly insulation_m: number;
-  /** U without thermal-bridge surcharge, the value funding and GEG limits refer to. */
+  /** U without thermal-bridge surcharge, the value funding and GModG limits refer to. */
   readonly U_W_m2K: number;
   /** False when even the thickest insulation of the template misses the target. */
   readonly reachesTarget: boolean;

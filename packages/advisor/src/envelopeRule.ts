@@ -3,6 +3,7 @@ import type { Catalogue } from '@hf/materials-db';
 import type { Project } from '@hf/model';
 import type { EnvelopeSet, OpaqueGroup } from './componentGroups';
 import { embodiedCarbon } from './embodied';
+import { investment } from './investment';
 import type { AdvisorLimits, Recommendation, Variant } from './recommendationTypes';
 import { sizeVariant } from './sizing';
 import { variantEffect } from './variantEffect';
@@ -33,6 +34,7 @@ function variantFor(ctx: RuleContext, set: EnvelopeSet, t: VariantTemplate): Var
   });
   const embodied = embodiedCarbon(sized.added, set.area_m2, ctx.cat);
   const payback = co2Payback_a(embodied.fossil_kgCO2e, effect.co2_kg_a);
+  const inv = investment(t.id, t.group, set.area_m2, effect.costs_EUR_a, sized.reachesTarget);
   return {
     id: t.id,
     ecological: t.ecological,
@@ -44,6 +46,7 @@ function variantFor(ctx: RuleContext, set: EnvelopeSet, t: VariantTemplate): Var
     effect,
     embodied,
     ...(embodied.missing.length === 0 && payback !== undefined ? { co2Payback_a: payback } : {}),
+    ...(inv ? { investment: inv } : {}),
   };
 }
 
@@ -51,8 +54,8 @@ const applies = (t: VariantTemplate, set: EnvelopeSet): boolean =>
   t.group === set.group && (!t.boundaries || t.boundaries.includes(set.boundary));
 
 /**
- * An opaque set worse than the GEG limit gets a recommendation with every applicable template,
- * each sized to the target U (GEG 2024 Anlage 7; targets from the advisor's limits data).
+ * An opaque set worse than the GModG limit gets a recommendation with every applicable template,
+ * each sized to the target U (limits: GModG Anlage 7; targets: BEG EM TMA, see seedParams).
  */
 export function envelopeRule(ctx: RuleContext, set: EnvelopeSet): Recommendation | undefined {
   if (set.group === 'windows') return undefined;
@@ -68,7 +71,7 @@ export function envelopeRule(ctx: RuleContext, set: EnvelopeSet): Recommendation
     id: `${group}:${set.construction?.id ?? ''}`,
     kind: 'envelope',
     group,
-    ...(group === 'topCeiling' ? { legalNote: 'gegTopCeiling' as const } : {}),
+    ...(group === 'topCeiling' ? { legalNote: 'topCeilingDuty' as const } : {}),
     facts: {
       U_now_W_m2K: set.U_W_m2K,
       U_limit_W_m2K: limit,

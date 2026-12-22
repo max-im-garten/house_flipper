@@ -14,13 +14,6 @@ import {
   type Layer,
   type Project,
 } from '@hf/model';
-import type { AdvisorLimits } from './recommendationTypes';
-
-/** Test limits in the shape of the seed data (GEG 2024 Anlage 7 / BEG TMA values). */
-export const LIMITS: AdvisorLimits = {
-  geg: { exteriorWall: 0.24, roof: 0.24, topCeiling: 0.24, floor: 0.3, windows: 1.3 },
-  target: { exteriorWall: 0.2, roof: 0.14, topCeiling: 0.14, floor: 0.25, windows: 0.95 },
-};
 
 const LAYERS: Partial<Record<ElementKind, Layer[]>> = {
   exteriorWall: [

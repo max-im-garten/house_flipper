@@ -1,10 +1,11 @@
 import type { EnvelopeSet } from './componentGroups';
 import type { RuleContext } from './envelopeRule';
+import { investment } from './investment';
 import type { Recommendation, Variant } from './recommendationTypes';
 import { variantEffect } from './variantEffect';
 
 /**
- * Windows and doors above the GEG limit: replace them with windows at the target U. Two
+ * Windows and doors above the GModG limit: replace them with windows at the target U. Two
  * variants with the same U: a plastic frame and a wood (or wood-aluminium) frame, the
  * ecological choice. Manufacturing CO₂ of windows is not in the data yet.
  */
@@ -18,14 +19,18 @@ export function windowRule(ctx: RuleContext, set: EnvelopeSet): Recommendation |
     targets: set.targets,
     action,
   });
-  const variant = (id: string, ecological: boolean): Variant => ({
-    id,
-    ecological,
-    action,
-    U_after_W_m2K: U,
-    reachesTarget: true,
-    effect,
-  });
+  const variant = (id: string, ecological: boolean): Variant => {
+    const inv = investment(id, 'windows', set.area_m2, effect.costs_EUR_a, true);
+    return {
+      id,
+      ecological,
+      action,
+      U_after_W_m2K: U,
+      reachesTarget: true,
+      effect,
+      ...(inv ? { investment: inv } : {}),
+    };
+  };
   return {
     id: 'windows',
     kind: 'windows',
