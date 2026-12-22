@@ -17,6 +17,12 @@ from memory.
 Format: CSV, UTF-8, header row, decimal point `.`, fields containing commas are quoted, empty cell =
 unknown/not stated.
 
+`ecology.csv` (stage 6) holds ecological data per material or product id: `bio_based` (yes/no:
+renewable raw materials or clay/earth), `gwp_total_a1a3_kgCO2e_m3` and `gwp_biogenic_a1a3_kgCO2e_m3`
+(EN 15804+A2, modules A1–A3, converted to per m³; the conversion from the EPD's declared unit is
+written in `notes` as DERIVED), `labels` (natureplus, Blauer Engel, eco-INSTITUT, …; `;`-separated),
+`source_ids`, `notes`. Every `material_id` must exist in `materials.csv` or `products.csv`.
+
 ## Conventions
 
 - Units: lambda W/(m K), rho kg/m3, c J/(kg K), sd m, U W/(m2 K), thickness mm.

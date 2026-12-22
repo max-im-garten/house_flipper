@@ -53,8 +53,10 @@ Each stage ends with a runnable app on `main`. **AT** = automated tests (CI), **
 ### Stage 6: Energy advisor
 
 - Measure catalogue with rules, variant comparison (recompute with the measure applied), savings in kWh/€/CO₂, cost estimate, payback time, funding notes, PDF export of a renovation roadmap.
-- **AT:** every rule fires on a test model built to trigger it; variants never change the original model; PDF generation succeeds.
-- **HF:** read the suggestions for your own house. Are they sensible and understandable? Is anything missing or plainly wrong? Ideally compare with a real energy advisor's report if you have one.
+- **Ecological options throughout** (user requirement 2026-12-22): every envelope measure offers a conventional and an ecological variant (wood fibre, hemp, cellulose, straw, sheep wool, cork, clay/loam, lime), built from **real products** with data-sheet values. Materials carry EPD/ÖKOBAUDAT climate data (`ecology.csv`: bio-based, GWP-total and GWP-biogenic A1–A3), so variants compare embodied CO₂ (fossil emissions and stored carbon shown separately) next to operational savings.
+- Steps: 6.1 eco data + eco products (seed); 6.2 costs, funding (BEG), GEG limits (seed with sources); 6.3 `@hf/advisor` rules → recommendations with variants; 6.4 "Beratung" tab, "nur Naturbaustoffe" filter in the material picker, "als Maßnahme übernehmen"; 6.5 renovation roadmap + PDF (print view); 6.6 docs + HF.
+- **AT:** every rule fires on a test model built to trigger it; variants never change the original model; each recommended variant reaches its target U; GWP fossil = total − biogenic; every product and cost row cites a source; PDF generation succeeds.
+- **HF:** read the suggestions for your own house. Are they sensible and understandable? Is anything missing or plainly wrong? Are the ecological variants realistic (products available, build-ups you'd trust)? Ideally compare with a real energy advisor's report if you have one.
 
 ### Stage 7: Polish
 

@@ -9,6 +9,8 @@ export interface MaterialQuery {
   readonly minLambda_W_mK?: number;
   /** Only materials with a λ (i.e. usable in a U-value calculation). */
   readonly hasLambda?: boolean;
+  /** Only renewable / natural building materials (ecology.csv `bio_based = yes`). */
+  readonly bioBased?: boolean;
 }
 
 /**
@@ -39,6 +41,7 @@ const normalize = (s: string): string =>
 function matches(m: Material, q: MaterialQuery): boolean {
   if (q.category !== undefined && m.category !== q.category) return false;
   if (q.kind !== undefined && m.kind !== q.kind) return false;
+  if (q.bioBased && m.ecology?.bioBased !== true) return false;
   const lambda = m.lambda_W_mK;
   if (q.hasLambda && lambda === undefined) return false;
   if (q.maxLambda_W_mK !== undefined && (lambda === undefined || lambda > q.maxLambda_W_mK)) {

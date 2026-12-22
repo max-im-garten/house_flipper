@@ -1,3 +1,5 @@
+import type { Ecology } from './ecology';
+
 export type MaterialCategory =
   | 'masonry'
   | 'insulation'
@@ -74,6 +76,8 @@ export interface Material {
   readonly fireClass?: string;
   readonly sourceIds: readonly string[];
   readonly notes: string;
+  /** Ecological data (EPD / ÖKOBAUDAT), when known. */
+  readonly ecology?: Ecology;
 }
 
 export type WindowKind = 'generic' | 'product' | 'user';
