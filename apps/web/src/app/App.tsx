@@ -9,14 +9,18 @@ import { Toolbar } from './Toolbar';
 import { useGlobalShortcuts } from './useGlobalShortcuts';
 import { useRestoreAutosave } from './useRestoreAutosave';
 import { Toaster } from '../ui/Toaster';
+import { RoadmapReport } from '../advisor/RoadmapReport';
+import { useUiStore } from '../state/uiStore';
 
 export function App() {
   const viewMode = useProjectStore((s) => s.viewMode);
   const ready = useRestoreAutosave();
+  const reportOpen = useUiStore((s) => s.reportOpen);
   useGlobalShortcuts();
   useEffect(() => {
     void useCatalogueStore.getState().init();
   }, []);
+  if (reportOpen) return <RoadmapReport />;
   return (
     <div className="flex h-full flex-col bg-slate-100 text-slate-900">
       <Toolbar />

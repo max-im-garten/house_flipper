@@ -25,7 +25,8 @@ export function adoptVariant(
     p = added.project;
     action = { type: 'construction', constructionId: added.id };
   }
-  return addMeasure(p, { name, enabled: true, targets: rec.targets, action }).project;
+  return addMeasure(p, { name, enabled: true, targets: rec.targets, action, variantId: variant.id })
+    .project;
 }
 
 /** True when the project already has a measure with this name (the variant was adopted). */

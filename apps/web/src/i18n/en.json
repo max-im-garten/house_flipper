@@ -773,6 +773,34 @@
       "adoptedToast": "Measure “{{name}}” created",
       "embodiedFossil": "Manufacturing: {{fossil}} kg CO₂ emitted",
       "embodiedGeneric": "Generic ÖKOBAUDAT dataset (no product EPD): {{names}}"
+    },
+    "roadmap": {
+      "title": "Renovation roadmap",
+      "empty": "No measures planned yet. Adopt variants below or create measures in the Measures tab; their order there is the order of the steps.",
+      "stepLine": "then class {{cls}} · saves {{kWh}} kWh/a · {{eur}} €/a",
+      "open": "Show roadmap / print as PDF"
+    },
+    "report": {
+      "back": "Back to the model",
+      "print": "Print / save as PDF",
+      "locale": "en-GB",
+      "bestand": "Existing building",
+      "noPrice": "no cost data",
+      "col": {
+        "step": "Step",
+        "class": "Class",
+        "finalEnergy": "Final energy kWh/a",
+        "costs": "Energy costs €/a",
+        "co2": "CO₂ kg/a",
+        "saved": "Saving €/a",
+        "investment": "Investment €",
+        "funding": "Subsidy €"
+      },
+      "totals": "Sum of the priced steps: investment approx. {{min}}–{{max}} €, base subsidy approx. {{funding}} €; energy costs fall by approx. {{saved}} €/a.",
+      "partial": "Steps without cost data are not included.",
+      "notesTitle": "Notes",
+      "method": "Each step is calculated with all previous steps applied (monthly balance per DIN V 4108-6 / DIN V 4701-10, local climate). Investment: market prices without guarantee; subsidy: base rate BEG EM (15 %) or KfW 458 (30 %), without iSFP, climate-speed and income bonuses; apply before the work starts. The cap on eligible costs (30,000 € per dwelling and year, 60,000 € with an iSFP) is shared by all envelope measures of one year.",
+      "sources": "Basis: Gebäudemodernisierungsgesetz (GModG, formerly GEG) Annex 7 and § 35; BEG EM guideline of 17 July 2026 with technical minimum requirements; KfW information sheet 458; life-cycle data from product EPDs and ÖKOBAUDAT."
     }
   }
 }

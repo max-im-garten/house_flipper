@@ -773,6 +773,34 @@
       "adoptedToast": "Maßnahme „{{name}}“ angelegt",
       "embodiedFossil": "Herstellung: {{fossil}} kg CO₂ ausgestoßen",
       "embodiedGeneric": "Generischer ÖKOBAUDAT-Datensatz (keine Produkt-EPD): {{names}}"
+    },
+    "roadmap": {
+      "title": "Sanierungsfahrplan",
+      "empty": "Noch keine Maßnahmen geplant. Übernimm unten Varianten oder lege im Tab Maßnahmen welche an; die Reihenfolge dort ist die Reihenfolge der Schritte.",
+      "stepLine": "danach Klasse {{cls}} · spart {{kWh}} kWh/a · {{eur}} €/a",
+      "open": "Fahrplan anzeigen / als PDF drucken"
+    },
+    "report": {
+      "back": "Zurück zum Modell",
+      "print": "Drucken / als PDF speichern",
+      "locale": "de-DE",
+      "bestand": "Bestand",
+      "noPrice": "keine Kostendaten",
+      "col": {
+        "step": "Schritt",
+        "class": "Klasse",
+        "finalEnergy": "Endenergie kWh/a",
+        "costs": "Energiekosten €/a",
+        "co2": "CO₂ kg/a",
+        "saved": "Einsparung €/a",
+        "investment": "Investition €",
+        "funding": "Zuschuss €"
+      },
+      "totals": "Summe der bepreisten Schritte: Investition ca. {{min}}–{{max}} €, Grundförderung ca. {{funding}} €; Energiekosten sinken um ca. {{saved}} €/a.",
+      "partial": "Schritte ohne Kostendaten sind nicht enthalten.",
+      "notesTitle": "Hinweise",
+      "method": "Jeder Schritt ist mit allen vorherigen gerechnet (Monatsbilanz nach DIN V 4108-6 / DIN V 4701-10, Klima am Standort). Investition: Marktpreise ohne Gewähr; Zuschuss: Grundförderung BEG EM (15 %) bzw. KfW 458 (30 %), ohne iSFP-, Klimageschwindigkeits- und Einkommensbonus; Antrag vor Beginn der Maßnahme. Die Höchstgrenze der förderfähigen Kosten (30.000 € je Wohneinheit und Jahr, 60.000 € mit iSFP) gilt gemeinsam für alle Hüllmaßnahmen eines Jahres.",
+      "sources": "Grundlagen: Gebäudemodernisierungsgesetz (GModG, früher GEG) Anlage 7 und § 35; Richtlinie BEG EM vom 17.7.2026 mit technischen Mindestanforderungen; KfW-Merkblatt 458; Ökobilanzdaten aus Produkt-EPDs und ÖKOBAUDAT."
     }
   }
 }

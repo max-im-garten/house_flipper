@@ -38,4 +38,6 @@ export interface Measure {
   readonly enabled: boolean;
   readonly targets: readonly MeasureTarget[];
   readonly action: MeasureAction;
+  /** Advisor variant the measure was adopted from (for cost and subsidy in the roadmap). */
+  readonly variantId?: string;
 }

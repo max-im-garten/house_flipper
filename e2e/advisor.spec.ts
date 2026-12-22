@@ -29,3 +29,32 @@ test('recommends conventional and ecological variants and adopts one as a measur
   await page.getByRole('button', { name: 'Rückgängig' }).first().click();
   await expect(adopted).toHaveCount(0);
 });
+
+test('builds a renovation roadmap from adopted variants and prints it as PDF', async ({ page }) => {
+  await page.goto('/');
+  await page.getByTestId('demo-load').click();
+  await page.getByTestId('panel-tab-advisor').click();
+  const panel = page.getByTestId('advisor-panel');
+  const steps = panel.getByTestId('roadmap-step');
+  const before = await steps.count();
+  const adopt = (kind: string) =>
+    panel
+      .getByTestId(`recommendation-${kind}`)
+      .first()
+      .getByRole('button', { name: 'Als Maßnahme übernehmen' })
+      .first()
+      .click();
+  await adopt('envelope');
+  await adopt('windows');
+  await expect(steps).toHaveCount(before + 2);
+
+  await panel.getByTestId('roadmap-open').click();
+  const report = page.getByTestId('report');
+  await expect(report.getByTestId('report-step')).toHaveCount(before + 2);
+  await expect(report).toContainText('Bestand');
+  const pdf = await page.pdf({ format: 'A4' });
+  expect(pdf.byteLength).toBeGreaterThan(10_000);
+
+  await page.getByRole('button', { name: 'Zurück zum Modell' }).click();
+  await expect(page.getByTestId('advisor-panel')).toBeVisible();
+});

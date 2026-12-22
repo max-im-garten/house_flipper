@@ -23,6 +23,20 @@ body,
   margin: 0;
 }
 
+/* Renovation roadmap print view: A4, and let the page grow instead of the fixed app height. */
+@page {
+  size: A4;
+  margin: 15mm;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    height: auto;
+  }
+}
+
 /* One visible keyboard focus for every control (guideline: focus-visible, never outline: none). */
 @layer base {
   :where(

@@ -32,4 +32,5 @@ export const measure = z.object({
   enabled: z.boolean(),
   targets: z.array(target),
   action,
+  variantId: z.string().optional(),
 });

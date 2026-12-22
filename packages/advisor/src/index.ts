@@ -4,6 +4,7 @@ export * from './embodied';
 export * from './investment';
 export * from './recommend';
 export * from './recommendationTypes';
+export * from './roadmap';
 export * from './seedParams';
 export * from './sizing';
 export * from './variantEffect';

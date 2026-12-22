@@ -20,6 +20,9 @@ interface UiState {
   /** Construction expanded in the "Konstruktionen" tab. */
   readonly openConstructionId: string | null;
   readonly setOpenConstruction: (id: string | null) => void;
+  /** Full-page renovation roadmap for printing / PDF, in place of the editor. */
+  readonly reportOpen: boolean;
+  readonly setReportOpen: (open: boolean) => void;
 }
 
 export const useUiStore = create<UiState>()((set) => ({
@@ -33,4 +36,6 @@ export const useUiStore = create<UiState>()((set) => ({
   setPlanView: (planView) => set({ planView }),
   openConstructionId: null,
   setOpenConstruction: (openConstructionId) => set({ openConstructionId }),
+  reportOpen: false,
+  setReportOpen: (reportOpen) => set({ reportOpen }),
 }));

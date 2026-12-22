@@ -8,9 +8,14 @@ export const recommendationTitle = (rec: Recommendation, t: TFunction): string =
     ? t(`advisor.rec.${rec.group ?? 'exteriorWall'}`)
     : t(`advisor.rec.${rec.kind}`);
 
-/** Name of the measure a variant becomes, e.g. "Außenwand dämmen: WDVS mit Holzfaser". */
+/**
+ * Name of the measure a variant becomes, e.g. "Außenwand dämmen: WDVS mit Holzfaser"; just the
+ * variant when it is the only one (hydraulic balancing).
+ */
 export const measureName = (rec: Recommendation, v: Variant, t: TFunction): string =>
-  `${recommendationTitle(rec, t)}: ${t(`advisor.variant.${v.id}`)}`;
+  rec.variants.length === 1
+    ? t(`advisor.variant.${v.id}`)
+    : `${recommendationTitle(rec, t)}: ${t(`advisor.variant.${v.id}`)}`;
 
 /** Catalogue names of the layers an envelope variant adds (products by their data-sheet name). */
 export function variantMaterials(id: string, cat: Catalogue): string[] {
