@@ -2,19 +2,19 @@
 
 ## Package map
 
-| Package                 | Role                                                                                                                            | May import                            |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| `apps/web`              | React UI: 2D editor, 3D viewer, inspector, i18n                                                                                 | all packages                          |
-| `apps/desktop`          | Tauri 2 shell around the `apps/web` build; native file access later                                                             | —                                     |
-| `packages/model`        | Domain types, IDs, model operations, commands                                                                                   | —                                     |
-| `packages/geometry`     | Polygons, room detection, wall/slab/pane meshes, roof geometry                                                                  | model                                 |
-| `packages/physics`      | U-value, Glaser, room heat load, monthly balance, RC solver                                                                     | model                                 |
-| `packages/materials-db` | Material/product/window catalogue from the seed CSVs, query API                                                                 | —                                     |
-| `packages/climate`      | Monthly climate per TRY region, postcode → region + design temp                                                                 | model                                 |
-| `packages/heating`      | Generator/distribution/DHW losses, heat pump SPF, PE/CO₂, class; emitter output (EN 442 / EN 1264), panel radiator catalogue    | model                                 |
-| `packages/simulation`   | Transient RC simulation: network from the model, implicit Euler, thermostats limited by the emitters, scenarios                 | all packages                          |
-| `packages/energy`       | Orchestrator: model + catalogue → U-values, balance, loads, system                                                              | all packages                          |
-| `packages/advisor`      | Energy advisor: rules → recommendations with conventional and ecological variants, sized to a target U, effect and embodied CO₂ | model, geometry, materials-db, energy |
+| Package                 | Role                                                                                                                                                                                                                | May import                            |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| `apps/web`              | React UI: 2D editor, 3D viewer, inspector, i18n                                                                                                                                                                     | all packages                          |
+| `apps/desktop`          | Tauri 2 shell around the `apps/web` build; native file access later                                                                                                                                                 | —                                     |
+| `packages/model`        | Domain types, IDs, model operations, commands                                                                                                                                                                       | —                                     |
+| `packages/geometry`     | Polygons, room detection, wall/slab/pane meshes, roof geometry                                                                                                                                                      | model                                 |
+| `packages/physics`      | U-value, Glaser, room heat load, monthly balance, RC solver                                                                                                                                                         | model                                 |
+| `packages/materials-db` | Material/product/window catalogue from the seed CSVs, query API                                                                                                                                                     | —                                     |
+| `packages/climate`      | Monthly climate per TRY region, postcode → region + design temp                                                                                                                                                     | model                                 |
+| `packages/heating`      | Generator/distribution/DHW losses, heat pump SPF, PE/CO₂, class; emitter output (EN 442 / EN 1264), panel radiator catalogue                                                                                        | model                                 |
+| `packages/simulation`   | Transient RC simulation: network from the model, implicit Euler, thermostats limited by the emitters, scenarios                                                                                                     | all packages                          |
+| `packages/energy`       | Orchestrator: model + catalogue → U-values, balance, loads, system                                                                                                                                                  | all packages                          |
+| `packages/advisor`      | Energy advisor: rules → recommendations with conventional and ecological variants (sized to the BEG target U, effect, embodied CO₂, cost/subsidy/payback), renovation roadmap; seed CSVs for limits, funding, costs | model, geometry, materials-db, energy |
 
 ## Data flow
 
@@ -25,6 +25,9 @@ user input (2D editor / 3D / inspector)
   model (single source of truth, undo/redo)
         │
         ├──► geometry ──► 3D meshes (viewer3d)
+        ├──► energy.analyseMeasures ──► Maßnahmen tab, advisor (U-values change, geometry stays)
+        ├──► advisor.recommend / roadmap ──► Beratung tab, print view (PDF)
+        │      └─ seed: GModG limits, BEG targets, costs, funding (seedParams.ts ⇄ seed/*.csv)
         ├──► energy.analyseBuilding ──► energy tab (results dashboard)
         │      ├─ geometry: building envelope (external dims) + room envelopes (internal dims)
         │      ├─ materials-db + physics: U-value per surface (constructions, windows)
@@ -69,7 +72,7 @@ src/viewer3d/     3D view (react-three-fiber, render on demand): BuildingModel (
                   from @hf/geometry, memoized per storey object), CameraFit, section clipping,
                   SceneProbe (mesh counts on the canvas for E2E)
 src/inspector/    Right panel, collapsible, tabs in two groups: Modell ("Auswahl", "Konstruktionen")
-                  and Analyse ("Energie", "Bauteile", "Maßnahmen"), WAI-ARIA tab pattern; wall,
+                  and Analyse ("Energie", "Verlauf", "Bauteile", "Maßnahmen", "Beratung"), WAI-ARIA tab pattern; wall,
                   opening, room and storey properties; emitters/ = the room's "Heizflächen"
                   (add/edit/remove, output at the current flow/return, coverage of the heat load)
 src/elements/     "Bauteile" tab: all elements grouped per storey and kind (elementRows), bulk
@@ -77,7 +80,11 @@ src/elements/     "Bauteile" tab: all elements grouped per storey and kind (elem
 src/overlay/      Heatmap overlay: metric scales and colours (pure, tested), cached overlay data,
                   picker + legend; used by the 2D layers and the 3D BuildingModel
 src/measures/     "Maßnahmen" tab: plan measures for selected elements (model `Measure`); the energy
-                  tab and summaries compare the Bestand with `applyMeasures(project)`
+                  tab and summaries compare the Bestand with `analyseMeasures(project)`
+src/advisor/      "Beratung" tab: recommendations from @hf/advisor (deferred hook), variant rows
+                  (effect, cost/subsidy/payback, manufacturing CO₂), "Als Maßnahme übernehmen"
+                  (adoptVariant: construction + measure, one undo step), roadmap section and the
+                  full-page print view (RoadmapReport, uiStore.reportOpen; PDF via window.print)
 src/energy/       Energy tab: status strip (plan, U-values, location, heating), headline card
                   (class, final energy, costs, heat load), collapsible details (annual figures,
                   building figures, room heat loads); site, envelope, heating and price settings

@@ -1,7 +1,53 @@
 # Status
 
-**Current stage:** 6, energy advisor (branch `stage/6-advisor`). Stage 5 passed its HF gate on 2026-12-22, merged into `main`, tagged `v0.5.0`; simulation tuning (cooling speed, radiator catalogue values) is deferred until the simulation proves useful (user decision).
+**Current stage:** 6, energy advisor (branch `stage/6-advisor`). All sub-steps 6.1–6.6 are done and pushed. **Next: HF gate `docs/feedback/stage-6.md`.** Stage 5 passed its HF gate on 2026-12-22 and is in `main` (`v0.5.0`). Simulation tuning is deferred (user decision).
 **Last updated:** 2026-12-22
+
+## Session 2026-12-22: stage 6 (branch `stage/6-advisor`)
+
+User requirement: ecological options for every improvement and ecological materials (clay, hemp, …), using real products.
+
+Done:
+
+- **6.1 Eco data and products** (agent, Sonnet):
+  - 32 real products: ClayTec/Conluto clay boards and plasters, Thermo Hanf, Capatect hemp, Biofib, Gramitherm, STEICO, GUTEX, PAVATEX, climacell, Thermofloc, FASBA straw bales, EcoCocon, ISOLENA, Amorim cork, Hiss Reet, redstone/Calsitherm calcium silicate, Röfix/HAGA lime insulating plasters.
+  - `ecology.csv` with 70 rows (EPDs and ÖKOBAUDAT generic datasets, including conventional comparison materials).
+  - Bio-based filter and badge in the material picker.
+- **6.2 Seed data** (agent, Sonnet): `packages/advisor/seed/`, with GModG limits, BEG EM / KfW funding and 53 cost rows, all with sources.
+  - The research found that the GEG is now the **GModG** (§35 top ceiling duty, formerly §47; §71 repealed). The code cites the new sections.
+  - `seedParams.ts` is the typed view of the CSVs. A test checks every value against its row.
+- **6.3 `@hf/advisor`:**
+  - Rules: envelope above the GModG limit, windows, hydraulic balancing, heat pump with a per-room emitter check.
+  - Variants are sized to the BEG target U. Each shows its effect, cost, subsidy, payback and manufacturing CO₂ (emissions and stored carbon apart; density-scaled generic dataset for products without an EPD).
+  - Eco variants use real products. New: hemp ETICS and sheep wool under the rafters.
+- **Fix (energy):** measures now change U-values only (`analyseMeasures`).
+  - Before, syncing the wall thickness let ETICS enlarge the floor, the ceiling and V_e, so thicker insulation saved _less_.
+  - This affects the Maßnahmen tab too: its numbers for outside insulation are now slightly better than before.
+- **6.4 "Beratung" tab:** recommendation cards, "Ökologische Varianten zuerst", and "Als Maßnahme übernehmen" (construction plus measure, one undo step).
+- **6.5 Sanierungsfahrplan:** the enabled measures computed step by step, with a print view and an A4 PDF.
+- **6.6 Docs:** ADRs, ARCHITECTURE, this file, and the HF request `docs/feedback/stage-6.md`.
+- **Tests:** 489 unit, 38 E2E (new: `e2e/advisor.spec.ts`, 2 tests).
+
+Decisions to review (all in DECISIONS.md):
+
+- Measures keep the Bestand geometry in the energy balance.
+- Floor limit: GModG Anlage 7 Nr. 6a (0.30, insulation from the cold side), not 6c (0.50).
+- Subsidy: base rate only. Funding only when the target U is reached. Simple payback on the mid cost. The €30k cap is per variant, and the report notes that it is shared per year.
+- The heat pump uses the household electricity price (39.6 ct). Question 4 in the HF request.
+
+Known issues / open:
+
+- The heat pump comes out dearer in €/a than the gas boiler with default prices (CO₂ falls). No heat-pump tariff is assumed (HF question).
+- Variants without an installed price: hemp between/under rafters, hemp ETICS, cork under the basement ceiling.
+- Without EPD data: Capatect hemp board, Amorim cork, timber battens, OSB, synthetic resin plaster.
+- Agent caveats in `packages/materials-db/seed/README.md` and KNOWN_GAPS:
+  - several λ values are declared values, not Bemessungswerte;
+  - the straw abZ copy is from 2014;
+  - some densities are assumed.
+- Legal texts came through fetch summaries. Verify the GModG Anlage 7 values against the original before relying on them.
+- Sizing ignores the thicknesses a product is sold in (2 cm steps).
+- Measures adopted from the advisor are only marked "übernommen" by name.
+- `skills-lock.json` stays untracked (question to the user still open).
 
 ## Session 2026-12-22: stage 5 (branch `stage/5-simulation`)
 
